@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1000" viewBox="0 0 600 1000">
+<rect x="4" y="4" width="592" height="992" fill="none" stroke="#2f6fdb" stroke-width="6" stroke-dasharray="24 14" rx="20"/>
+<ellipse cx="300" cy="965" rx="168.00000000000003" ry="20" fill="rgba(0,0,0,0.35)"/>
+<path d="M139.2 330 Q252 270 403.2 330 L402 680 L384 960 L318 960 L300 720 L282 960 L216 960 L198 680 Z" fill="#2f6fdb" stroke="#000" stroke-width="6"/>
+<circle cx="252" cy="200" r="96" fill="#2f6fdb" stroke="#000" stroke-width="6"/>
+<ellipse cx="215.51999999999998" cy="200" rx="15.36" ry="21.12" fill="#fff"/><ellipse cx="288.48" cy="200" rx="15.36" ry="21.12" fill="#fff"/><path d="M194.4 166.4 L237.60000000000002 180.8 M309.6 166.4 L266.4 180.8" stroke="#000" stroke-width="9.600000000000001"/>
+<text x="300" y="80" font-family="Arial, sans-serif" font-size="36" font-weight="900" text-anchor="middle" fill="#2f6fdb">DE FRENTE</text>
+<line x1="468" y1="620" x2="182.39999999999998" y2="620" stroke="#ffd60a" stroke-width="36.96000000000001" stroke-linecap="round"/><polygon points="131.99999999999997,620 216,552.8 216,687.2" fill="#ffd60a"/>
+<rect x="8.4" y="884.75" width="583.2" height="101.85000000000001" rx="8.4" fill="rgba(255,255,255,0.8)"/><text x="300" y="912.05" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#111111">Personaje azul · De frente · amago a SU derecha</text><text x="300" y="939.35" font-family="Arial, sans-serif" font-size="16.8" font-weight="400" text-anchor="middle" fill="#111111">char.blue.front_feint_right</text><text x="300" y="966.65" font-family="Arial, sans-serif" font-size="16.8" font-weight="400" text-anchor="middle" fill="#111111">600×1000 · 3:5</text>
+</svg>

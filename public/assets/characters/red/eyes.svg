@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<rect width="1600" height="600" fill="#e63946"/>
+<rect x="6" y="6" width="1588" height="588" fill="none" stroke="#000" stroke-width="8"/>
+<path d="M192 300 Q480 90 736 300 Q480 420 192 300 Z" fill="#fff" stroke="#000" stroke-width="8"/>
+<path d="M864 300 Q1120 90 1408 300 Q1120 420 864 300 Z" fill="#fff" stroke="#000" stroke-width="8"/>
+<circle cx="480" cy="282" r="78" fill="#000"/><circle cx="1120" cy="282" r="78" fill="#000"/>
+<circle cx="512" cy="252" r="24" fill="#fff"/><circle cx="1152" cy="252" r="24" fill="#fff"/>
+<path d="M160 180 L720 228 M1440 180 L880.0000000000001 228" stroke="#000" stroke-width="22" stroke-linecap="round"/>
+<rect transform="translate(320,0)" x="13.200000000000001" y="414.75" width="933.6" height="160.05" rx="13.200000000000001" fill="rgba(255,255,255,0.8)"/><text transform="translate(320,0)" x="480" y="457.65" font-family="Arial, sans-serif" font-size="33" font-weight="700" text-anchor="middle" fill="#111111">Personaje rojo · Primerísimo plano de ojos</text><text transform="translate(320,0)" x="480" y="500.55" font-family="Arial, sans-serif" font-size="26.400000000000002" font-weight="400" text-anchor="middle" fill="#111111">char.red.eyes</text><text transform="translate(320,0)" x="480" y="543.45" font-family="Arial, sans-serif" font-size="26.400000000000002" font-weight="400" text-anchor="middle" fill="#111111">1600×600 · 8:3</text>
+</svg>

@@ -1,0 +1,242 @@
+{
+  "app": {
+    "title": "COLLISION",
+    "tagline": "Una batalla psicológica épica… por cruzar la calle."
+  },
+  "menu": {
+    "play": "Jugar",
+    "howToPlay": "Cómo jugar",
+    "settings": "Ajustes",
+    "language": "Idioma",
+    "back": "Volver",
+    "menu": "Menú"
+  },
+  "lang": {
+    "es": "Español",
+    "en": "English",
+    "ja": "日本語"
+  },
+  "mode": {
+    "title": "Elige modo",
+    "vsBot": "Contra la máquina",
+    "vsBotDesc": "Un duelo contra un rival controlado por el ordenador.",
+    "online": "Online: persona contra persona",
+    "onlineDesc": "Dos jugadores en dispositivos diferentes.",
+    "comingSoon": "Próximamente"
+  },
+  "setup": {
+    "title": "Configura el duelo",
+    "difficulty": "Dificultad",
+    "points": "Puntos para ganar",
+    "pointsOption": "A {n} puntos",
+    "start": "Empezar"
+  },
+  "difficulty": {
+    "EASY": "Fácil",
+    "NORMAL": "Normal",
+    "HARD": "Difícil",
+    "EASY_desc": "Rival impulsivo y caótico. Casi no recuerda nada.",
+    "NORMAL_desc": "Recuerda tus decisiones y tus declaraciones.",
+    "HARD_desc": "Busca patrones y cambia de estrategia."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "language": "Idioma",
+    "master": "Volumen general",
+    "music": "Música",
+    "sfx": "Efectos",
+    "voice": "Voces",
+    "mute": "Silenciar",
+    "unmute": "Activar sonido",
+    "sound": "Sonido",
+    "soundOn": "Activado",
+    "soundOff": "Silenciado",
+    "animSpeed": "Velocidad de animaciones",
+    "animNormal": "Normal",
+    "animFast": "Rápida",
+    "voiceNote": "Los personajes hablan siempre en japonés. Los subtítulos aparecen en tu idioma.",
+    "audioMissingNote": "Prototipo: todavía no hay archivos de audio. El juego funciona en silencio hasta que se añadan."
+  },
+  "hud": {
+    "you": "TÚ",
+    "rival": "RIVAL",
+    "round": "Ronda {n}",
+    "target": "A {n} puntos",
+    "tiebreak": "RONDA DE DESEMPATE",
+    "seconds": "{s} s",
+    "timeLeft": "Tiempo restante"
+  },
+  "phase": {
+    "OBJECTIVE": "Fase 0 · El destino",
+    "DECLARATION": "Fase 1 · La declaración",
+    "FEINT": "Fase 2 · El amago",
+    "FINAL_DECISION": "Fase 3 · El último segundo",
+    "RESOLUTION": "Fase 4 · La resolución",
+    "ROUND_RESULT": "Resultado de la ronda",
+    "DUEL_RESULT": "Resultado del duelo"
+  },
+  "goal": {
+    "COLLIDE": "CHOCAR",
+    "AVOID": "NO CHOCAR"
+  },
+  "objective": {
+    "yourMission": "TU MISIÓN",
+    "secretNote": "Solo tú conoces tu misión. El rival ha recibido la suya en secreto.",
+    "continue": "Entendido"
+  },
+  "declarations": {
+    "PASS_LEFT": "Pasaré por mi izquierda",
+    "PASS_RIGHT": "Pasaré por mi derecha",
+    "WANT_COLLIDE": "Quiero chocarme contigo",
+    "WANT_AVOID": "No quiero chocarme contigo",
+    "NO_REVEAL": "No pienso revelar mi estrategia"
+  },
+  "declaration": {
+    "prompt": "¿Qué le dices a tu rival?",
+    "hint": "Puedes mentir. Lo que digas no te obliga a nada.",
+    "rivalSays": "El rival declara",
+    "youSay": "Tú declaras"
+  },
+  "action": {
+    "confirm": "CONFIRMAR",
+    "waiting": "Decisión bloqueada. Esperando al rival…",
+    "chooseFirst": "Elige una opción",
+    "skip": "Saltar ▸▸",
+    "KEEP": "MANTENER",
+    "SWITCH": "CAMBIAR"
+  },
+  "direction": {
+    "LEFT": "IZQUIERDA",
+    "RIGHT": "DERECHA"
+  },
+  "dir": {
+    "LEFT": "izquierda",
+    "RIGHT": "derecha"
+  },
+  "feint": {
+    "prompt": "Elige tu amago: ¿hacia qué lado das el primer paso?",
+    "hint": "Izquierda y derecha desde TU personaje. Estás detrás de él: su derecha es tu derecha.",
+    "yourFeint": "Tú amagas hacia tu {dir}",
+    "rivalFeint": "El rival amaga hacia SU {dir}",
+    "rivalOnScreen": "en tu pantalla: hacia la {side}",
+    "ifBothKeep": "Si los dos mantenéis: {outcome}"
+  },
+  "outcome": {
+    "collision": "CHOQUE",
+    "dodge": "ESQUIVA"
+  },
+  "final": {
+    "prompt": "¡ÚLTIMO SEGUNDO! ¿Mantienes o cambias?",
+    "keepDesc": "Sigues hacia tu {dir}",
+    "switchDesc": "Cambias hacia tu {dir}"
+  },
+  "resolution": {
+    "finalMoves": "Movimientos definitivos",
+    "youWent": "Tú: {action} → hacia tu {dir}",
+    "rivalWent": "Rival: {action} → hacia SU {dir}",
+    "collision": "¡COLISIÓN!",
+    "dodge": "¡ESQUIVA PERFECTA!",
+    "goalsRevealed": "Misiones reveladas",
+    "yourGoal": "Tu misión",
+    "rivalGoal": "Misión del rival",
+    "achieved": "CONSEGUIDA · +1",
+    "failed": "FALLADA · +0",
+    "cenitalLabel": "Vista cenital"
+  },
+  "roundWinner": {
+    "you": "¡Ganas la ronda!",
+    "rival": "El rival gana la ronda",
+    "both": "¡Ganáis los dos!",
+    "none": "Nadie gana la ronda"
+  },
+  "roundResult": {
+    "title": "Ronda {n}",
+    "physical": "Lo que pasó",
+    "points": "Puntos de la ronda",
+    "score": "Marcador",
+    "continue": "Siguiente ronda",
+    "toDuelResult": "Ver el resultado del duelo",
+    "tiebreakNext": "¡Empate al llegar a la meta! Se juega una ronda de desempate.",
+    "whyCollide": "Ibais hacia lados distintos (una izquierda y una derecha): chocasteis.",
+    "whyDodge": "Ibais los dos hacia el mismo lado propio: os esquivasteis."
+  },
+  "duelResult": {
+    "victory": "¡VICTORIA!",
+    "defeat": "DERROTA",
+    "finalScore": "Marcador final",
+    "playAgain": "Volver a jugar",
+    "menu": "Menú",
+    "scoreExplainYou": "Has alcanzado la meta con más puntos que tu rival.",
+    "scoreExplainRival": "Tu rival ha alcanzado la meta con más puntos que tú.",
+    "timeoutTitle": "Derrota por inactividad",
+    "timeoutExplain": "Se agotó el tiempo en «{phase}» sin que confirmaras tu decisión. En COLLISION, quien no decide pierde el duelo."
+  },
+  "tutorial": {
+    "title": "Cómo jugar",
+    "s1": "Dos personas caminan una hacia la otra. Cada ronda recibes una misión secreta: CHOCAR o NO CHOCAR. Tu rival recibe la suya, y no sabes cuál es.",
+    "s2": "1 · Declaración (10 s): dile algo al rival. Puedes mentir.",
+    "s3": "2 · Amago (7 s): da un primer paso hacia tu izquierda o tu derecha. Verás hacia dónde va el rival.",
+    "s4": "3 · Último segundo (5 s): MANTENER tu dirección o CAMBIAR al otro lado.",
+    "s5": "4 · Resolución: se ve si chocáis, se revelan las misiones y cada misión cumplida suma 1 punto. Pueden ganar los dos, uno o ninguno.",
+    "s6": "Si no confirmas a tiempo, pierdes el duelo por inactividad.",
+    "directionsTitle": "Izquierda y derecha son SIEMPRE las de cada personaje",
+    "ownLabel": "Tú, de espaldas: tu derecha es la derecha de tu pantalla.",
+    "rivalLabel": "Rival, de frente: SU derecha es la izquierda de tu pantalla.",
+    "rule": "Los dos hacia vuestra izquierda, o los dos hacia vuestra derecha: os esquiváis. Uno a su izquierda y el otro a su derecha: ¡CHOCÁIS!",
+    "goal": "Gana el duelo quien llega primero a la meta (3, 5 o 7) con más puntos. Si llegáis empatados, se juegan rondas de desempate.",
+    "theirLeft": "SU izquierda",
+    "theirRight": "SU derecha",
+    "yourLeft": "tu izquierda",
+    "yourRight": "tu derecha"
+  },
+  "speaker": {
+    "you": "Tú",
+    "rival": "Rival"
+  },
+  "errors": {
+    "generic": "Algo ha fallado. Vuelve al menú e inténtalo de nuevo.",
+    "ALREADY_CONFIRMED": "Ya habías confirmado esta decisión.",
+    "INVALID_PHASE": "Esa acción no está disponible ahora."
+  },
+  "phrases": {
+    "intro_1": "Así que tú eres quien camina hacia mí…",
+    "intro_2": "Esta acera es demasiado estrecha para los dos.",
+    "intro_3": "Llevo toda mi vida esperando este cruce.",
+    "obj_collide_1": "No importa lo que ocurra. Nuestros caminos deben cruzarse.",
+    "obj_collide_2": "Este encuentro está escrito en las estrellas… y en la acera.",
+    "obj_collide_3": "Mi hombro reclama el tuyo.",
+    "obj_avoid_1": "Nuestros destinos jamás deben encontrarse.",
+    "obj_avoid_2": "Ni un roce. Ni una mirada. Nada.",
+    "obj_avoid_3": "Atravesaré esta calle como el viento entre los cerezos.",
+    "decl_pass_left": "Pasaré por mi izquierda.",
+    "decl_pass_right": "Pasaré por mi derecha.",
+    "decl_want_collide": "Quiero chocarme contigo.",
+    "decl_want_avoid": "No quiero chocarme contigo.",
+    "decl_no_reveal": "No pienso revelar mi estrategia.",
+    "feint_1": "¡Mi primer paso ya es una trampa!",
+    "feint_2": "¿Lo has visto? Ese paso tenía tres intenciones.",
+    "feint_3": "El asfalto tiembla bajo mi amago.",
+    "final_1": "¡He previsto todos tus movimientos!",
+    "final_2": "¡No escaparás de mi estrategia!",
+    "final_3": "Este segundo durará una eternidad.",
+    "switch_1": "¡Cambio de paso del dragón!",
+    "switch_2": "¡Mi verdadero camino era el otro!",
+    "switch_3": "¡Giro del viento cortante!",
+    "keep_1": "Mi camino es uno solo.",
+    "keep_2": "Un verdadero guerrero no duda.",
+    "keep_3": "Seguiré recto hacia mi destino.",
+    "collision_1": "¡Nuestros hombros han sellado el destino!",
+    "collision_2": "¡El impacto ha sacudido toda la calle!",
+    "collision_3": "Era inevitable…",
+    "dodge_1": "Ni siquiera me has rozado.",
+    "dodge_2": "Dos almas, dos caminos.",
+    "dodge_3": "Nos hemos cruzado como dos cometas.",
+    "victory_1": "Esta acera ahora me pertenece.",
+    "victory_2": "Todo ha salido según lo planeado.",
+    "victory_3": "Recuerda el nombre de quien se cruzó contigo.",
+    "defeat_1": "Imposible… ¿cómo ha leído mis pasos?",
+    "defeat_2": "La calle… me ha rechazado.",
+    "defeat_3": "Volveré a caminar. Y esa vez…",
+    "timeout_1": "Dudé… y el destino siguió sin mí."
+  }
+}

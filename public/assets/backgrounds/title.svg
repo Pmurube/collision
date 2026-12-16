@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1920" viewBox="0 0 1920 1920">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1036"/><stop offset="1" stop-color="#e76f51"/></linearGradient></defs>
+<rect width="1920" height="1920" fill="url(#g)"/>
+
+<rect x="420" y="420" width="1080" height="1080" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="20 20"/>
+<text x="960" y="470" font-family="Arial" font-size="36" fill="#fff" fill-opacity="0.6" text-anchor="middle">zona segura 1080×1080</text>
+<g transform="translate(384,76.8)"><rect x="6" y="190.05" width="1140" height="72.75" rx="6" fill="rgba(0,0,0,0.55)"/><text x="576" y="209.55" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">Fondo de portada</text><text x="576" y="229.05" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">bg.title</text><text x="576" y="248.55" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">1920×1920 · 1:1 (zona segura central 1080×1080)</text></g>
+</svg>

@@ -1,0 +1,546 @@
+{
+  "char.red.back_neutral": {
+    "path": "characters/red/back_neutral",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De espaldas · neutro"
+  },
+  "char.red.back_walk": {
+    "path": "characters/red/back_walk",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De espaldas · caminando"
+  },
+  "char.red.back_feint_left": {
+    "path": "characters/red/back_feint_left",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De espaldas · amago a SU izquierda"
+  },
+  "char.red.back_feint_right": {
+    "path": "characters/red/back_feint_right",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De espaldas · amago a SU derecha"
+  },
+  "char.red.back_switch": {
+    "path": "characters/red/back_switch",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De espaldas · cambio brusco"
+  },
+  "char.red.front_neutral": {
+    "path": "characters/red/front_neutral",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De frente · neutro"
+  },
+  "char.red.front_walk": {
+    "path": "characters/red/front_walk",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De frente · caminando"
+  },
+  "char.red.front_feint_left": {
+    "path": "characters/red/front_feint_left",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De frente · amago a SU izquierda"
+  },
+  "char.red.front_feint_right": {
+    "path": "characters/red/front_feint_right",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De frente · amago a SU derecha"
+  },
+  "char.red.front_switch": {
+    "path": "characters/red/front_switch",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · De frente · cambio brusco"
+  },
+  "char.red.closeup": {
+    "path": "characters/red/closeup",
+    "width": 1200,
+    "height": 800,
+    "anchor": "Centro · x=50 %, y=50 % (ojos en el tercio superior)",
+    "transparent": true,
+    "label": "Personaje rojo · Primer plano"
+  },
+  "char.red.eyes": {
+    "path": "characters/red/eyes",
+    "width": 1600,
+    "height": 600,
+    "anchor": "Centro · línea de ojos en y=50 %. Zona segura: franja central del 40 % de alto (en pantallas anchas se recorta arriba y abajo)",
+    "transparent": true,
+    "label": "Personaje rojo · Primerísimo plano de ojos"
+  },
+  "char.red.surprise": {
+    "path": "characters/red/surprise",
+    "width": 1200,
+    "height": 800,
+    "anchor": "Centro · x=50 %, y=50 % (ojos en el tercio superior)",
+    "transparent": true,
+    "label": "Personaje rojo · Expresión de sorpresa"
+  },
+  "char.red.victory": {
+    "path": "characters/red/victory",
+    "width": 1000,
+    "height": 1400,
+    "anchor": "Centro inferior · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · Pose de victoria"
+  },
+  "char.red.defeat": {
+    "path": "characters/red/defeat",
+    "width": 1000,
+    "height": 1400,
+    "anchor": "Centro inferior · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje rojo · Pose de derrota"
+  },
+  "char.red.top": {
+    "path": "characters/red/top",
+    "width": 400,
+    "height": 400,
+    "anchor": "Centro · x=50 %, y=50 % (cabeza mirando hacia arriba del lienzo)",
+    "transparent": true,
+    "label": "Personaje rojo · Vista cenital"
+  },
+  "char.blue.back_neutral": {
+    "path": "characters/blue/back_neutral",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De espaldas · neutro"
+  },
+  "char.blue.back_walk": {
+    "path": "characters/blue/back_walk",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De espaldas · caminando"
+  },
+  "char.blue.back_feint_left": {
+    "path": "characters/blue/back_feint_left",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De espaldas · amago a SU izquierda"
+  },
+  "char.blue.back_feint_right": {
+    "path": "characters/blue/back_feint_right",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De espaldas · amago a SU derecha"
+  },
+  "char.blue.back_switch": {
+    "path": "characters/blue/back_switch",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De espaldas · cambio brusco"
+  },
+  "char.blue.front_neutral": {
+    "path": "characters/blue/front_neutral",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De frente · neutro"
+  },
+  "char.blue.front_walk": {
+    "path": "characters/blue/front_walk",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De frente · caminando"
+  },
+  "char.blue.front_feint_left": {
+    "path": "characters/blue/front_feint_left",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De frente · amago a SU izquierda"
+  },
+  "char.blue.front_feint_right": {
+    "path": "characters/blue/front_feint_right",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De frente · amago a SU derecha"
+  },
+  "char.blue.front_switch": {
+    "path": "characters/blue/front_switch",
+    "width": 600,
+    "height": 1000,
+    "anchor": "Centro inferior (pies) · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · De frente · cambio brusco"
+  },
+  "char.blue.closeup": {
+    "path": "characters/blue/closeup",
+    "width": 1200,
+    "height": 800,
+    "anchor": "Centro · x=50 %, y=50 % (ojos en el tercio superior)",
+    "transparent": true,
+    "label": "Personaje azul · Primer plano"
+  },
+  "char.blue.eyes": {
+    "path": "characters/blue/eyes",
+    "width": 1600,
+    "height": 600,
+    "anchor": "Centro · línea de ojos en y=50 %. Zona segura: franja central del 40 % de alto (en pantallas anchas se recorta arriba y abajo)",
+    "transparent": true,
+    "label": "Personaje azul · Primerísimo plano de ojos"
+  },
+  "char.blue.surprise": {
+    "path": "characters/blue/surprise",
+    "width": 1200,
+    "height": 800,
+    "anchor": "Centro · x=50 %, y=50 % (ojos en el tercio superior)",
+    "transparent": true,
+    "label": "Personaje azul · Expresión de sorpresa"
+  },
+  "char.blue.victory": {
+    "path": "characters/blue/victory",
+    "width": 1000,
+    "height": 1400,
+    "anchor": "Centro inferior · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · Pose de victoria"
+  },
+  "char.blue.defeat": {
+    "path": "characters/blue/defeat",
+    "width": 1000,
+    "height": 1400,
+    "anchor": "Centro inferior · x=50 %, y=100 %",
+    "transparent": true,
+    "label": "Personaje azul · Pose de derrota"
+  },
+  "char.blue.top": {
+    "path": "characters/blue/top",
+    "width": 400,
+    "height": 400,
+    "anchor": "Centro · x=50 %, y=50 % (cabeza mirando hacia arriba del lienzo)",
+    "transparent": true,
+    "label": "Personaje azul · Vista cenital"
+  },
+  "bg.title": {
+    "path": "backgrounds/title",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Fondo de portada"
+  },
+  "bg.street_main": {
+    "path": "backgrounds/street_main",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Calle principal (3ª persona)"
+  },
+  "bg.street_top": {
+    "path": "backgrounds/street_top",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Calle vista cenital"
+  },
+  "bg.destiny": {
+    "path": "backgrounds/destiny",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Fondo dramático del destino"
+  },
+  "bg.tension": {
+    "path": "backgrounds/tension",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Fondo de tensión"
+  },
+  "bg.speed": {
+    "path": "backgrounds/speed",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Fondo de velocidad"
+  },
+  "bg.impact": {
+    "path": "backgrounds/impact",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Fondo de impacto"
+  },
+  "bg.victory": {
+    "path": "backgrounds/victory",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Fondo de victoria"
+  },
+  "bg.defeat": {
+    "path": "backgrounds/defeat",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": false,
+    "label": "Fondo de derrota"
+  },
+  "fx.speedlines": {
+    "path": "effects/speedlines",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Líneas de velocidad"
+  },
+  "fx.flash": {
+    "path": "effects/flash",
+    "width": 1024,
+    "height": 1024,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Destello"
+  },
+  "fx.motion": {
+    "path": "effects/motion",
+    "width": 800,
+    "height": 300,
+    "anchor": "Centro derecho",
+    "transparent": true,
+    "label": "Estela de movimiento"
+  },
+  "fx.impact": {
+    "path": "effects/impact",
+    "width": 1024,
+    "height": 1024,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Choque"
+  },
+  "fx.dodge": {
+    "path": "effects/dodge",
+    "width": 1024,
+    "height": 512,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Esquiva"
+  },
+  "fx.particles": {
+    "path": "effects/particles",
+    "width": 512,
+    "height": 512,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Partículas"
+  },
+  "fx.shake": {
+    "path": "effects/shake",
+    "width": 512,
+    "height": 512,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Sacudida (guía)"
+  },
+  "fx.sfx_don": {
+    "path": "effects/sfx_don",
+    "width": 800,
+    "height": 400,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Onomatopeya ドン (DON)"
+  },
+  "fx.sfx_gogogo": {
+    "path": "effects/sfx_gogogo",
+    "width": 800,
+    "height": 400,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Onomatopeya ゴゴゴ (GOGOGO)"
+  },
+  "fx.sfx_zuba": {
+    "path": "effects/sfx_zuba",
+    "width": 800,
+    "height": 400,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Onomatopeya ズバッ (ZUBA)"
+  },
+  "fx.sfx_dododo": {
+    "path": "effects/sfx_dododo",
+    "width": 800,
+    "height": 400,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Onomatopeya ドドド (DODODO)"
+  },
+  "fx.manga_transition": {
+    "path": "effects/manga_transition",
+    "width": 1920,
+    "height": 1920,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Transición de viñetas manga"
+  },
+  "ui.logo": {
+    "path": "ui/logo",
+    "width": 1200,
+    "height": 400,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Logotipo COLLISION"
+  },
+  "ui.icon_left": {
+    "path": "ui/icon_left",
+    "width": 256,
+    "height": 256,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono flecha izquierda"
+  },
+  "ui.icon_right": {
+    "path": "ui/icon_right",
+    "width": 256,
+    "height": 256,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono flecha derecha"
+  },
+  "ui.icon_keep": {
+    "path": "ui/icon_keep",
+    "width": 256,
+    "height": 256,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono MANTENER"
+  },
+  "ui.icon_switch": {
+    "path": "ui/icon_switch",
+    "width": 256,
+    "height": 256,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono CAMBIAR"
+  },
+  "ui.icon_sound_on": {
+    "path": "ui/icon_sound_on",
+    "width": 128,
+    "height": 128,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono sonido activado"
+  },
+  "ui.icon_sound_off": {
+    "path": "ui/icon_sound_off",
+    "width": 128,
+    "height": 128,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono sonido silenciado"
+  },
+  "ui.icon_settings": {
+    "path": "ui/icon_settings",
+    "width": 128,
+    "height": 128,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono ajustes"
+  },
+  "ui.icon_bot": {
+    "path": "ui/icon_bot",
+    "width": 256,
+    "height": 256,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono contra máquina"
+  },
+  "ui.icon_online": {
+    "path": "ui/icon_online",
+    "width": 256,
+    "height": 256,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono online"
+  },
+  "ui.icon_ranking": {
+    "path": "ui/icon_ranking",
+    "width": 256,
+    "height": 256,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Icono ranking (futuro)"
+  },
+  "ui.timer_frame": {
+    "path": "ui/timer_frame",
+    "width": 512,
+    "height": 512,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Marco del temporizador"
+  },
+  "ui.speech_bubble": {
+    "path": "ui/speech_bubble",
+    "width": 800,
+    "height": 300,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Bocadillo de declaración"
+  },
+  "ui.panel_frame": {
+    "path": "ui/panel_frame",
+    "width": 800,
+    "height": 600,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Marco de viñeta/panel"
+  },
+  "ui.mission_badge": {
+    "path": "ui/mission_badge",
+    "width": 800,
+    "height": 800,
+    "anchor": "Centro",
+    "transparent": true,
+    "label": "Sello de misión"
+  }
+}

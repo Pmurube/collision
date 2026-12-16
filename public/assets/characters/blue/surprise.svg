@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect x="4" y="4" width="1192" height="792" fill="none" stroke="#2f6fdb" stroke-width="6" stroke-dasharray="24 14" rx="20"/>
+<ellipse cx="600" cy="496" rx="312" ry="384" fill="#2f6fdb" stroke="#000" stroke-width="8"/>
+<path d="M288 280 Q600 -40 912 280 L840 200 L720 256 L600 160 L480 256 L360 200 Z" fill="#163a78"/>
+<ellipse cx="491.99999999999994" cy="384" rx="112" ry="80" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="491.99999999999994" cy="384" r="20" fill="#000"/>
+<ellipse cx="708" cy="384" rx="112" ry="80" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="708" cy="384" r="20" fill="#000"/>
+<ellipse cx="600" cy="576" rx="48" ry="56.00000000000001" fill="#000"/><path d="M876 240 q20 40 0 60 q-20 -20 0 -60" fill="#9ad0ff" stroke="#000" stroke-width="3"/>
+<rect x="17.6" y="568.9999999999999" width="1164.8" height="213.40000000000003" rx="17.6" fill="rgba(255,255,255,0.8)"/><text x="600" y="626.1999999999999" font-family="Arial, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">Personaje azul · Expresión de sorpresa</text><text x="600" y="683.3999999999999" font-family="Arial, sans-serif" font-size="35.2" font-weight="400" text-anchor="middle" fill="#111111">char.blue.surprise</text><text x="600" y="740.5999999999999" font-family="Arial, sans-serif" font-size="35.2" font-weight="400" text-anchor="middle" fill="#111111">1200×800 · 3:2</text>
+</svg>

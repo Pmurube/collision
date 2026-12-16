@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+<rect x="4" y="4" width="992" height="1392" fill="none" stroke="#e63946" stroke-width="6" stroke-dasharray="24 14" rx="20"/>
+
+<path d="M350 770.0000000000001 L250 1190 M650 770.0000000000001 L750 1190" stroke="#000" stroke-width="70" stroke-linecap="round"/><path d="M350 770.0000000000001 L250 1190 M650 770.0000000000001 L750 1190" stroke="#e63946" stroke-width="50" stroke-linecap="round"/>
+<path d="M300 784 L700 784 L640 1008 L360 1008 Z" fill="#e63946" stroke="#000" stroke-width="8"/>
+<path d="M380 1008 L330 1358 M620 1008 L670 1358" stroke="#000" stroke-width="80" stroke-linecap="round"/>
+<circle cx="500" cy="644" r="120" fill="#e63946" stroke="#000" stroke-width="8"/>
+<text x="500" y="112" font-family="Arial, sans-serif" font-size="70" font-weight="900" text-anchor="middle" fill="#e63946">DERROTA</text>
+<rect x="20.400000000000002" y="1132.25" width="959.2" height="247.35000000000002" rx="20.400000000000002" fill="rgba(255,255,255,0.8)"/><text x="500" y="1198.55" font-family="Arial, sans-serif" font-size="51" font-weight="700" text-anchor="middle" fill="#111111">Personaje rojo · Pose de derrota</text><text x="500" y="1264.85" font-family="Arial, sans-serif" font-size="40.800000000000004" font-weight="400" text-anchor="middle" fill="#111111">char.red.defeat</text><text x="500" y="1331.15" font-family="Arial, sans-serif" font-size="40.800000000000004" font-weight="400" text-anchor="middle" fill="#111111">1000×1400 · 5:7</text>
+</svg>

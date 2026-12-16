@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1000" viewBox="0 0 600 1000">
+<rect x="4" y="4" width="592" height="992" fill="none" stroke="#2f6fdb" stroke-width="6" stroke-dasharray="24 14" rx="20"/>
+<ellipse cx="300" cy="965" rx="168.00000000000003" ry="20" fill="rgba(0,0,0,0.35)"/>
+<path d="M168 330 Q300 270 432 330 L402 680 L384 960 L318 960 L300 720 L282 960 L216 960 L198 680 Z" fill="#2f6fdb" stroke="#000" stroke-width="6"/>
+<circle cx="300" cy="200" r="96" fill="#2f6fdb" stroke="#000" stroke-width="6"/>
+<ellipse cx="263.52" cy="200" rx="15.36" ry="21.12" fill="#fff"/><ellipse cx="336.48" cy="200" rx="15.36" ry="21.12" fill="#fff"/><path d="M242.4 166.4 L285.6 180.8 M357.6 166.4 L314.4 180.8" stroke="#000" stroke-width="9.600000000000001"/>
+<text x="300" y="80" font-family="Arial, sans-serif" font-size="36" font-weight="900" text-anchor="middle" fill="#2f6fdb">DE FRENTE</text>
+<path d="M131.99999999999997 704 L266.4 552.8 L333.6 687.2 L468 536" stroke="#ffd60a" stroke-width="30.240000000000006" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="9.200000000000001" y="874.25" width="581.6" height="111.55000000000001" rx="9.200000000000001" fill="rgba(255,255,255,0.8)"/><text x="300" y="904.15" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">Personaje azul · De frente · cambio brusco</text><text x="300" y="934.05" font-family="Arial, sans-serif" font-size="18.400000000000002" font-weight="400" text-anchor="middle" fill="#111111">char.blue.front_switch</text><text x="300" y="963.95" font-family="Arial, sans-serif" font-size="18.400000000000002" font-weight="400" text-anchor="middle" fill="#111111">600×1000 · 3:5</text>
+</svg>

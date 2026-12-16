@@ -1,0 +1,9 @@
+# Audio de COLLISION
+
+Coloca aquí los archivos con el nombre exacto de su identificador (ver AUDIO_NECESARIO.md en la raíz):
+
+- music/  → mus_menu.mp3, mus_tension.mp3, …
+- sfx/    → sfx_confirm.mp3, sfx_collision.mp3, …
+- voice/red/ y voice/blue/ → una voz japonesa por frase: obj_collide_1.mp3, decl_pass_left.mp3, …
+
+Si falta un archivo, el juego funciona igualmente (en silencio).

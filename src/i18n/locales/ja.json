@@ -1,0 +1,242 @@
+{
+  "app": {
+    "title": "COLLISION",
+    "tagline": "道ですれ違うための…壮絶なる心理戦。"
+  },
+  "menu": {
+    "play": "プレイ",
+    "howToPlay": "遊び方",
+    "settings": "設定",
+    "language": "言語",
+    "back": "戻る",
+    "menu": "メニュー"
+  },
+  "lang": {
+    "es": "Español",
+    "en": "English",
+    "ja": "日本語"
+  },
+  "mode": {
+    "title": "モード選択",
+    "vsBot": "コンピューター対戦",
+    "vsBotDesc": "コンピューターが操るライバルと対決。",
+    "online": "オンライン対戦",
+    "onlineDesc": "別々の端末で二人が対決。",
+    "comingSoon": "近日公開"
+  },
+  "setup": {
+    "title": "決闘の設定",
+    "difficulty": "難易度",
+    "points": "勝利ポイント",
+    "pointsOption": "{n}ポイント先取",
+    "start": "開始"
+  },
+  "difficulty": {
+    "EASY": "かんたん",
+    "NORMAL": "ふつう",
+    "HARD": "むずかしい",
+    "EASY_desc": "衝動的で予測不能。ほとんど何も覚えていない。",
+    "NORMAL_desc": "あなたの選択と宣言を覚えている。",
+    "HARD_desc": "パターンを読み、戦略を切り替える。"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "言語",
+    "master": "全体音量",
+    "music": "音楽",
+    "sfx": "効果音",
+    "voice": "ボイス",
+    "mute": "ミュート",
+    "unmute": "ミュート解除",
+    "sound": "サウンド",
+    "soundOn": "オン",
+    "soundOff": "ミュート中",
+    "animSpeed": "アニメーション速度",
+    "animNormal": "通常",
+    "animFast": "高速",
+    "voiceNote": "キャラクターは常に日本語で話します。字幕は選択した言語で表示されます。",
+    "audioMissingNote": "試作版：音声ファイルはまだありません。追加されるまで無音で動作します。"
+  },
+  "hud": {
+    "you": "あなた",
+    "rival": "ライバル",
+    "round": "第{n}ラウンド",
+    "target": "{n}ポイント先取",
+    "tiebreak": "タイブレーク",
+    "seconds": "{s}秒",
+    "timeLeft": "残り時間"
+  },
+  "phase": {
+    "OBJECTIVE": "フェーズ0・運命",
+    "DECLARATION": "フェーズ1・宣言",
+    "FEINT": "フェーズ2・フェイント",
+    "FINAL_DECISION": "フェーズ3・最後の一秒",
+    "RESOLUTION": "フェーズ4・決着",
+    "ROUND_RESULT": "ラウンド結果",
+    "DUEL_RESULT": "決闘の結果"
+  },
+  "goal": {
+    "COLLIDE": "ぶつかれ",
+    "AVOID": "ぶつかるな"
+  },
+  "objective": {
+    "yourMission": "あなたの使命",
+    "secretNote": "使命を知っているのはあなただけ。ライバルも密かに自分の使命を受け取った。",
+    "continue": "了解"
+  },
+  "declarations": {
+    "PASS_LEFT": "俺は自分の左を通る",
+    "PASS_RIGHT": "俺は自分の右を通る",
+    "WANT_COLLIDE": "お前とぶつかりたい",
+    "WANT_AVOID": "お前とはぶつかりたくない",
+    "NO_REVEAL": "俺の戦略は明かさない"
+  },
+  "declaration": {
+    "prompt": "ライバルに何と言う？",
+    "hint": "嘘をついてもいい。宣言に縛られることはない。",
+    "rivalSays": "ライバルの宣言",
+    "youSay": "あなたの宣言"
+  },
+  "action": {
+    "confirm": "決定",
+    "waiting": "決定済み。ライバルを待っています…",
+    "chooseFirst": "選択してください",
+    "skip": "スキップ ▸▸",
+    "KEEP": "そのまま",
+    "SWITCH": "切り替え"
+  },
+  "direction": {
+    "LEFT": "左",
+    "RIGHT": "右"
+  },
+  "dir": {
+    "LEFT": "左",
+    "RIGHT": "右"
+  },
+  "feint": {
+    "prompt": "フェイントを選べ：最初の一歩はどちらへ？",
+    "hint": "左右は「自分のキャラクター」から見た向き。あなたは真後ろにいるので、キャラの右＝あなたの右。",
+    "yourFeint": "あなたは自分の{dir}へフェイント",
+    "rivalFeint": "ライバルは「自分の」{dir}へフェイント",
+    "rivalOnScreen": "画面上では{side}へ",
+    "ifBothKeep": "二人ともそのままなら：{outcome}"
+  },
+  "outcome": {
+    "collision": "衝突",
+    "dodge": "回避"
+  },
+  "final": {
+    "prompt": "最後の一秒！そのままか、切り替えか？",
+    "keepDesc": "自分の{dir}へ進み続ける",
+    "switchDesc": "自分の{dir}へ切り替える"
+  },
+  "resolution": {
+    "finalMoves": "最終的な動き",
+    "youWent": "あなた：{action} → 自分の{dir}へ",
+    "rivalWent": "ライバル：{action} → 「自分の」{dir}へ",
+    "collision": "衝突！",
+    "dodge": "完璧な回避！",
+    "goalsRevealed": "使命の公開",
+    "yourGoal": "あなたの使命",
+    "rivalGoal": "ライバルの使命",
+    "achieved": "達成・+1",
+    "failed": "失敗・+0",
+    "cenitalLabel": "真上からの視点"
+  },
+  "roundWinner": {
+    "you": "このラウンドはあなたの勝ち！",
+    "rival": "このラウンドはライバルの勝ち",
+    "both": "二人とも勝利！",
+    "none": "勝者なし"
+  },
+  "roundResult": {
+    "title": "第{n}ラウンド",
+    "physical": "何が起きたか",
+    "points": "獲得ポイント",
+    "score": "スコア",
+    "continue": "次のラウンドへ",
+    "toDuelResult": "決闘の結果を見る",
+    "tiebreakNext": "目標点で同点！タイブレークを行います。",
+    "whyCollide": "左と右、違う方向へ進んだ：衝突した。",
+    "whyDodge": "二人とも「自分の」同じ側へ進んだ：すれ違った。"
+  },
+  "duelResult": {
+    "victory": "勝利！",
+    "defeat": "敗北",
+    "finalScore": "最終スコア",
+    "playAgain": "もう一度",
+    "menu": "メニュー",
+    "scoreExplainYou": "ライバルより多いポイントで目標に到達した。",
+    "scoreExplainRival": "ライバルがあなたより多いポイントで目標に到達した。",
+    "timeoutTitle": "時間切れによる敗北",
+    "timeoutExplain": "「{phase}」で決定する前に時間切れになった。COLLISIONでは、決断しない者が敗れる。"
+  },
+  "tutorial": {
+    "title": "遊び方",
+    "s1": "二人が向かい合って歩いてくる。毎ラウンド、秘密の使命「ぶつかれ」か「ぶつかるな」が与えられる。ライバルの使命は分からない。",
+    "s2": "1・宣言（10秒）：ライバルに何かを告げる。嘘でもいい。",
+    "s3": "2・フェイント（7秒）：自分の左か右へ最初の一歩。ライバルの動きも見える。",
+    "s4": "3・最後の一秒（5秒）：方向を「そのまま」にするか「切り替え」るか。",
+    "s5": "4・決着：衝突したかが分かり、使命が公開され、達成した使命ごとに1ポイント。二人とも、片方だけ、誰も得点しないこともある。",
+    "s6": "時間内に決定しないと、時間切れで決闘に負ける。",
+    "directionsTitle": "左右は常に「それぞれのキャラクター」から見た向き",
+    "ownLabel": "あなた（後ろ姿）：あなたの右＝画面の右。",
+    "rivalLabel": "ライバル（正面）：ライバルの右＝画面の左。",
+    "rule": "二人とも自分の左、または二人とも自分の右へ：すれ違う。片方が左、もう片方が右へ：衝突！",
+    "goal": "先に目標点（3・5・7）に、相手より多い点で到達した方が勝ち。同点で到達したらタイブレーク。",
+    "theirLeft": "相手の左",
+    "theirRight": "相手の右",
+    "yourLeft": "自分の左",
+    "yourRight": "自分の右"
+  },
+  "speaker": {
+    "you": "あなた",
+    "rival": "ライバル"
+  },
+  "errors": {
+    "generic": "エラーが発生しました。メニューに戻ってもう一度お試しください。",
+    "ALREADY_CONFIRMED": "この選択はすでに決定済みです。",
+    "INVALID_PHASE": "その操作は今はできません。"
+  },
+  "phrases": {
+    "intro_1": "お前が…俺に向かって歩いてくる者か…",
+    "intro_2": "この歩道は、二人には狭すぎる。",
+    "intro_3": "この交差を、俺は一生待っていた。",
+    "obj_collide_1": "何が起ころうと、我らの道は交わらねばならない。",
+    "obj_collide_2": "この邂逅は星に…そして歩道に刻まれている。",
+    "obj_collide_3": "俺の肩が、お前の肩を求めている。",
+    "obj_avoid_1": "我らの運命は決して交わってはならない。",
+    "obj_avoid_2": "触れることも、目を合わせることも許されない。",
+    "obj_avoid_3": "桜の間を吹き抜ける風のように、この道を抜けてみせる。",
+    "decl_pass_left": "俺は左を通る。",
+    "decl_pass_right": "俺は右を通る。",
+    "decl_want_collide": "お前とぶつかりたい。",
+    "decl_want_avoid": "お前とはぶつかりたくない。",
+    "decl_no_reveal": "俺の戦略は明かさない。",
+    "feint_1": "最初の一歩から、すでに罠だ！",
+    "feint_2": "見えたか？今の一歩には三つの意図がある。",
+    "feint_3": "俺のフェイントにアスファルトが震える。",
+    "final_1": "お前の動きはすべて見切った！",
+    "final_2": "俺の戦略からは逃れられない！",
+    "final_3": "この一秒は永遠に続く。",
+    "switch_1": "龍の歩法・転換！",
+    "switch_2": "真の道は、もう一方だ！",
+    "switch_3": "斬風転身！",
+    "keep_1": "我が道はただ一つ。",
+    "keep_2": "真の戦士は迷わない。",
+    "keep_3": "運命へ真っすぐ進むのみ。",
+    "collision_1": "肩と肩が、運命を封じた！",
+    "collision_2": "衝撃が街全体を揺るがした！",
+    "collision_3": "避けられぬ…運命だった。",
+    "dodge_1": "かすりもしなかったな。",
+    "dodge_2": "二つの魂、二つの道。",
+    "dodge_3": "二つの彗星のようにすれ違った。",
+    "victory_1": "この歩道は、今や俺のものだ。",
+    "victory_2": "すべて計画通りだ。",
+    "victory_3": "お前とすれ違った者の名を覚えておけ。",
+    "defeat_1": "馬鹿な…俺の歩みを読んだというのか…",
+    "defeat_2": "この道に…拒まれた…",
+    "defeat_3": "また歩き出す。そして次こそは…",
+    "timeout_1": "迷った…そして運命は俺を置いていった。"
+  }
+}
