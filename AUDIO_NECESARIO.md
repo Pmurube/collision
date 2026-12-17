@@ -7,15 +7,12 @@
 
 1. Exporta el archivo con el **identificador exacto** como nombre: p. ej. `sfx_collision.mp3`.
 2. Súbelo a la carpeta indicada dentro de `public/assets/`.
-3. Formatos aceptados (por orden de preferencia): `.mp3`, `.ogg`, `.m4a`, `.wav`. Recomendado: **.mp3** (máxima compatibilidad) o .ogg.
-4. Si un archivo **no existe**, el juego sigue funcionando en silencio y **sin errores** (solo intenta reproducir los archivos que encuentra).
-5. Con `npm run dev` en marcha, al añadir o borrar un archivo la página se recarga sola.
+3. Formatos aceptados (por orden de preferencia): `.mp3`, `.ogg`, `.m4a`, `.wav`. Recomendado: **.mp3**.
+4. Si un archivo **no existe**, el juego sigue funcionando en silencio y **sin errores**.
 
-Recomendaciones técnicas: 44,1 kHz, estéreo para música y mono para voces/efectos, normalizado a −14 LUFS (música) y −16 LUFS (voces), picos por debajo de −1 dBFS. Efectos sin silencio al principio.
+Recomendaciones técnicas: 44,1 kHz, estéreo para música y mono para voces/efectos, −14 LUFS (música) y −16 LUFS (voces), picos por debajo de −1 dBFS.
 
-Controles disponibles en el juego: volumen general, música, efectos y voces (0–100), botón de silencio global (siempre visible arriba a la derecha) y preferencia guardada en el navegador.
-
-Nota: los navegadores no permiten reproducir sonido hasta que el jugador toca la pantalla por primera vez. La música del menú empezará tras el primer toque.
+Los navegadores no permiten reproducir sonido hasta que el jugador toca la pantalla por primera vez.
 
 ## Música
 
@@ -46,11 +43,10 @@ Nota: los navegadores no permiten reproducir sonido hasta que el jugador toca la
 ## Voces
 
 - **Los personajes hablan SIEMPRE en japonés**, sea cual sea el idioma de la interfaz.
-- Los **subtítulos** aparecen en el idioma elegido (ES/EN/JA) y salen de `src/i18n/locales/*.json` → `phrases.<id>`.
-- **Cada personaje graba todas las frases** (en online cualquiera puede ser el propio o el rival).
-- Ruta: `public/assets/audio/voice/<personaje>/<identificador>.mp3` → personajes del prototipo: `red` y `blue`.
+- Los **subtítulos** aparecen en el idioma elegido, **en la zona de animación** (debajo de la escena), nunca en el panel de acciones.
+- **Cada personaje graba todas las frases**. Ruta: `public/assets/audio/voice/<personaje>/<identificador>.mp3` (`red` y `blue`).
 - Total: **39 frases × 2 personajes = 78 archivos**.
-- Tono: anime shōnen, extremadamente serio y épico (el humor está en el contraste con la situación trivial).
+- Tono: anime shōnen, extremadamente serio y épico.
 
 | # | Identificador | Contexto | Guion japonés (voz) | Subtítulo ES | Subtítulo EN | Duración aprox. | Momento de reproducción | Archivos |
 |---|---|---|---|---|---|---|---|---|
@@ -93,9 +89,3 @@ Nota: los navegadores no permiten reproducir sonido hasta que el jugador toca la
 | 37 | `defeat_2` | defeat | この道に…拒まれた… | La calle… me ha rechazado. | The street… has rejected me. | 1.9 s | Resultado del duelo: el PROPIO personaje si pierde por puntos | `voice/red/defeat_2.mp3`, `voice/blue/defeat_2.mp3` |
 | 38 | `defeat_3` | defeat | また歩き出す。そして次こそは… | Volveré a caminar. Y esa vez… | I will walk again. And next time… | 2.3 s | Resultado del duelo: el PROPIO personaje si pierde por puntos | `voice/red/defeat_3.mp3`, `voice/blue/defeat_3.mp3` |
 | 39 | `timeout_1` | timeout | 迷った…そして運命は俺を置いていった。 | Dudé… y el destino siguió sin mí. | I hesitated… and destiny moved on without me. | 2.6 s | Resultado del duelo: el PROPIO personaje si pierde por inactividad o por abandono | `voice/red/timeout_1.mp3`, `voice/blue/timeout_1.mp3` |
-
-## Notas
-
-- Las frases se eligen al azar **dentro de su contexto** y nunca contradicen lo ocurrido (las de choque solo suenan si hay choque, las de cambio solo si ese personaje cambió, etc.).
-- Las frases de la fase 3 («¡He previsto todos tus movimientos!»…) son solo narrativas: no revelan ninguna decisión.
-- Para añadir frases: crea la entrada en `src/content/phrases.ts` y su subtítulo en los tres archivos de idioma (un test comprueba que no falte ninguno).

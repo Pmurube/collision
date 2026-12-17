@@ -25,6 +25,10 @@ describe('Traducciones', () => {
     expect(translate('ja', 'hud.format', { n: 3 })).toBe('3本勝負');
     expect(translate('es', 'setup.bestOf', { n: 3 })).toBe('Mejor de 3');
   });
+  it('texto del formato de duelo (v0.3)', () => {
+    expect(translate('es', 'setup.bestOfDesc', { n: 3 })).toBe('3 rondas. Si hay empate, se juega una más.');
+    expect(translate('es', 'setup.bestOfDesc', { n: 5 })).toBe('5 rondas. Si hay empate, se juega una más.');
+  });
   it('las frases obligatorias existen', () => {
     expect(translate('es', 'phrases.obj_collide_1')).toBe('No importa lo que ocurra. Nuestros caminos deben cruzarse.');
     expect(translate('es', 'phrases.obj_avoid_1')).toBe('Nuestros destinos jamás deben encontrarse.');

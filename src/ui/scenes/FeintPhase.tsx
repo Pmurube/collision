@@ -8,9 +8,8 @@ import type { PlayerView } from '../../engine/view';
 import { Asset, Button } from '../components/common';
 import { useSequence } from '../../animation/useSequence';
 import { TIMINGS } from '../../animation/timings';
-import { PhaseLayout } from './PhaseLayout';
+import { PhaseLayout, WatchControls } from './PhaseLayout';
 import { StreetStage } from './stages';
-import { DeclarationReminder, FeintInfo } from './infoBits';
 import { arrowFor, ownChar, ownFeintPose, ownSide, rivalChar, rivalFeintPose, rivalSide } from './helpers';
 
 /** FASE 2 · EL AMAGO */
@@ -40,18 +39,19 @@ export function FeintPhase({ view, ctl }: { view: PlayerView; ctl: MatchControll
 
   const ownF = view.own.feint;
   const rivF = view.rival.feint;
-  const own = revealed && ownF
-    ? { character: ownChar(view), pose: ownFeintPose(ownF), side: ownSide(view, ownF) * 0.6, label: arrowFor(ownSide(view, ownF)), trail: seq.step === 0 }
-    : { character: ownChar(view), pose: 'back_walk' as const, side: 0 };
-  const rival = revealed && rivF
-    ? { character: rivalChar(view), pose: rivalFeintPose(rivF), side: rivalSide(view, rivF) * 0.6, label: arrowFor(rivalSide(view, rivF)), trail: seq.step === 0 }
-    : { character: rivalChar(view), pose: 'front_walk' as const, side: 0 };
+  const own =
+    revealed && ownF
+      ? { character: ownChar(view), pose: ownFeintPose(ownF), side: ownSide(view, ownF) * 0.6, label: arrowFor(ownSide(view, ownF)), trail: seq.step === 0 }
+      : { character: ownChar(view), pose: 'back_walk' as const, side: 0 };
+  const rival =
+    revealed && rivF
+      ? { character: rivalChar(view), pose: rivalFeintPose(rivF), side: rivalSide(view, rivF) * 0.6, label: arrowFor(rivalSide(view, rivF)), trail: seq.step === 0 }
+      : { character: rivalChar(view), pose: 'front_walk' as const, side: 0 };
 
   return (
     <PhaseLayout
       scene={
         <StreetStage own={own} rival={rival} walking={!revealed}>
-          <DeclarationReminder view={view} />
           {revealed && <Asset id="fx.sfx_dododo" className="ono ono--corner anim-slam" />}
         </StreetStage>
       }
@@ -62,15 +62,7 @@ export function FeintPhase({ view, ctl }: { view: PlayerView; ctl: MatchControll
             <p className="hint">{t('feint.hint')}</p>
             <div className="choice-grid choice-grid--two">
               {DIRECTIONS.map((d) => (
-                <Button
-                  key={d}
-                  variant="choice"
-                  className="btn--direction"
-                  selected={selected === d}
-                  disabled={confirmed}
-                  onClick={() => setSelected(d)}
-                  data-testid={`feint-${d}`}
-                >
+                <Button key={d} variant="choice" className="btn--direction" selected={selected === d} disabled={confirmed} onClick={() => setSelected(d)} data-testid={`feint-${d}`}>
                   <span className="btn__row">
                     {d === 'LEFT' && <Asset id="ui.icon_left" className="btn__icon" />}
                     {t(`direction.${d}`)}
@@ -80,7 +72,7 @@ export function FeintPhase({ view, ctl }: { view: PlayerView; ctl: MatchControll
               ))}
             </div>
             {confirmed ? (
-              <p className="status" data-testid="waiting">{t('action.waiting')}</p>
+              <p className="status-msg" data-testid="waiting">{t('action.waiting')}</p>
             ) : (
               <Button variant="primary" className="btn--big" disabled={!selected} onClick={confirm} data-testid="confirm">
                 {selected ? t('action.confirm') : t('action.chooseFirst')}
@@ -88,10 +80,7 @@ export function FeintPhase({ view, ctl }: { view: PlayerView; ctl: MatchControll
             )}
           </>
         ) : (
-          <>
-            <FeintInfo view={view} />
-            <Button variant="ghost" onClick={seq.skip} data-testid="skip">{t('action.skip')}</Button>
-          </>
+          <WatchControls label={t('action.watching')} skipLabel={t('action.skip')} onSkip={seq.skip} />
         )
       }
     />

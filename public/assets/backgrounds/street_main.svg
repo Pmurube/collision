@@ -3,9 +3,6 @@
 <rect width="1920" height="1920" fill="url(#g)"/>
 <polygon points="883.2,345.59999999999997 1036.8000000000002,345.59999999999997 1881.6,1920 38.4,1920" fill="#8d99ae" stroke="#000" stroke-width="6"/>
 <line x1="960" y1="345.59999999999997" x2="960" y2="1920" stroke="#fff" stroke-width="10" stroke-dasharray="60 40"/>
-<text x="480" y="1728" font-family="Arial" font-size="56" fill="#fff" text-anchor="middle" opacity="0.7">CARRIL IZQUIERDO (pantalla)</text>
-<text x="1440" y="1728" font-family="Arial" font-size="56" fill="#fff" text-anchor="middle" opacity="0.7">CARRIL DERECHO (pantalla)</text>
-<rect x="420" y="420" width="1080" height="1080" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="20 20"/>
-<text x="960" y="470" font-family="Arial" font-size="36" fill="#fff" fill-opacity="0.6" text-anchor="middle">zona segura 1080×1080</text>
-<g transform="translate(384,76.8)"><rect x="6" y="190.05" width="1140" height="72.75" rx="6" fill="rgba(0,0,0,0.55)"/><text x="576" y="209.55" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">Calle principal (3ª persona)</text><text x="576" y="229.05" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">bg.street_main</text><text x="576" y="248.55" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">1920×1920 · 1:1 (zona segura central 1080×1080)</text></g>
+<rect x="420" y="420" width="1080" height="1080" fill="none" stroke="#fff" stroke-opacity="0.2" stroke-width="4" stroke-dasharray="20 20"/>
+<g transform="translate(384,76.8)" opacity="0.7"><rect x="6" y="190.05" width="1140" height="72.75" rx="6" fill="rgba(0,0,0,0.55)"/><text x="576" y="209.55" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">Calle principal (3ª persona)</text><text x="576" y="229.05" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">bg.street_main</text><text x="576" y="248.55" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#ffffff">1920×1920 · 1:1 (zona segura central 1080×1080)</text></g>
 </svg>

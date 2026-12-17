@@ -26,22 +26,9 @@ export type Declaration =
   | 'WANT_COLLIDE' // "Quiero chocarme contigo"
   | 'WANT_AVOID' // "No quiero chocarme contigo"
   | 'NO_REVEAL'; // "No pienso revelar mi estrategia"
-export const DECLARATIONS: readonly Declaration[] = [
-  'PASS_LEFT',
-  'PASS_RIGHT',
-  'WANT_COLLIDE',
-  'WANT_AVOID',
-  'NO_REVEAL',
-] as const;
+export const DECLARATIONS: readonly Declaration[] = ['PASS_LEFT', 'PASS_RIGHT', 'WANT_COLLIDE', 'WANT_AVOID', 'NO_REVEAL'] as const;
 
-export type Phase =
-  | 'OBJECTIVE'
-  | 'DECLARATION'
-  | 'FEINT'
-  | 'FINAL_DECISION'
-  | 'RESOLUTION'
-  | 'ROUND_RESULT'
-  | 'DUEL_RESULT';
+export type Phase = 'OBJECTIVE' | 'DECLARATION' | 'FEINT' | 'FINAL_DECISION' | 'RESOLUTION' | 'ROUND_RESULT' | 'DUEL_RESULT';
 
 export type TimedPhase = 'DECLARATION' | 'FEINT' | 'FINAL_DECISION';
 export const TIMED_PHASES: readonly TimedPhase[] = ['DECLARATION', 'FEINT', 'FINAL_DECISION'] as const;

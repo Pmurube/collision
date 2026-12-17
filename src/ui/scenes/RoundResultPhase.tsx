@@ -22,9 +22,7 @@ export function RoundResultPhase({ view, ctl }: { view: PlayerView; ctl: MatchCo
         <div className="stage stage--card" style={{ backgroundImage: `url(${assetUrl(res.collided ? 'bg.impact' : 'bg.speed')})` }}>
           <div className="card anim-slam" data-testid="round-result">
             <h2>{t('roundResult.title', { n: view.roundIndex })}</h2>
-            <p className={`card__physical ${res.collided ? 'txt-hit' : 'txt-dodge'}`}>
-              {t(res.collided ? 'resolution.collision' : 'resolution.dodge')}
-            </p>
+            <p className={`card__physical ${res.collided ? 'txt-hit' : 'txt-dodge'}`}>{t(res.collided ? 'resolution.collision' : 'resolution.dodge')}</p>
             <p className="card__why">{t(res.collided ? 'roundResult.whyCollide' : 'roundResult.whyDodge')}</p>
             <table className="card__table">
               <tbody>
@@ -51,7 +49,11 @@ export function RoundResultPhase({ view, ctl }: { view: PlayerView; ctl: MatchCo
               </tbody>
             </table>
             <p className="txt-big">{t(`roundWinner.${roundWinnerKey(view)}`)}</p>
-            {tiebreakNext && <p className="tiebreak-note" data-testid="tiebreak-next">{t('roundResult.tiebreakNext')}</p>}
+            {tiebreakNext && (
+              <p className="tiebreak-note" data-testid="tiebreak-next">
+                {t('roundResult.tiebreakNext')}
+              </p>
+            )}
           </div>
         </div>
       }

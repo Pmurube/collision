@@ -11,15 +11,7 @@ import { actionToReach, collides, oppositeDirection } from '../engine/rules';
 import { chance, pick, weightedPick } from '../engine/random';
 import { DECLARATIONS, DIRECTIONS, type Declaration, type Direction, type FinalAction } from '../engine/types';
 import type { PlayerView } from '../engine/view';
-import {
-  declaredDirection,
-  feintHonesty,
-  finalHonesty,
-  goalHonesty,
-  recent,
-  smoothed,
-  switchRate,
-} from './analysis';
+import { declaredDirection, feintHonesty, finalHonesty, goalHonesty, recent, smoothed, switchRate } from './analysis';
 import { DIFFICULTY_SETTINGS } from './config';
 import type { BotBrain, BotProfile, Difficulty, Rng } from './types';
 
@@ -113,10 +105,7 @@ export class LocalBot implements BotBrain {
     const s = this.settings;
     const humanFeint = view.rival.feint;
     const botFeint = view.own.feint;
-    if (!humanFeint || !botFeint) {
-      // No debería ocurrir: sin amagos revelados decide al azar.
-      return pick(rng, ['KEEP', 'SWITCH'] as const);
-    }
+    if (!humanFeint || !botFeint) return pick(rng, ['KEEP', 'SWITCH'] as const);
     const history = recent(view.history, s.memoryRounds);
     const opp = view.opponent;
 
@@ -165,8 +154,7 @@ export class LocalBot implements BotBrain {
     //    Si el bot va a SU izquierda: chocan si el humano va a SU derecha.
     const successIfLeft = view.ownGoal === 'COLLIDE' ? 1 - pHumanLeft : pHumanLeft;
     const margin = Math.abs(successIfLeft - 0.5);
-    let choice: Direction =
-      margin < 0.001 ? pick(rng, DIRECTIONS) : successIfLeft > 0.5 ? 'LEFT' : 'RIGHT';
+    let choice: Direction = margin < 0.001 ? pick(rng, DIRECTIONS) : successIfLeft > 0.5 ? 'LEFT' : 'RIGHT';
 
     let noise = s.noise;
     if (this.currentProfile === 'IMPULSIVE' && margin < 0.15) choice = botFeint; // se deja llevar: mantiene

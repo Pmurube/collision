@@ -17,8 +17,12 @@ export function TitleScreen({ onPlay, onTutorial, onSettings }: { onPlay: () => 
         <h1 className="sr-only">{t('app.title')}</h1>
         <p className="title__tagline">{t('app.tagline')}</p>
         <div className="menu">
-          <Button variant="primary" className="btn--big" onClick={onPlay} data-testid="menu-play">{t('menu.play')}</Button>
-          <Button onClick={onTutorial} data-testid="menu-tutorial">{t('menu.howToPlay')}</Button>
+          <Button variant="primary" className="btn--big" onClick={onPlay} data-testid="menu-play">
+            {t('menu.play')}
+          </Button>
+          <Button onClick={onTutorial} data-testid="menu-tutorial">
+            {t('menu.howToPlay')}
+          </Button>
           <Button onClick={onSettings} data-testid="menu-settings">
             <span className="btn__row">
               <Asset id="ui.icon_settings" className="btn__icon" />
@@ -98,14 +102,7 @@ export function SettingsScreen({ onBack, onHome }: { onBack: () => void; onHome:
   const slider = (key: 'master' | 'music' | 'sfx' | 'voice') => (
     <label className="slider" key={key}>
       <span>{t(`settings.${key}`)}</span>
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={Math.round(settings[key] * 100)}
-        onChange={(e) => update({ [key]: Number(e.target.value) / 100 })}
-        data-testid={`vol-${key}`}
-      />
+      <input type="range" min={0} max={100} value={Math.round(settings[key] * 100)} onChange={(e) => update({ [key]: Number(e.target.value) / 100 })} data-testid={`vol-${key}`} />
       <output>{Math.round(settings[key] * 100)}</output>
     </label>
   );

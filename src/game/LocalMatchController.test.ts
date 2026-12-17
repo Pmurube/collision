@@ -11,8 +11,7 @@ const fakeScheduler: Scheduler = {
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
-const make = (seed = 1, bestOf: 3 | 5 = 3) =>
-  new LocalMatchController({ bestOf, difficulty: 'NORMAL', seed, scheduler: fakeScheduler });
+const make = (seed = 1, bestOf: 3 | 5 = 3) => new LocalMatchController({ bestOf, difficulty: 'NORMAL', seed, scheduler: fakeScheduler });
 
 describe('Controlador local y temporizadores', () => {
   it('la máquina reconoce su objetivo sola; el humano debe pulsar continuar', () => {

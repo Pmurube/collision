@@ -10,22 +10,19 @@
 3. Súbela a la misma carpeta que el `.svg` (no hace falta borrar el `.svg`).
 4. El juego usa automáticamente la versión definitiva con esta prioridad: **.webp > .png > .jpg > .svg**.
 
-Ejemplo: `public/assets/characters/red/back_neutral.svg` → sube `public/assets/characters/red/back_neutral.webp`.
-
 ## Reglas generales de producción
 
-- **Sin texto traducible dentro de las imágenes.** Todos los textos (misiones, declaraciones, resultados…) los pone el juego en ES/EN/JA. Únicas excepciones: el logotipo (marca) y las onomatopeyas japonesas (son dibujo).
+- **Sin texto traducible dentro de las imágenes.** Únicas excepciones: el logotipo (marca) y las onomatopeyas japonesas (son dibujo).
 - **Personajes y efectos con transparencia** (canal alfa). Fondos sin transparencia.
-- **Respeta las dimensiones y la proporción**: el código escala por altura; si cambias la proporción, el personaje se verá más ancho o más estrecho.
-- **Punto de anclaje**: es el punto que el código coloca en la posición del personaje. En los cuerpos enteros son **los pies (centro inferior)**: deja el personaje apoyado en el borde inferior del lienzo, sin margen debajo.
+- **Respeta las dimensiones y la proporción**: el código escala por altura.
+- **Punto de anclaje** de los cuerpos enteros: **los pies (centro inferior)**. Deja el personaje apoyado en el borde inferior del lienzo.
 - **Direcciones relativas — MUY IMPORTANTE**: `*_feint_left` significa "hacia la izquierda DEL PERSONAJE".
   - De espaldas (`back_*`): su izquierda = izquierda de la pantalla.
   - De frente (`front_*`): su izquierda = **derecha** de la pantalla.
   - **No reflejes** una imagen de espaldas para obtener la de frente: son dibujos distintos.
-- **Fondos 1920×1920**: se recortan para ocupar la escena en vertical (móvil) y en horizontal (escritorio). Mantén lo importante dentro de la **zona segura central de 1080×1080**.
-- **Logotipo**: además de la portada, aparece muy pequeño (≈26 px de alto, 20 px en móviles estrechos) como botón arriba a la izquierda. Comprueba que se lee a ese tamaño.
+- **Fondos 1920×1920**: se recortan según la pantalla. Lo importante, dentro de la **zona segura central de 1080×1080**. En escritorio la zona de animación es más estrecha (la columna derecha la ocupan los paneles), así que el recorte lateral es mayor.
+- **Logotipo**: también aparece muy pequeño (≈24 px de alto, 20 px en móviles estrechos) como botón arriba a la izquierda.
 - Peso orientativo: personajes < 300 KB, fondos < 600 KB (WebP calidad 80–85).
-- Animación: el prototipo usa "manga animado" (desplazamientos, zooms, sacudidas por código). Todas las piezas son **estáticas** salvo que se indique lo contrario.
 
 ## Personajes del prototipo
 
@@ -34,7 +31,7 @@ Ejemplo: `public/assets/characters/red/back_neutral.svg` → sube `public/assets
 | `red` | Personaje rojo | #e63946 | Protagonista (humano en el prototipo) |
 | `blue` | Personaje azul | #2f6fdb | Rival (máquina en el prototipo) |
 
-Cada personaje necesita **las mismas 16 piezas** (los dos deben poder aparecer de espaldas y de frente cuando exista el modo online).
+Cada personaje necesita **las mismas 16 piezas**.
 
 
 ## Personajes
@@ -109,7 +106,7 @@ Cada personaje necesita **las mismas 16 piezas** (los dos deben poder aparecer d
 
 | # | Nombre | Archivo (`public/assets/…`) | Descripción | Personaje | Perspectiva | Dimensiones | Proporción | Transparencia | Punto de anclaje | Estático / animado | Pantallas | Placeholder que sustituye | Formato |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Logotipo COLLISION | `ui/logo.webp` | Logotipo del juego. ES LA ÚNICA imagen con texto (marca, no traducible). También se usa pequeño (≈26 px de alto) arriba a la izquierda como botón para volver a la portada: debe leerse bien en tamaño reducido. | — | Interfaz | 1200×400 px | 3:1 | Sí | Centro | Estático | Portada; Marcador superior (todas las fases y menús) | `ui/logo.svg` | PNG o WebP con transparencia |
+| 1 | Logotipo COLLISION | `ui/logo.webp` | Logotipo del juego. ES LA ÚNICA imagen con texto (marca, no traducible). También se usa pequeño (≈26 px de alto) arriba a la izquierda como botón para volver a la portada: debe leerse bien en tamaño reducido. | — | Interfaz | 1200×400 px | 3:1 | Sí | Centro | Estático | Portada; Barra superior del duelo y menús | `ui/logo.svg` | PNG o WebP con transparencia |
 | 2 | Icono flecha izquierda | `ui/icon_left.webp` | Flecha hacia la izquierda, trazo grueso. | — | Interfaz | 256×256 px | 1:1 | Sí | Centro | Estático | Fase 2 · Amago | `ui/icon_left.svg` | SVG o PNG con transparencia |
 | 3 | Icono flecha derecha | `ui/icon_right.webp` | Flecha hacia la derecha, trazo grueso. | — | Interfaz | 256×256 px | 1:1 | Sí | Centro | Estático | Fase 2 · Amago | `ui/icon_right.svg` | SVG o PNG con transparencia |
 | 4 | Icono MANTENER | `ui/icon_keep.webp` | Flecha recta hacia delante. | — | Interfaz | 256×256 px | 1:1 | Sí | Centro | Estático | Fase 3 · Último segundo | `ui/icon_keep.svg` | SVG o PNG con transparencia |
@@ -127,20 +124,18 @@ Cada personaje necesita **las mismas 16 piezas** (los dos deben poder aparecer d
 
 ## Recursos que NO son imágenes (los hace el código)
 
-| Efecto | Cómo se hace | ¿Necesita asset? |
+| Elemento | Cómo se hace | ¿Necesita asset? |
 |---|---|---|
-| Sacudidas de cámara/personaje | CSS (`fx-shake`, `fx-shake-soft`) | No (`effects/shake` es solo guía opcional) |
-| Destello blanco al confirmar la decisión final | CSS (`flash-white`) | No |
-| Zooms, entradas y "slam" de textos | CSS (`anim-*`) | No |
-| Desplazamiento lateral de personajes | CSS (transición de posición calculada por `src/animation/camera.ts`) | No |
-| Franja de misión, historial, ventana de abandono | HTML + CSS | No |
-| Números de cuenta atrás y textos | HTML traducible | No: **nunca** dentro de la imagen |
+| Sacudidas, destellos blancos, zooms, entradas | CSS (`fx-*`, `anim-*`) | No |
+| Desplazamiento lateral de personajes | CSS + `src/animation/camera.ts` | No |
+| Marcador, estado, "Esta ronda", panel de acción, ventana de salir | HTML + CSS | No |
+| Subtítulos de las frases | HTML (zona de animación) | No |
 
 ## Checklist de entrega por archivo
 
-- [ ] Nombre exacto (minúsculas, guiones bajos) y misma carpeta que el placeholder.
+- [ ] Nombre exacto y misma carpeta que el placeholder.
 - [ ] Dimensiones y proporción indicadas.
 - [ ] Transparencia cuando corresponda.
-- [ ] Personaje apoyado en el borde inferior (anclaje en los pies).
+- [ ] Personaje apoyado en el borde inferior.
 - [ ] Sin texto traducible.
-- [ ] Revisado en el juego en móvil vertical y en escritorio.
+- [ ] Revisado en móvil vertical y en escritorio.

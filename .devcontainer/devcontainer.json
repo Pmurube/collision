@@ -1,6 +1,7 @@
 {
   "name": "COLLISION",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": { "ghcr.io/devcontainers/features/git-lfs:1": {} },
   "forwardPorts": [5173],
   "portsAttributes": { "5173": { "label": "COLLISION (juego)", "onAutoForward": "openBrowser" } },
   "postCreateCommand": "npm install"

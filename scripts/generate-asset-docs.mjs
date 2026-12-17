@@ -23,22 +23,19 @@ let md = `# ASSETS_NECESARIOS — Lista de producción gráfica de COLLISION
 3. Súbela a la misma carpeta que el \`.svg\` (no hace falta borrar el \`.svg\`).
 4. El juego usa automáticamente la versión definitiva con esta prioridad: **.webp > .png > .jpg > .svg**.
 
-Ejemplo: \`public/assets/characters/red/back_neutral.svg\` → sube \`public/assets/characters/red/back_neutral.webp\`.
-
 ## Reglas generales de producción
 
-- **Sin texto traducible dentro de las imágenes.** Todos los textos (misiones, declaraciones, resultados…) los pone el juego en ES/EN/JA. Únicas excepciones: el logotipo (marca) y las onomatopeyas japonesas (son dibujo).
+- **Sin texto traducible dentro de las imágenes.** Únicas excepciones: el logotipo (marca) y las onomatopeyas japonesas (son dibujo).
 - **Personajes y efectos con transparencia** (canal alfa). Fondos sin transparencia.
-- **Respeta las dimensiones y la proporción**: el código escala por altura; si cambias la proporción, el personaje se verá más ancho o más estrecho.
-- **Punto de anclaje**: es el punto que el código coloca en la posición del personaje. En los cuerpos enteros son **los pies (centro inferior)**: deja el personaje apoyado en el borde inferior del lienzo, sin margen debajo.
+- **Respeta las dimensiones y la proporción**: el código escala por altura.
+- **Punto de anclaje** de los cuerpos enteros: **los pies (centro inferior)**. Deja el personaje apoyado en el borde inferior del lienzo.
 - **Direcciones relativas — MUY IMPORTANTE**: \`*_feint_left\` significa "hacia la izquierda DEL PERSONAJE".
   - De espaldas (\`back_*\`): su izquierda = izquierda de la pantalla.
   - De frente (\`front_*\`): su izquierda = **derecha** de la pantalla.
   - **No reflejes** una imagen de espaldas para obtener la de frente: son dibujos distintos.
-- **Fondos 1920×1920**: se recortan para ocupar la escena en vertical (móvil) y en horizontal (escritorio). Mantén lo importante dentro de la **zona segura central de 1080×1080**.
-- **Logotipo**: además de la portada, aparece muy pequeño (≈26 px de alto, 20 px en móviles estrechos) como botón arriba a la izquierda. Comprueba que se lee a ese tamaño.
+- **Fondos 1920×1920**: se recortan según la pantalla. Lo importante, dentro de la **zona segura central de 1080×1080**. En escritorio la zona de animación es más estrecha (la columna derecha la ocupan los paneles), así que el recorte lateral es mayor.
+- **Logotipo**: también aparece muy pequeño (≈24 px de alto, 20 px en móviles estrechos) como botón arriba a la izquierda.
 - Peso orientativo: personajes < 300 KB, fondos < 600 KB (WebP calidad 80–85).
-- Animación: el prototipo usa "manga animado" (desplazamientos, zooms, sacudidas por código). Todas las piezas son **estáticas** salvo que se indique lo contrario.
 
 ## Personajes del prototipo
 
@@ -46,7 +43,7 @@ Ejemplo: \`public/assets/characters/red/back_neutral.svg\` → sube \`public/ass
 |---|---|---|---|
 ${Object.entries(CHARACTERS).map(([k, c]) => `| \`${k}\` | ${c.name} | ${c.color} | ${c.role} |`).join('\n')}
 
-Cada personaje necesita **las mismas 16 piezas** (los dos deben poder aparecer de espaldas y de frente cuando exista el modo online).
+Cada personaje necesita **las mismas 16 piezas**.
 
 `;
 
@@ -62,23 +59,21 @@ for (const group of ['characters', 'backgrounds', 'effects', 'ui']) {
 md += `
 ## Recursos que NO son imágenes (los hace el código)
 
-| Efecto | Cómo se hace | ¿Necesita asset? |
+| Elemento | Cómo se hace | ¿Necesita asset? |
 |---|---|---|
-| Sacudidas de cámara/personaje | CSS (\`fx-shake\`, \`fx-shake-soft\`) | No (\`effects/shake\` es solo guía opcional) |
-| Destello blanco al confirmar la decisión final | CSS (\`flash-white\`) | No |
-| Zooms, entradas y "slam" de textos | CSS (\`anim-*\`) | No |
-| Desplazamiento lateral de personajes | CSS (transición de posición calculada por \`src/animation/camera.ts\`) | No |
-| Franja de misión, historial, ventana de abandono | HTML + CSS | No |
-| Números de cuenta atrás y textos | HTML traducible | No: **nunca** dentro de la imagen |
+| Sacudidas, destellos blancos, zooms, entradas | CSS (\`fx-*\`, \`anim-*\`) | No |
+| Desplazamiento lateral de personajes | CSS + \`src/animation/camera.ts\` | No |
+| Marcador, estado, "Esta ronda", panel de acción, ventana de salir | HTML + CSS | No |
+| Subtítulos de las frases | HTML (zona de animación) | No |
 
 ## Checklist de entrega por archivo
 
-- [ ] Nombre exacto (minúsculas, guiones bajos) y misma carpeta que el placeholder.
+- [ ] Nombre exacto y misma carpeta que el placeholder.
 - [ ] Dimensiones y proporción indicadas.
 - [ ] Transparencia cuando corresponda.
-- [ ] Personaje apoyado en el borde inferior (anclaje en los pies).
+- [ ] Personaje apoyado en el borde inferior.
 - [ ] Sin texto traducible.
-- [ ] Revisado en el juego en móvil vertical y en escritorio.
+- [ ] Revisado en móvil vertical y en escritorio.
 `;
 
 fs.writeFileSync(path.join(root, 'ASSETS_NECESARIOS.md'), md);

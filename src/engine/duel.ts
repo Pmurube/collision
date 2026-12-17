@@ -97,11 +97,7 @@ function confirm<K extends 'declarations' | 'feints' | 'finalActions'>(
   const bothConfirmed = bucket.A !== undefined && bucket.B !== undefined;
   return {
     ...state,
-    round: {
-      ...state.round,
-      [key]: bucket,
-      revealed: { ...state.round.revealed, [phase]: bothConfirmed },
-    },
+    round: { ...state.round, [key]: bucket, revealed: { ...state.round.revealed, [phase]: bothConfirmed } },
   };
 }
 
@@ -145,13 +141,7 @@ export function applyAction(state: DuelState, action: DuelAction): DuelState {
 
     case 'FORFEIT': {
       if (state.phase === 'DUEL_RESULT') throw new RuleError('DUEL_FINISHED');
-      return {
-        ...state,
-        phase: 'DUEL_RESULT',
-        winner: otherPlayer(action.player),
-        endReason: 'FORFEIT',
-        forfeitedBy: action.player,
-      };
+      return { ...state, phase: 'DUEL_RESULT', winner: otherPlayer(action.player), endReason: 'FORFEIT', forfeitedBy: action.player };
     }
 
     case 'ADVANCE':
@@ -172,11 +162,7 @@ function advance(state: DuelState, nextGoals?: PerPlayer<Goal>): DuelState {
       return { ...state, phase: 'FINAL_DECISION' };
     case 'FINAL_DECISION': {
       if (!r.revealed.FINAL_DECISION) throw new RuleError('PHASE_NOT_REVEALED');
-      const resolution = resolveRound(
-        r.goals,
-        { A: r.feints.A!, B: r.feints.B! },
-        { A: r.finalActions.A!, B: r.finalActions.B! },
-      );
+      const resolution = resolveRound(r.goals, { A: r.feints.A!, B: r.feints.B! }, { A: r.finalActions.A!, B: r.finalActions.B! });
       return { ...state, phase: 'RESOLUTION', round: { ...r, resolution } };
     }
     case 'RESOLUTION': {
@@ -191,14 +177,7 @@ function advance(state: DuelState, nextGoals?: PerPlayer<Goal>): DuelState {
         scoresAfter: { ...scores },
       };
       const winner = duelWinner(scores, r.index, state.config.bestOf);
-      return {
-        ...state,
-        phase: 'ROUND_RESULT',
-        scores,
-        history: [...state.history, completed],
-        winner,
-        endReason: winner ? 'SCORE' : null,
-      };
+      return { ...state, phase: 'ROUND_RESULT', scores, history: [...state.history, completed], winner, endReason: winner ? 'SCORE' : null };
     }
     case 'ROUND_RESULT': {
       if (state.winner) return { ...state, phase: 'DUEL_RESULT' };

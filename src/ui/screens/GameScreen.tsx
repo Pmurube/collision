@@ -5,10 +5,9 @@ import type { Difficulty } from '../../ai/types';
 import type { BestOf } from '../../engine/types';
 import { useI18n } from '../../i18n/i18n';
 import { useAudio } from '../../audio/AudioProvider';
-import { ScoreBoard } from '../components/ScoreBoard';
-import { MissionStrip } from '../components/MissionStrip';
-import { HistoryPanel } from '../components/HistoryPanel';
-import { TimerBar } from '../components/TimerBar';
+import { GameTopBar } from '../components/GameTopBar';
+import { StatusPanel } from '../components/StatusPanel';
+import { RoundCard } from '../components/RoundCard';
 import { ConfirmDialog } from '../components/common';
 import { ObjectivePhase } from '../scenes/ObjectivePhase';
 import { DeclarationPhase } from '../scenes/DeclarationPhase';
@@ -51,13 +50,22 @@ export function GameScreen({ config, onMenu }: { config: GameConfig; onMenu: () 
 
 type ExitIntent = null | 'forfeit' | 'home';
 
+/**
+ * PANTALLA DEL DUELO — cuatro bloques con una función cada uno:
+ *  1. Barra superior: logo, marcador, sonido, salir.
+ *  2. Estado: ronda, fase, tiempo y misión.
+ *  3. Esta ronda: lo dicho y hecho en la ronda en curso.
+ *  4. Escena (animación + frases) y panel de acción (solo decisiones).
+ * Escritorio: escena a la izquierda; bloques 1-2-3-acción en la columna derecha.
+ * Móvil: barra y estado arriba, escena en medio, acción abajo; "Esta ronda" con el botón ☰.
+ */
 function Match({ ctl, onPlayAgain, onMenu }: { ctl: MatchController; onPlayAgain: () => void; onMenu: () => void }) {
   const { t } = useI18n();
   const { audio, clearSubtitle } = useAudio();
   const { view, timing } = useSyncExternalStore(ctl.subscribe, ctl.getSnapshot, ctl.getSnapshot);
   const phase = view.phase;
   const finished = phase === 'DUEL_RESULT';
-  const [historyOpen, setHistoryOpen] = useState(false);
+  const [roundOpen, setRoundOpen] = useState(false);
   const [exitIntent, setExitIntent] = useState<ExitIntent>(null);
 
   useEffect(() => {
@@ -110,19 +118,10 @@ function Match({ ctl, onPlayAgain, onMenu }: { ctl: MatchController; onPlayAgain
 
   return (
     <div className={`game game--${phase.toLowerCase()}`} data-phase={phase}>
-      <ScoreBoard view={view} onHome={requestHome} />
-      <div className="phase-head">
-        <span className="phase-head__name" data-testid="phase-name">{t(`phase.${phase}`)}</span>
-        <TimerBar key={timing ? `${timing.phase}-${timing.deadline}` : 'none'} timing={timing} now={ctl.now} />
-      </div>
-      <MissionStrip
-        view={view}
-        historyOpen={historyOpen}
-        onToggleHistory={() => setHistoryOpen((o) => !o)}
-        onExit={() => setExitIntent('forfeit')}
-      />
+      <GameTopBar view={view} onHome={requestHome} onExit={() => setExitIntent('forfeit')} />
+      <StatusPanel view={view} timing={timing} now={ctl.now} roundOpen={roundOpen} onToggleRound={() => setRoundOpen((o) => !o)} />
       {content}
-      <HistoryPanel view={view} open={historyOpen} onClose={() => setHistoryOpen(false)} />
+      <RoundCard view={view} open={roundOpen} onClose={() => setRoundOpen(false)} />
       {exitIntent && (
         <ConfirmDialog
           title={t('exit.title')}

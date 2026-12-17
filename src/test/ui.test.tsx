@@ -63,10 +63,16 @@ function playTo(target: string, max = 600) {
   for (let i = 0; i < max && phase() !== target; i++) {
     const p = phase();
     if (p === 'OBJECTIVE') click('objective-continue');
-    else if (p === 'DECLARATION' && has('confirm')) { click('decl-PASS_LEFT'); click('confirm'); }
-    else if (p === 'FEINT' && has('confirm')) { click('feint-RIGHT'); click('confirm'); }
-    else if (p === 'FINAL_DECISION' && has('confirm')) { click('final-KEEP'); click('confirm'); }
-    else if (p === 'ROUND_RESULT') click('round-continue');
+    else if (p === 'DECLARATION' && has('confirm')) {
+      click('decl-PASS_LEFT');
+      click('confirm');
+    } else if (p === 'FEINT' && has('confirm')) {
+      click('feint-RIGHT');
+      click('confirm');
+    } else if (p === 'FINAL_DECISION' && has('confirm')) {
+      click('final-KEEP');
+      click('confirm');
+    } else if (p === 'ROUND_RESULT') click('round-continue');
     else tick(100);
   }
 }
@@ -90,12 +96,12 @@ describe('Interfaz', () => {
     expect(online.textContent).toContain('Próximamente');
   });
 
-  it('configuración: solo Mejor de 3 y Mejor de 5', () => {
+  it('configuración: Mejor de 3 / Mejor de 5 con el texto nuevo', () => {
     render(<App />);
     click('menu-play');
     click('mode-bot');
-    expect(text('bestof-3')).toContain('Mejor de 3');
-    expect(text('bestof-5')).toContain('Mejor de 5');
+    expect(text('bestof-3')).toBe('Mejor de 33 rondas. Si hay empate, se juega una más.');
+    expect(text('bestof-5')).toBe('Mejor de 55 rondas. Si hay empate, se juega una más.');
     expect(screen.queryByTestId('bestof-7')).toBeNull();
   });
 
@@ -114,11 +120,35 @@ describe('Interfaz', () => {
     expect(JSON.parse(localStorage.getItem('collision.settings.v1')!).muted).toBe(true);
   });
 
-  it('marcador: "Ronda 1 de 3" y "Mejor de 3"', () => {
+  it('estructura del duelo: marcador, ronda, fase y misión en los bloques de estado; acciones aparte', () => {
     render(<App />);
     goToGame('3');
+    const game = document.querySelector('.game')!;
+    const top = game.querySelector('.topbar')!;
+    const status = game.querySelector('.status')!;
+    expect(top.contains(screen.getByTestId('score-you'))).toBe(true);
+    expect(status.contains(screen.getByTestId('hud-meta'))).toBe(true);
+    expect(status.contains(screen.getByTestId('phase-name'))).toBe(true);
+    expect(status.contains(screen.getByTestId('mission-chip'))).toBe(true);
     expect(text('hud-meta')).toContain('Ronda 1 de 3');
-    expect(text('hud-meta')).toContain('Mejor de 3');
+    expect(text('phase-name')).toBe('Fase 0 · El destino');
+  });
+
+  it('las frases de los personajes van en la zona de animación, nunca en el panel de acción', () => {
+    render(<App />);
+    goToGame();
+    const sub = screen.getByTestId('subtitle');
+    expect(document.querySelector('.stage-area')!.contains(sub)).toBe(true);
+    expect(screen.getByTestId('action-panel').contains(sub)).toBe(false);
+    expect(sub.textContent).toMatch(/Rival/); // la presentación del rival en la ronda 1
+    // Durante la revelación, el panel de acción solo tiene "Saltar"
+    click('objective-continue');
+    click('decl-PASS_LEFT');
+    click('confirm');
+    for (let i = 0; i < 40 && text('rival-declaration') === '?'; i++) tick(100);
+    const panel = screen.getByTestId('action-panel');
+    expect(panel.querySelectorAll('button').length).toBe(1);
+    expect(panel.textContent).not.toMatch(/Pasaré|Quiero|No quiero|No pienso/);
   });
 
   it('la misión es visible en todas las fases y coincide con la de la Fase 0', () => {
@@ -145,7 +175,6 @@ describe('Interfaz', () => {
     render(<App />);
     goToGame();
     click('objective-continue');
-    expect(phase()).toBe('DECLARATION');
     expect((screen.getByTestId('confirm') as HTMLButtonElement).disabled).toBe(true);
     expect(text('rival-declaration')).toBe('?');
     click('decl-PASS_LEFT');
@@ -157,29 +186,47 @@ describe('Interfaz', () => {
     expect(text('rival-declaration')).not.toBe('?');
   });
 
-  it('historial: la declaración del rival solo aparece tras revelarse; después, los amagos', () => {
+  it('"Esta ronda": lo del rival solo aparece tras revelarse y nunca muestra rondas anteriores', () => {
     render(<App />);
     goToGame();
-    click('history-toggle');
-    expect(screen.getByTestId('history').className).toContain('is-open');
+    click('round-toggle');
+    expect(screen.getByTestId('round-card').className).toContain('is-open');
     click('objective-continue');
     click('decl-WANT_AVOID');
     click('confirm');
-    expect(text('hist-r1-you-decl')).toContain('No quiero chocarme contigo');
-    expect(text('hist-r1-rival-decl')).toBe('—');
+    expect(text('rc-you-decl')).toContain('No quiero chocarme contigo');
+    expect(text('rc-rival-decl')).toBe('—');
     for (let i = 0; i < 40 && text('rival-declaration') === '?'; i++) tick(100);
-    expect(text('hist-r1-rival-decl')).toBe('«' + text('rival-declaration') + '»');
+    expect(text('rc-rival-decl')).toBe('«' + text('rival-declaration') + '»');
     playTo('FEINT');
     click('feint-LEFT');
     click('confirm');
-    expect(text('hist-r1-you-feint')).toContain('tu izquierda');
-    expect(text('hist-r1-rival-feint')).toBe('—');
-    for (let i = 0; i < 40 && !has('feint-info'); i++) tick(100);
-    expect(text('hist-r1-rival-feint')).toMatch(/SU (izquierda|derecha)/);
-    expect(text('hist-r1')).not.toMatch(/COLISIÓN|ESQUIVA|✔|✘/);
+    expect(text('rc-you-feint')).toBe('⬅ tu izquierda');
+    expect(text('rc-rival-feint')).toBe('—');
+    for (let i = 0; i < 40 && text('rc-rival-feint') === '—'; i++) tick(100);
+    // Coherencia geométrica: SU derecha se ve hacia la izquierda de tu pantalla.
+    expect(text('rc-rival-feint')).toMatch(/^(⬅ SU derecha|➡ SU izquierda)$/);
+    playTo('FINAL_DECISION');
+    expect(text('rc-keep-hint')).toMatch(/Si los dos mantenéis: (CHOQUE|ESQUIVA)/);
+    expect(text('rc-rival-final')).toBe('—');
     playTo('ROUND_RESULT');
-    expect(text('hist-r1')).toMatch(/COLISIÓN|ESQUIVA/);
-    expect(text('hist-r1')).toMatch(/✔|✘/);
+    click('round-continue');
+    expect(phase()).toBe('OBJECTIVE');
+    // Ronda nueva: la tarjeta vuelve a estar vacía (no se arrastra la ronda anterior).
+    expect(text('rc-you-decl')).toBe('—');
+    expect(text('rc-you-feint')).toBe('—');
+    expect(text('rc-rival-final')).toBe('—');
+  });
+
+  it('último segundo: cada botón indica qué pasa si el rival mantiene', () => {
+    render(<App />);
+    goToGame();
+    playTo('FINAL_DECISION');
+    const keep = text('final-KEEP');
+    const sw = text('final-SWITCH');
+    expect(keep).toMatch(/Si el rival mantiene: (CHOQUE|ESQUIVA)/);
+    expect(sw).toMatch(/Si el rival mantiene: (CHOQUE|ESQUIVA)/);
+    expect(keep.includes('CHOQUE')).not.toBe(sw.includes('CHOQUE'));
   });
 
   it('salir: pide confirmación; "Seguir jugando" no cambia nada; "Abandonar" = derrota por abandono', () => {
@@ -236,18 +283,6 @@ describe('Interfaz', () => {
     expect(text('score-you')).toBe('0');
   });
 
-  it('el amago del rival se explica con su dirección y el lado de pantalla', () => {
-    render(<App />);
-    goToGame();
-    playTo('FEINT');
-    click('feint-LEFT');
-    click('confirm');
-    for (let i = 0; i < 20 && !has('feint-info'); i++) tick(200);
-    const txt = text('rival-feint-text');
-    if (/SU derecha/.test(txt)) expect(txt).toMatch(/pantalla: hacia la izquierda/);
-    else expect(txt).toMatch(/pantalla: hacia la derecha/);
-  });
-
   it('hay un segundo extra antes de pasar del amago al último segundo (y "Saltar" lo acorta)', () => {
     const waitAfterReveal = (skip: boolean) => {
       render(<App />);
@@ -255,7 +290,7 @@ describe('Interfaz', () => {
       playTo('FEINT');
       click('feint-LEFT');
       click('confirm');
-      for (let i = 0; i < 40 && !has('feint-info'); i++) tick(50);
+      for (let i = 0; i < 40 && !has('skip'); i++) tick(50);
       if (skip) click('skip');
       let elapsed = 0;
       while (phase() === 'FEINT' && elapsed < 10_000) {
@@ -290,12 +325,13 @@ describe('Interfaz', () => {
     });
   }
 
-  it('la resolución muestra primero choque/esquiva y después las misiones', () => {
+  it('la resolución muestra primero choque/esquiva y después las misiones (en la zona de animación)', () => {
     render(<App />);
     goToGame();
     playTo('RESOLUTION');
     expect(has('physical-result')).toBe(false);
     expect(has('goals-revealed')).toBe(false);
+    expect(document.querySelector('.stage-area')!.contains(screen.getByTestId('resolution-log'))).toBe(true);
     for (let i = 0; i < 40 && !has('physical-result'); i++) tick(100);
     expect(has('physical-result')).toBe(true);
     expect(has('goals-revealed')).toBe(false);

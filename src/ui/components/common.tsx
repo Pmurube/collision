@@ -125,19 +125,7 @@ export function ConfirmDialog({
   );
 }
 
-export function Screen({
-  title,
-  children,
-  onBack,
-  onHome,
-  bg = 'bg.title',
-}: {
-  title?: string;
-  children: ReactNode;
-  onBack?: () => void;
-  onHome?: () => void;
-  bg?: AssetId;
-}) {
+export function Screen({ title, children, onBack, onHome, bg = 'bg.title' }: { title?: string; children: ReactNode; onBack?: () => void; onHome?: () => void; bg?: AssetId }) {
   const { t } = useI18n();
   return (
     <div className="screen" style={{ backgroundImage: `url(${assetUrl(bg)})` }}>

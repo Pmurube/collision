@@ -32,7 +32,7 @@ const S = {
   title: 'Portada',
   tutorial: 'Tutorial',
   menus: 'Menús (modo, configuración, ajustes)',
-  hud: 'Marcador superior (todas las fases y menús)',
+  hud: 'Barra superior del duelo y menús',
 };
 
 /** Recursos que existen POR CADA personaje. */

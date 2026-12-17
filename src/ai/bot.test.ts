@@ -68,9 +68,7 @@ describe('IA: no accede a información secreta del humano', () => {
       const st = stateAt('COLLIDE', 'PASS_LEFT', 'KEEP');
       for (let i = 0; i < 50; i++) {
         bot.startRound(buildPlayerView(st.decl, 'B'));
-        expect(['PASS_LEFT', 'PASS_RIGHT', 'WANT_COLLIDE', 'WANT_AVOID', 'NO_REVEAL']).toContain(
-          bot.decideDeclaration(buildPlayerView(st.decl, 'B')),
-        );
+        expect(['PASS_LEFT', 'PASS_RIGHT', 'WANT_COLLIDE', 'WANT_AVOID', 'NO_REVEAL']).toContain(bot.decideDeclaration(buildPlayerView(st.decl, 'B')));
         expect(['KEEP', 'SWITCH']).toContain(bot.decideFinal(buildPlayerView(st.finalPhase, 'B')));
       }
     }
@@ -78,7 +76,6 @@ describe('IA: no accede a información secreta del humano', () => {
 });
 
 describe('IA: memoria (sin trampas, solo historial público)', () => {
-  /** Historial público de 6 rondas en las que el humano amagó a SU izquierda y MANTUVO siempre. */
   const humanAlwaysKeeps: CompletedRound[] = Array.from({ length: 6 }, (_, i) => ({
     index: i + 1,
     isTiebreak: false,
@@ -95,7 +92,6 @@ describe('IA: memoria (sin trampas, solo historial público)', () => {
     scoresAfter: { A: i + 1, B: i + 1 },
   }));
 
-  /** Ronda actual vista por la máquina: ambos amagan a su izquierda. La máquina quiere CHOCAR. */
   const botView: PlayerView = {
     viewer: 'B', opponent: 'A', config: { bestOf: 5, mode: 'VS_BOT' }, phase: 'FINAL_DECISION',
     roundIndex: 7, isTiebreak: true, scores: { A: 6, B: 6 }, ownGoal: 'COLLIDE', opponentGoal: null,
@@ -114,7 +110,6 @@ describe('IA: memoria (sin trampas, solo historial público)', () => {
         bot.startRound(botView);
         if (bot.decideFinal(botView) === 'SWITCH') switches++;
       }
-      // No es una promesa de % de victoria: solo verifica que el patrón público se usa.
       expect(switches / N).toBeGreaterThan(0.6);
     });
   }

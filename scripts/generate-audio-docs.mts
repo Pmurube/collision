@@ -38,15 +38,12 @@ const md = `# AUDIO_NECESARIO — Música, efectos y voces de COLLISION
 
 1. Exporta el archivo con el **identificador exacto** como nombre: p. ej. \`sfx_collision.mp3\`.
 2. Súbelo a la carpeta indicada dentro de \`public/assets/\`.
-3. Formatos aceptados (por orden de preferencia): ${AUDIO_EXTENSIONS.map((e) => '`.' + e + '`').join(', ')}. Recomendado: **.mp3** (máxima compatibilidad) o .ogg.
-4. Si un archivo **no existe**, el juego sigue funcionando en silencio y **sin errores** (solo intenta reproducir los archivos que encuentra).
-5. Con \`npm run dev\` en marcha, al añadir o borrar un archivo la página se recarga sola.
+3. Formatos aceptados (por orden de preferencia): ${AUDIO_EXTENSIONS.map((e) => '`.' + e + '`').join(', ')}. Recomendado: **.mp3**.
+4. Si un archivo **no existe**, el juego sigue funcionando en silencio y **sin errores**.
 
-Recomendaciones técnicas: 44,1 kHz, estéreo para música y mono para voces/efectos, normalizado a −14 LUFS (música) y −16 LUFS (voces), picos por debajo de −1 dBFS. Efectos sin silencio al principio.
+Recomendaciones técnicas: 44,1 kHz, estéreo para música y mono para voces/efectos, −14 LUFS (música) y −16 LUFS (voces), picos por debajo de −1 dBFS.
 
-Controles disponibles en el juego: volumen general, música, efectos y voces (0–100), botón de silencio global (siempre visible arriba a la derecha) y preferencia guardada en el navegador.
-
-Nota: los navegadores no permiten reproducir sonido hasta que el jugador toca la pantalla por primera vez. La música del menú empezará tras el primer toque.
+Los navegadores no permiten reproducir sonido hasta que el jugador toca la pantalla por primera vez.
 
 ## Música
 
@@ -63,21 +60,14 @@ ${Object.entries(SFX).map(([id, s]) => `| \`${id}\` | \`public/assets/${s.file}.
 ## Voces
 
 - **Los personajes hablan SIEMPRE en japonés**, sea cual sea el idioma de la interfaz.
-- Los **subtítulos** aparecen en el idioma elegido (ES/EN/JA) y salen de \`src/i18n/locales/*.json\` → \`phrases.<id>\`.
-- **Cada personaje graba todas las frases** (en online cualquiera puede ser el propio o el rival).
-- Ruta: \`public/assets/audio/voice/<personaje>/<identificador>.mp3\` → personajes del prototipo: \`red\` y \`blue\`.
+- Los **subtítulos** aparecen en el idioma elegido, **en la zona de animación** (debajo de la escena), nunca en el panel de acciones.
+- **Cada personaje graba todas las frases**. Ruta: \`public/assets/audio/voice/<personaje>/<identificador>.mp3\` (\`red\` y \`blue\`).
 - Total: **${PHRASES.length} frases × 2 personajes = ${PHRASES.length * 2} archivos**.
-- Tono: anime shōnen, extremadamente serio y épico (el humor está en el contraste con la situación trivial).
+- Tono: anime shōnen, extremadamente serio y épico.
 
 | # | Identificador | Contexto | Guion japonés (voz) | Subtítulo ES | Subtítulo EN | Duración aprox. | Momento de reproducción | Archivos |
 |---|---|---|---|---|---|---|---|---|
 ${PHRASES.map((p, i) => `| ${i + 1} | \`${p.id}\` | ${p.context} | ${p.ja} | ${es[p.id]} | ${en[p.id]} | ${p.seconds} s | ${MOMENT[p.context]} | \`voice/red/${p.id}.mp3\`, \`voice/blue/${p.id}.mp3\` |`).join('\n')}
-
-## Notas
-
-- Las frases se eligen al azar **dentro de su contexto** y nunca contradicen lo ocurrido (las de choque solo suenan si hay choque, las de cambio solo si ese personaje cambió, etc.).
-- Las frases de la fase 3 («¡He previsto todos tus movimientos!»…) son solo narrativas: no revelan ninguna decisión.
-- Para añadir frases: crea la entrada en \`src/content/phrases.ts\` y su subtítulo en los tres archivos de idioma (un test comprueba que no falte ninguno).
 `;
 
 fs.writeFileSync(path.join(root, 'AUDIO_NECESARIO.md'), md);

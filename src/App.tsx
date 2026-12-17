@@ -6,13 +6,7 @@ import { ErrorBoundary } from './ui/ErrorBoundary';
 import { ModeScreen, SettingsScreen, SetupScreen, TitleScreen, TutorialScreen } from './ui/screens/MenuScreens';
 import { GameScreen, type GameConfig } from './ui/screens/GameScreen';
 
-type Route =
-  | { name: 'title' }
-  | { name: 'mode' }
-  | { name: 'setup' }
-  | { name: 'tutorial' }
-  | { name: 'settings' }
-  | { name: 'game'; config: GameConfig };
+type Route = { name: 'title' } | { name: 'mode' } | { name: 'setup' } | { name: 'tutorial' } | { name: 'settings' } | { name: 'game'; config: GameConfig };
 
 function Router() {
   const [route, setRoute] = useState<Route>({ name: 'title' });
@@ -27,13 +21,7 @@ function Router() {
   let screen;
   switch (route.name) {
     case 'title':
-      screen = (
-        <TitleScreen
-          onPlay={() => setRoute({ name: 'mode' })}
-          onTutorial={() => setRoute({ name: 'tutorial' })}
-          onSettings={() => setRoute({ name: 'settings' })}
-        />
-      );
+      screen = <TitleScreen onPlay={() => setRoute({ name: 'mode' })} onTutorial={() => setRoute({ name: 'tutorial' })} onSettings={() => setRoute({ name: 'settings' })} />;
       break;
     case 'mode':
       screen = <ModeScreen onBot={() => setRoute({ name: 'setup' })} onBack={toTitle} onHome={toTitle} />;

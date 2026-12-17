@@ -11,8 +11,7 @@ export interface Rate {
 }
 
 /** Estimación suavizada (Laplace): con pocos datos tiende a 0.5. */
-export const smoothed = (r: Rate, prior = 0.5, strength = 2): number =>
-  (r.hits + prior * strength) / (r.total + strength);
+export const smoothed = (r: Rate, prior = 0.5, strength = 2): number => (r.hits + prior * strength) / (r.total + strength);
 
 export function recent(history: CompletedRound[], memoryRounds: number): CompletedRound[] {
   if (!Number.isFinite(memoryRounds)) return history;
@@ -32,8 +31,7 @@ export function switchRate(history: CompletedRound[], who: PlayerId, feintsColli
   return { hits, total };
 }
 
-const declaredDirection = (d: string): Direction | null =>
-  d === 'PASS_LEFT' ? 'LEFT' : d === 'PASS_RIGHT' ? 'RIGHT' : null;
+const declaredDirection = (d: string): Direction | null => (d === 'PASS_LEFT' ? 'LEFT' : d === 'PASS_RIGHT' ? 'RIGHT' : null);
 
 /** Cuando `who` declaró una dirección, ¿con qué frecuencia su AMAGO coincidió con ella? */
 export function feintHonesty(history: CompletedRound[], who: PlayerId): Rate {

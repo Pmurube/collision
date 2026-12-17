@@ -4,7 +4,7 @@ import { useI18n } from '../../i18n/i18n';
 import { audio } from '../../audio/AudioManager';
 
 /** Barra y cuenta atrás. Solo visual: quien decide el tiempo agotado es el controlador. */
-export function TimerBar({ timing, now, big = false }: { timing: PhaseTiming | null; now: () => number; big?: boolean }) {
+export function TimerBar({ timing, now }: { timing: PhaseTiming | null; now: () => number }) {
   const { t } = useI18n();
   const [remaining, setRemaining] = useState(timing ? timing.deadline - now() : 0);
   const lastBeep = useRef<number | null>(null);
@@ -28,11 +28,10 @@ export function TimerBar({ timing, now, big = false }: { timing: PhaseTiming | n
   if (!timing) return <div className="timer timer--idle" aria-hidden="true" />;
   const secs = Math.ceil(remaining / 1000);
   const pct = Math.max(0, Math.min(100, (remaining / timing.durationMs) * 100));
-  const urgent = secs <= 3;
   return (
-    <div className={`timer ${urgent ? 'is-urgent' : ''}`} role="timer" aria-label={t('hud.timeLeft')}>
+    <div className={`timer ${secs <= 3 ? 'is-urgent' : ''}`} role="timer" aria-label={t('hud.timeLeft')}>
       <div className="timer__bar" style={{ width: `${pct}%` }} />
-      <span className={`timer__secs ${big ? 'timer__secs--big' : ''}`} data-testid="timer-seconds">
+      <span className="timer__secs" data-testid="timer-seconds">
         {t('hud.seconds', { s: secs })}
       </span>
     </div>

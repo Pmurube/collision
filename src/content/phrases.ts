@@ -4,6 +4,7 @@
  * - La VOZ siempre es japonesa: guion en `ja` (lo que debe grabar el actor).
  * - Audio: public/assets/audio/voice/<personaje>/<id>.mp3 (o .ogg/.m4a/.wav).
  * - `context` decide CUÁNDO puede salir: nunca contradice lo sucedido.
+ * - Los subtítulos se muestran SIEMPRE en la zona de animación, nunca en el panel de acciones.
  */
 export type PhraseContext =
   | 'intro'

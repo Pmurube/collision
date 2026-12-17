@@ -6,7 +6,7 @@
     "title": "Choose a mode", "vsBot": "Versus the machine", "vsBotDesc": "A duel against a computer-controlled rival.",
     "online": "Online: player versus player", "onlineDesc": "Two players on different devices.", "comingSoon": "Coming soon"
   },
-  "setup": { "title": "Set up the duel", "difficulty": "Difficulty", "format": "Duel format", "bestOf": "Best of {n}", "bestOfDesc": "{n} rounds. Tiebreak if tied.", "start": "Start" },
+  "setup": { "title": "Set up the duel", "difficulty": "Difficulty", "format": "Duel format", "bestOf": "Best of {n}", "bestOfDesc": "{n} rounds. If tied, one more is played.", "start": "Start" },
   "difficulty": {
     "EASY": "Easy", "NORMAL": "Normal", "HARD": "Hard",
     "EASY_desc": "Impulsive, chaotic rival. Barely remembers anything.",
@@ -21,8 +21,9 @@
     "audioMissingNote": "Prototype: there are no audio files yet. The game plays silently until they are added."
   },
   "hud": {
-    "you": "YOU", "rival": "RIVAL", "round": "Round {n} of {total}", "roundExtra": "Round {n}", "format": "Best of {n}",
-    "tiebreak": "TIEBREAK ROUND", "seconds": "{s}s", "timeLeft": "Time left", "mission": "MISSION", "history": "History", "exit": "Quit"
+    "you": "YOU", "rival": "RIVAL", "round": "Round {n} of {total}", "roundExtra": "Round {n} · tiebreak", "format": "Best of {n}",
+    "tiebreak": "TIEBREAK ROUND", "seconds": "{s}s", "timeLeft": "Time left", "mission": "MISSION",
+    "roundToggle": "This round", "exit": "Quit", "score": "Score", "phase": "Phase", "noTimer": "No time limit"
   },
   "phase": {
     "OBJECTIVE": "Phase 0 · Destiny", "DECLARATION": "Phase 1 · The Declaration", "FEINT": "Phase 2 · The Feint",
@@ -31,28 +32,30 @@
   "goal": { "COLLIDE": "COLLIDE", "AVOID": "DON'T COLLIDE" },
   "objective": {
     "yourMission": "YOUR MISSION",
-    "secretNote": "Only you know your mission. Your rival has secretly received theirs. It will stay visible at the top.",
+    "secretNote": "Only you know your mission. It will always be visible in the status panel.",
     "continue": "Got it"
   },
   "declarations": {
     "PASS_LEFT": "I'll pass on my left", "PASS_RIGHT": "I'll pass on my right", "WANT_COLLIDE": "I want to collide with you",
     "WANT_AVOID": "I don't want to collide with you", "NO_REVEAL": "I won't reveal my strategy"
   },
-  "declaration": { "prompt": "What do you tell your rival?", "hint": "You can lie. Nothing you say binds you.", "rivalSays": "Your rival declares", "youSay": "You declare" },
+  "declaration": { "prompt": "What do you tell your rival?", "hint": "You can lie. Nothing you say binds you." },
   "action": {
     "confirm": "CONFIRM", "waiting": "Decision locked. Waiting for your rival…", "chooseFirst": "Pick an option",
-    "skip": "Skip ▸▸", "KEEP": "KEEP", "SWITCH": "SWITCH"
+    "skip": "Skip ▸▸", "watching": "Watch what happens…", "KEEP": "KEEP", "SWITCH": "SWITCH"
   },
   "direction": { "LEFT": "LEFT", "RIGHT": "RIGHT" },
   "dir": { "LEFT": "left", "RIGHT": "right" },
   "feint": {
-    "prompt": "Choose your feint: which way is your first step?",
-    "hint": "Left and right from YOUR character's point of view. You're right behind them: their right is your right.",
-    "yourFeint": "You feint to your {dir}", "rivalFeint": "Your rival feints to THEIR {dir}",
-    "rivalOnScreen": "on your screen: to the {side}", "ifBothKeep": "If you both keep: {outcome}"
+    "prompt": "Which way is your first step?",
+    "hint": "Left and right of YOUR character (you're behind them: their right is your right)."
   },
   "outcome": { "collision": "COLLISION", "dodge": "DODGE" },
-  "final": { "prompt": "LAST SECOND! Keep or switch?", "keepDesc": "You keep going to your {dir}", "switchDesc": "You switch to your {dir}" },
+  "final": {
+    "prompt": "LAST SECOND! Keep or switch?",
+    "keepDesc": "You keep going to your {dir}", "switchDesc": "You switch to your {dir}",
+    "ifRivalKeeps": "If your rival keeps: {outcome}"
+  },
   "resolution": {
     "finalMoves": "Final moves", "youWent": "You: {action} → to your {dir}", "rivalWent": "Rival: {action} → to THEIR {dir}",
     "collision": "COLLISION!", "dodge": "PERFECT DODGE!", "goalsRevealed": "Missions revealed", "yourGoal": "Your mission",
@@ -60,15 +63,17 @@
   },
   "roundWinner": { "you": "You win the round!", "rival": "Your rival wins the round", "both": "You both win!", "none": "Nobody wins the round" },
   "roundResult": {
-    "title": "Round {n}", "physical": "What happened", "points": "Round points", "score": "Score", "continue": "Next round",
+    "title": "Round {n}", "points": "Round points", "score": "Score", "continue": "Next round",
     "toDuelResult": "See the duel result", "tiebreakNext": "It's a tie! One more round will be played to break it.",
     "whyCollide": "You went to different sides (one left, one right): you collided.",
     "whyDodge": "You both went to the same side of your own: you dodged each other."
   },
-  "history": {
-    "title": "Duel history", "round": "Round {n}", "current": "Round {n} · in progress", "tiebreak": "tiebreak",
-    "f1": "P1 · Message", "f2": "P2 · Feint", "f3": "P3 · Final", "mission": "Mission", "yourDir": "your {dir}", "theirDir": "THEIR {dir}",
-    "unknown": "—", "hidden": "hidden", "empty": "Each round's declarations and moves will appear here.", "close": "Close"
+  "roundCard": {
+    "title": "This round", "f1": "Message", "f2": "Feint", "f3": "Final",
+    "yourDir": "your {dir}", "theirDir": "THEIR {dir}", "unknown": "—",
+    "ifBothKeep": "If you both keep: {outcome}",
+    "arrowsNote": "Arrows show the side of your screen.",
+    "close": "Close"
   },
   "exit": {
     "title": "Forfeit the duel?", "body": "If you leave now, you lose the duel. The clock keeps running while you decide.",
@@ -91,7 +96,7 @@
     "s4": "3 · Last second (5s): KEEP your direction or SWITCH to the other side.",
     "s5": "4 · Resolution: see whether you collide, missions are revealed, and each accomplished mission scores 1 point. Both, one or neither may score.",
     "s6": "If you don't confirm in time, you lose the duel by inactivity.",
-    "s7": "During the duel your mission and the history of what each of you said and did are always visible.",
+    "s7": "During the duel your mission and what each of you said and did this round are always visible.",
     "directionsTitle": "Left and right ALWAYS belong to each character",
     "ownLabel": "You, seen from behind: your right is the right of your screen.",
     "rivalLabel": "Rival, facing you: THEIR right is the left of your screen.",

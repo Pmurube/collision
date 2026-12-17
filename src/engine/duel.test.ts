@@ -6,11 +6,7 @@ import type { BestOf, Direction, DuelState, FinalAction, Goal, PerPlayer } from 
 const AVOID_BOTH: PerPlayer<Goal> = { A: 'AVOID', B: 'AVOID' };
 
 /** Juega una ronda completa desde OBJECTIVE hasta ROUND_RESULT. */
-function playRound(
-  s: DuelState,
-  feints: PerPlayer<Direction> = { A: 'LEFT', B: 'LEFT' },
-  finals: PerPlayer<FinalAction> = { A: 'KEEP', B: 'KEEP' },
-): DuelState {
+function playRound(s: DuelState, feints: PerPlayer<Direction> = { A: 'LEFT', B: 'LEFT' }, finals: PerPlayer<FinalAction> = { A: 'KEEP', B: 'KEEP' }): DuelState {
   s = applyAction(s, { type: 'ACK_OBJECTIVE', player: 'A' });
   s = applyAction(s, { type: 'ACK_OBJECTIVE', player: 'B' });
   s = applyAction(s, { type: 'CONFIRM_DECLARATION', player: 'A', value: 'NO_REVEAL' });
@@ -35,7 +31,6 @@ const GOALS_FOR: Record<Outcome, PerPlayer<Goal>> = {
   none: { A: 'COLLIDE', B: 'COLLIDE' },
 };
 
-/** Juega las rondas indicadas; para en cuanto hay ganador. */
 function playDuel(bestOf: BestOf, outcomes: Outcome[]) {
   let s = createDuel({ bestOf, mode: 'VS_BOT' }, GOALS_FOR[outcomes[0]]);
   let played = 0;

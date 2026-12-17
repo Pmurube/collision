@@ -9,7 +9,7 @@ import { Asset, Button } from '../components/common';
 import { assetUrl, characterAsset } from '../../assets/registry';
 import { useSequence } from '../../animation/useSequence';
 import { TIMINGS } from '../../animation/timings';
-import { PhaseLayout } from './PhaseLayout';
+import { PhaseLayout, WatchControls } from './PhaseLayout';
 import { ownChar, rivalChar } from './helpers';
 
 /** FASE 1 · LA DECLARACIÓN */
@@ -66,20 +66,13 @@ export function DeclarationPhase({ view, ctl }: { view: PlayerView; ctl: MatchCo
             <p className="hint">{t('declaration.hint')}</p>
             <div className="choice-grid choice-grid--declarations">
               {DECLARATIONS.map((d) => (
-                <Button
-                  key={d}
-                  variant="choice"
-                  selected={selected === d}
-                  disabled={confirmed}
-                  onClick={() => setSelected(d)}
-                  data-testid={`decl-${d}`}
-                >
+                <Button key={d} variant="choice" selected={selected === d} disabled={confirmed} onClick={() => setSelected(d)} data-testid={`decl-${d}`}>
                   «{t(`declarations.${d}`)}»
                 </Button>
               ))}
             </div>
             {confirmed ? (
-              <p className="status" data-testid="waiting">{t('action.waiting')}</p>
+              <p className="status-msg" data-testid="waiting">{t('action.waiting')}</p>
             ) : (
               <Button variant="primary" className="btn--big" disabled={!selected} onClick={confirm} data-testid="confirm">
                 {selected ? t('action.confirm') : t('action.chooseFirst')}
@@ -87,19 +80,7 @@ export function DeclarationPhase({ view, ctl }: { view: PlayerView; ctl: MatchCo
             )}
           </>
         ) : (
-          <>
-            <div className="reveal-summary">
-              <p>
-                <span className="tag tag--rival">{t('declaration.rivalSays')}</span> «{t(`declarations.${view.rival.declaration}`)}»
-              </p>
-              {seq.step >= 1 && (
-                <p>
-                  <span className="tag tag--you">{t('declaration.youSay')}</span> «{t(`declarations.${view.own.declaration}`)}»
-                </p>
-              )}
-            </div>
-            <Button variant="ghost" onClick={seq.skip} data-testid="skip">{t('action.skip')}</Button>
-          </>
+          <WatchControls label={t('action.watching')} skipLabel={t('action.skip')} onSkip={seq.skip} />
         )
       }
     />

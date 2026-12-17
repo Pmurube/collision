@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '../../i18n/i18n';
 import { useAudio } from '../../audio/AudioProvider';
 import { randomPhrase } from '../../content/phrases';
-import { applyFinalAction } from '../../engine/rules';
+import { applyFinalAction, collides } from '../../engine/rules';
 import { FINAL_ACTIONS, type FinalAction } from '../../engine/types';
 import type { MatchController, PhaseTiming } from '../../game/MatchController';
 import type { PlayerView } from '../../engine/view';
@@ -12,7 +12,6 @@ import { useSequence } from '../../animation/useSequence';
 import { TIMINGS } from '../../animation/timings';
 import { PhaseLayout } from './PhaseLayout';
 import { StreetStage } from './stages';
-import { DeclarationReminder, FeintInfo } from './infoBits';
 import { arrowFor, ownChar, ownFeintPose, ownSide, rivalChar, rivalFeintPose, rivalSide } from './helpers';
 
 function BigCountdown({ timing, now }: { timing: PhaseTiming | null; now: () => number }) {
@@ -56,8 +55,8 @@ export function FinalPhase({ view, ctl, timing }: { view: PlayerView; ctl: Match
       scene={
         <div className="final-scene">
           <div className="eyes-strip">
-            <img className="eyes eyes--rival fx-shake-soft" src={characterAsset(rivalChar(view), 'eyes')} alt="Ojos del rival" />
-            <img className="eyes eyes--own fx-shake-soft" src={characterAsset(ownChar(view), 'eyes')} alt="Ojos propios" />
+            <img className="eyes fx-shake-soft" src={characterAsset(rivalChar(view), 'eyes')} alt="Ojos del rival" />
+            <img className="eyes fx-shake-soft" src={characterAsset(ownChar(view), 'eyes')} alt="Ojos propios" />
           </div>
           <StreetStage
             own={{ character: ownChar(view), pose: ownFeintPose(ownF), side: ownSide(view, ownF) * 0.6, label: arrowFor(ownSide(view, ownF)) }}
@@ -65,7 +64,6 @@ export function FinalPhase({ view, ctl, timing }: { view: PlayerView; ctl: Match
             speedlines
             shake={revealed}
           >
-            <DeclarationReminder view={view} />
             {!revealed && <BigCountdown timing={timing} now={ctl.now} />}
             {revealed && <div className="flash-white" />}
           </StreetStage>
@@ -74,10 +72,10 @@ export function FinalPhase({ view, ctl, timing }: { view: PlayerView; ctl: Match
       controls={
         <>
           <p className="prompt prompt--urgent">{t('final.prompt')}</p>
-          <FeintInfo view={view} />
           <div className="choice-grid choice-grid--two">
             {FINAL_ACTIONS.map((a) => {
               const dir = applyFinalAction(ownF, a);
+              const outcome = collides(dir, rivF) ? 'outcome.collision' : 'outcome.dodge';
               return (
                 <Button
                   key={a}
@@ -95,12 +93,13 @@ export function FinalPhase({ view, ctl, timing }: { view: PlayerView; ctl: Match
                   <span className="btn__sub">
                     {arrowFor(ownSide(view, dir))} {t(a === 'KEEP' ? 'final.keepDesc' : 'final.switchDesc', { dir: t(`dir.${dir}`) })}
                   </span>
+                  <span className="btn__sub btn__sub--hint">{t('final.ifRivalKeeps', { outcome: t(outcome) })}</span>
                 </Button>
               );
             })}
           </div>
           {confirmed ? (
-            <p className="status" data-testid="waiting">{t('action.waiting')}</p>
+            <p className="status-msg" data-testid="waiting">{t('action.waiting')}</p>
           ) : (
             <Button variant="primary" className="btn--big" disabled={!selected} onClick={confirm} data-testid="confirm">
               {selected ? t('action.confirm') : t('action.chooseFirst')}

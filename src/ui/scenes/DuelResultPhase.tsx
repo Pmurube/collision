@@ -38,22 +38,28 @@ export function DuelResultPhase({ view, onPlayAgain, onMenu }: { view: PlayerVie
       scene={
         <div className="stage stage--result" style={{ backgroundImage: `url(${assetUrl(won ? 'bg.victory' : 'bg.defeat')})` }}>
           <img className="result-pose anim-rise" src={characterAsset(ownChar(view), won ? 'victory' : 'defeat')} alt={won ? 'Pose de victoria' : 'Pose de derrota'} />
-          <div className="result-title anim-slam" data-testid="duel-result">
-            {title}
+          <div className="result-head">
+            <div className="result-title anim-slam" data-testid="duel-result">
+              {title}
+            </div>
+            <div className="result-info">
+              <p data-testid="duel-explain">{explain}</p>
+              <p className="final-score">
+                {t('duelResult.finalScore')}: <b>{t('hud.you')} {view.scores[view.viewer]}</b> – <b>{view.scores[view.opponent]} {t('hud.rival')}</b>
+              </p>
+            </div>
           </div>
         </div>
       }
       controls={
-        <>
-          <p className="explain" data-testid="duel-explain">{explain}</p>
-          <p className="final-score">
-            {t('duelResult.finalScore')}: <b>{t('hud.you')} {view.scores[view.viewer]}</b> – <b>{view.scores[view.opponent]} {t('hud.rival')}</b>
-          </p>
-          <div className="choice-grid choice-grid--two">
-            <Button variant="primary" onClick={onPlayAgain} data-testid="play-again">{t('duelResult.playAgain')}</Button>
-            <Button variant="secondary" onClick={onMenu} data-testid="to-menu">{t('duelResult.menu')}</Button>
-          </div>
-        </>
+        <div className="choice-grid choice-grid--two">
+          <Button variant="primary" onClick={onPlayAgain} data-testid="play-again">
+            {t('duelResult.playAgain')}
+          </Button>
+          <Button variant="secondary" onClick={onMenu} data-testid="to-menu">
+            {t('duelResult.menu')}
+          </Button>
+        </div>
       }
     />
   );

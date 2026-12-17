@@ -43,9 +43,12 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     timer.current = setTimeout(() => setSubtitle(null), ms);
   }, []);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const value = useMemo(() => ({ audio, say, subtitle, clearSubtitle }), [say, subtitle, clearSubtitle]);
   return <AudioContext.Provider value={value}>{children}</AudioContext.Provider>;

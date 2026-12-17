@@ -17,15 +17,7 @@ export interface Settings {
   animSpeed: AnimSpeed;
 }
 
-export const DEFAULT_SETTINGS: Settings = {
-  lang: DEFAULT_LANG,
-  master: 0.8,
-  music: 0.6,
-  sfx: 0.8,
-  voice: 1,
-  muted: false,
-  animSpeed: 'normal',
-};
+export const DEFAULT_SETTINGS: Settings = { lang: DEFAULT_LANG, master: 0.8, music: 0.6, sfx: 0.8, voice: 1, muted: false, animSpeed: 'normal' };
 
 const KEY = 'collision.settings.v1';
 const clamp = (n: unknown, d: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : d);

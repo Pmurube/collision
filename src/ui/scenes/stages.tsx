@@ -80,12 +80,8 @@ export function TopDownStage({
   collided: boolean;
   children?: ReactNode;
 }) {
-  const ownPos = moving
-    ? { left: `${50 + ownEnd * 20}%`, top: collided ? '60%' : '8%' }
-    : { left: `${50 + ownStart * 10}%`, top: '86%' };
-  const rivalPos = moving
-    ? { left: `${50 + rivalEnd * 20}%`, top: collided ? '40%' : '92%' }
-    : { left: `${50 + rivalStart * 10}%`, top: '14%' };
+  const ownPos = moving ? { left: `${50 + ownEnd * 20}%`, top: collided ? '60%' : '8%' } : { left: `${50 + ownStart * 10}%`, top: '86%' };
+  const rivalPos = moving ? { left: `${50 + rivalEnd * 20}%`, top: collided ? '40%' : '92%' } : { left: `${50 + rivalStart * 10}%`, top: '14%' };
   return (
     <div className="stage stage--top" style={{ backgroundImage: `url(${assetUrl('bg.street_top')})` }}>
       <img className="token token--rival" src={characterAsset(rivalCharacter, 'top')} alt="rival top" style={rivalPos} data-testid="rival-token" />

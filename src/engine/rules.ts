@@ -43,11 +43,7 @@ export function scoreRound(goals: PerPlayer<Goal>, collided: boolean): PerPlayer
   };
 }
 
-export function resolveRound(
-  goals: PerPlayer<Goal>,
-  feints: PerPlayer<Direction>,
-  finalActions: PerPlayer<FinalAction>,
-): RoundResolution {
+export function resolveRound(goals: PerPlayer<Goal>, feints: PerPlayer<Direction>, finalActions: PerPlayer<FinalAction>): RoundResolution {
   const finalDirections: PerPlayer<Direction> = {
     A: applyFinalAction(feints.A, finalActions.A),
     B: applyFinalAction(feints.B, finalActions.B),

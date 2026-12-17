@@ -130,9 +130,7 @@ function background(a) {
   let extra = '';
   if (key === 'street_main') {
     extra = `<polygon points="${w * 0.46},${h * 0.18} ${w * 0.54},${h * 0.18} ${w * 0.98},${h} ${w * 0.02},${h}" fill="#8d99ae" stroke="#000" stroke-width="6"/>
-<line x1="${w / 2}" y1="${h * 0.18}" x2="${w / 2}" y2="${h}" stroke="#fff" stroke-width="10" stroke-dasharray="60 40"/>
-<text x="${w * 0.25}" y="${h * 0.9}" font-family="Arial" font-size="56" fill="#fff" text-anchor="middle" opacity="0.7">CARRIL IZQUIERDO (pantalla)</text>
-<text x="${w * 0.75}" y="${h * 0.9}" font-family="Arial" font-size="56" fill="#fff" text-anchor="middle" opacity="0.7">CARRIL DERECHO (pantalla)</text>`;
+<line x1="${w / 2}" y1="${h * 0.18}" x2="${w / 2}" y2="${h}" stroke="#fff" stroke-width="10" stroke-dasharray="60 40"/>`;
   } else if (key === 'street_top') {
     extra = `<rect x="${w * 0.2}" y="0" width="${w * 0.6}" height="${h}" fill="#8d99ae" stroke="#000" stroke-width="6"/>
 <line x1="${w / 2}" y1="0" x2="${w / 2}" y2="${h}" stroke="#fff" stroke-width="10" stroke-dasharray="60 40"/>`;
@@ -143,9 +141,8 @@ function background(a) {
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
 <rect width="${w}" height="${h}" fill="url(#g)"/>
 ${extra}
-<rect x="${(w - 1080) / 2}" y="${(h - 1080) / 2}" width="1080" height="1080" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="20 20"/>
-<text x="${w / 2}" y="${(h - 1080) / 2 + 50}" font-family="Arial" font-size="36" fill="#fff" fill-opacity="0.6" text-anchor="middle">zona segura 1080×1080</text>
-<g transform="translate(${w * 0.2},${h * 0.04})">${labelBlock(a, w * 0.6, h * 0.14, true)}</g>
+<rect x="${(w - 1080) / 2}" y="${(h - 1080) / 2}" width="1080" height="1080" fill="none" stroke="#fff" stroke-opacity="0.2" stroke-width="4" stroke-dasharray="20 20"/>
+<g transform="translate(${w * 0.2},${h * 0.04})" opacity="0.7">${labelBlock(a, w * 0.6, h * 0.14, true)}</g>
 </svg>`;
 }
 
@@ -198,7 +195,7 @@ function ui(a) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" rx="${w * 0.2}" fill="#222" stroke="#ff00ff" stroke-width="4" stroke-dasharray="10 6"/>${ICONS[key](w)}</svg>`;
   }
   if (key === 'logo') {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="none" stroke="#ff00ff" stroke-width="4" stroke-dasharray="16 10"/><text x="${w / 2}" y="${h * 0.66}" font-family="Impact, Arial Black, sans-serif" font-size="${h * 0.5}" text-anchor="middle" fill="#ffd60a" stroke="#000" stroke-width="10" paint-order="stroke" transform="skewX(-10)">COLLISION</text></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><text x="${w / 2}" y="${h * 0.66}" font-family="Impact, Arial Black, sans-serif" font-size="${h * 0.5}" text-anchor="middle" fill="#ffd60a" stroke="#000" stroke-width="10" paint-order="stroke" transform="skewX(-10)">COLLISION</text></svg>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="${Math.min(w, h) * 0.1}" fill="#1c1c1c" stroke="#ffffff" stroke-width="10"/>${labelBlock(a, w, h, true)}</svg>`;
 }
