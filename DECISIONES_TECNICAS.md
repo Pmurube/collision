@@ -1,4 +1,4 @@
-# DECISIONES_TECNICAS — COLLISION 0.1
+# DECISIONES_TECNICAS — COLLISION 0.2
 
 Este documento explica cómo está construido el prototipo y por qué. Separa lo que **son reglas del juego** (no se tocan sin cambiar el GDD) de lo que **son decisiones técnicas** (se pueden cambiar sin alterar el juego).
 
@@ -14,20 +14,24 @@ Este documento explica cómo está construido el prototipo y por qué. Separa lo
 | Tabla de colisiones: izq+izq = no; izq+der = sí; der+izq = sí; der+der = no (direcciones relativas a cada personaje) | `rules.ts → collides` |
 | MANTENER conserva el amago; CAMBIAR lo invierte | `rules.ts → applyFinalAction` |
 | Objetivo conseguido = 1 punto; no conseguido = 0; sin negativos | `rules.ts → scoreRound` |
-| Fin del duelo: alguien alcanza la meta (3/5/7) **y** tiene más puntos. Empate en la meta → desempate sin límite | `rules.ts → duelWinner / isTiebreak` |
+| **Formato al mejor de 3 o de 5 rondas** (v0.2): gana quien tenga más puntos al terminar. Si el que va por detrás ya no puede alcanzar al otro con las rondas que quedan, el duelo termina antes. Empate al final → una ronda más, y otra, hasta desempatar (sin límite) | `rules.ts → duelWinner / isTiebreakRound` |
 | Fases y orden: OBJECTIVE → DECLARATION → FEINT → FINAL_DECISION → RESOLUTION → ROUND_RESULT → (siguiente ronda / DUEL_RESULT) | `duel.ts` |
 | Decisiones simultáneas: nada del rival se ve hasta que ambos confirman; confirmar bloquea | `duel.ts`, `view.ts` |
 | Tiempos: declaración 10 s, amago 7 s, último segundo 5 s. Sin confirmar = derrota del duelo por inactividad | `game/timing.ts`, `duel.ts (TIMEOUT)` |
+| **Abandono** (v0.2): un jugador puede abandonar en cualquier momento antes del final; pierde el duelo, aunque fuera ganando | `duel.ts (FORFEIT)` |
 | Orden de la resolución: movimientos → choque/esquiva → misiones → ganadores → marcador | `ResolutionPhase.tsx`, `duel.ts` |
 | La máquina nunca usa información secreta del humano | `view.ts`, `ai/bot.ts`, `ai/bot.test.ts` |
+
+**Sobre el final anticipado del «mejor de N».** En cada ronda, el que va por detrás puede recortar como máximo 1 punto (si solo él cumple su misión). Por eso, si la diferencia es mayor que las rondas que quedan, el resultado ya no puede cambiar y el duelo termina. Ejemplos: mejor de 3 con 2–0 tras dos rondas → termina; con 2–1 tras dos rondas → se juega la tercera (podría acabar 2–2). Si prefieres que se jueguen siempre todas las rondas, es un cambio de una línea en `duelWinner`.
 
 ### Decisiones técnicas modificables
 
 | Decisión | Valor actual | Dónde cambiarla |
 |---|---|---|
-| Parámetros de la IA (memoria, ruido, perfiles) | Ver tabla del apartado 6 | `src/ai/config.ts` |
+| Parámetros de la IA (memoria, ruido, perfiles) | Ver apartado 6 | `src/ai/config.ts` |
 | Retraso con el que la máquina confirma | 0,3–2,6 s según fase | `src/ai/config.ts → BOT_CONFIRM_DELAY_MS` |
 | Duración de animaciones y modo rápido | Ver archivo | `src/animation/timings.ts` |
+| Pausa extra entre fases (v0.2) | 1000 ms tras la revelación de declaraciones, de amagos y de la resolución | `src/animation/timings.ts → PAUSA_ENTRE_FASES` |
 | Personaje humano = rojo, máquina = azul | — | `src/content/characters.ts` |
 | Catálogo de frases y su contexto | 39 frases | `src/content/phrases.ts` + `i18n/locales` |
 | Volúmenes por defecto | general 80 %, música 60 %… | `src/settings/settings.tsx` |
@@ -38,10 +42,10 @@ Este documento explica cómo está construido el prototipo y por qué. Separa lo
 
 ## 2. Tecnología
 
-- **React 19 + TypeScript + Vite 8**: lo recomendado en el brief. Sin más dependencias de producción que `react` y `react-dom`.
-- **Sin Phaser.** El juego no necesita físicas, colisiones por píxel ni un bucle de juego: es una sucesión de fases con decisiones y animaciones de "manga animado" (desplazamientos, zooms, sacudidas, capas). CSS lo resuelve de forma ligera, accesible (botones HTML reales, buen comportamiento táctil) y fácil de traducir. Phaser añadiría ~1 MB y una segunda forma de dibujar la interfaz. Si en el futuro se quisieran partículas complejas o animación por esqueleto, se podría añadir un `<canvas>` solo para la escena sin tocar motor, IA ni controladores.
+- **React 19 + TypeScript + Vite 8**. Sin más dependencias de producción que `react` y `react-dom`.
+- **Sin Phaser.** El juego no necesita físicas ni bucle de juego: es una sucesión de fases con decisiones y animaciones de "manga animado". CSS lo resuelve de forma ligera, accesible y fácil de traducir.
 - **Vitest + Testing Library + jsdom** para las pruebas (solo de desarrollo).
-- **Sistema de traducciones propio** (40 líneas) en lugar de una librería: suficiente para claves + parámetros y sin dependencias.
+- **Sistema de traducciones propio** (40 líneas), sin dependencias.
 
 ---
 
@@ -51,7 +55,7 @@ Este documento explica cómo está construido el prototipo y por qué. Separa lo
 ┌──────────────────────────────── INTERFAZ (src/ui) ────────────────────────────────┐
 │  Pantallas y fases. Solo conoce PlayerView + MatchController. No conoce las reglas.│
 └───────────────▲───────────────────────────────────────────────┬───────────────────┘
-                │ PlayerView (solo lo que el jugador puede saber)│ acciones (confirmar…)
+                │ PlayerView (solo lo que el jugador puede saber)│ acciones (confirmar, abandonar…)
 ┌───────────────┴──────────── GESTIÓN DE PARTIDAS (src/game) ───▼───────────────────┐
 │  MatchController (interfaz)                                                        │
 │   ├─ LocalMatchController  → hoy: motor + bot + temporizadores en el navegador     │
@@ -63,96 +67,66 @@ Este documento explica cómo está construido el prototipo y por qué. Separa lo
 └─────────────────────────────────────┘        └──────────────────────────────────────────────────┘
 ```
 
-Capas transversales: `animation/` (cámara y secuencias), `assets/` (registro de recursos), `audio/`, `i18n/`, `settings/`, `content/`.
-
 ### 3.1 Motor de reglas (`src/engine`)
 
 - `applyAction(estado, acción) → estado nuevo`. Nunca muta el estado recibido.
-- Cualquier acción no permitida (confirmar dos veces, avanzar sin que ambos confirmen, actuar en otra fase, actuar tras terminar el duelo…) lanza `RuleError` y el estado no cambia. **No hay transiciones inválidas posibles.**
-- Las **selecciones sin confirmar no existen en el motor**: se quedan en la interfaz. Solo la confirmación viaja al motor. Esto hace imposible, por diseño, que la máquina (o un rival online) vea una selección en curso.
-- La aleatoriedad (objetivos) entra desde fuera con un generador con semilla (`random.ts`). Con la misma semilla, la misma partida (`?seed=1234`).
+- Cualquier acción no permitida lanza `RuleError` y el estado no cambia. **No hay transiciones inválidas posibles.**
+- Las **selecciones sin confirmar no existen en el motor**: se quedan en la interfaz.
+- La aleatoriedad (objetivos) entra desde fuera con un generador con semilla (`random.ts`).
 
 ### 3.2 PlayerView: la barrera contra las trampas (`src/engine/view.ts`)
 
-`buildPlayerView(estado, jugador)` devuelve solo lo que ese jugador puede saber:
+`buildPlayerView(estado, jugador)` devuelve solo lo que ese jugador puede saber: su objetivo (el del rival solo desde la resolución), sus decisiones confirmadas (las del rival solo cuando la fase se ha revelado), el historial de rondas terminadas y un acuse **propio** de confirmación. La interfaz y la IA trabajan exclusivamente con esta vista.
 
-- su objetivo; el del rival **solo desde la resolución**;
-- sus decisiones confirmadas; las del rival **solo cuando la fase se ha revelado**;
-- el historial de rondas terminadas (que ya es público);
-- un acuse **propio** de confirmación (nunca si el rival ha confirmado o no: no damos pistas de tiempo).
-
-La interfaz y la IA trabajan **exclusivamente** con esta vista. En online, el servidor enviará a cada cliente exactamente esta estructura.
+**El historial del duelo (v0.2) se construye solo a partir de la PlayerView**, así que es imposible que muestre algo que el jugador no tenga derecho a ver. Además, para respetar el orden obligatorio de la resolución, el historial no muestra choque/esquiva ni misiones de la ronda en curso: aparecen cuando la ronda termina.
 
 ### 3.3 Gestión de partidas (`src/game`)
 
-`LocalMatchController`:
-
-- Contiene el estado completo, pero expone solo `PlayerView` del humano.
-- Al entrar en una fase con reloj, programa: (a) el tiempo agotado del humano y (b) la confirmación de la máquina en un momento aleatorio **dentro del límite**.
-- Cuando ambos confirman, cancela relojes y la interfaz reproduce la revelación; después llama a `advance()`.
-- El reloj es inyectable (`Scheduler`) para probar los tiempos con relojes falsos.
-- La interfaz no decide el tiempo agotado: solo lo muestra. En online lo decidirá el servidor.
+`LocalMatchController` contiene el estado completo, expone solo la vista del humano, programa el tiempo agotado del humano y la confirmación de la máquina **dentro del límite**, y expone `forfeit()` para abandonar (que para todos los relojes). El reloj es inyectable para los tests.
 
 ### 3.4 Cámara y geometría (`src/animation/camera.ts`)
 
-Se separan cuatro conceptos, tal y como pedía el brief:
-
-1. **Dirección lógica**: `LEFT`/`RIGHT` relativa al personaje (la usa el motor).
-2. **Posición física**: carril del mundo (−1 oeste / +1 este). A camina al norte (su derecha = este); B camina al sur (su derecha = oeste).
-3. **Orientación de cámara**: detrás del jugador que mira la pantalla.
-4. **Coordenada visual**: lado de la pantalla (−1 / +1).
-
-Hay tests que verifican, **desde las dos cámaras**, que «mismo lado de pantalla ⇔ choque» coincide con la tabla lógica en las cuatro combinaciones. No se invierte ninguna imagen: las poses de frente y de espaldas son dibujos distintos (`front_feint_left` se ve hacia la derecha de la pantalla).
+Se separan dirección lógica, posición física (carril del mundo), orientación de cámara y coordenada visual. Hay tests que verifican, desde las dos cámaras, que «mismo lado de pantalla ⇔ choque» coincide con la tabla lógica. No se invierte ninguna imagen de personaje.
 
 ### 3.5 Recursos gráficos (`src/assets`)
 
-- La interfaz nunca escribe rutas: pide identificadores (`char.red.back_neutral`).
-- `scripts/asset-definitions.mjs` es la fuente única: genera placeholders, manifiesto y documentación.
-- Un pequeño plugin de Vite (`vite-plugins/assetFiles.ts`) lista los archivos existentes en `public/assets`. El registro elige automáticamente `.webp > .png > .jpg > .svg`. **Sustituir un placeholder = subir un archivo con el mismo nombre.**
+La interfaz pide identificadores (`char.red.back_neutral`). Un plugin de Vite lista los archivos existentes y el registro elige `.webp > .png > .jpg > .svg`. **Sustituir un placeholder = subir un archivo con el mismo nombre.**
 
 ### 3.6 Audio (`src/audio`)
 
-- Tres canales (música, efectos, voces) + volumen general + silencio, guardados en el navegador.
-- Solo se intenta reproducir lo que existe (gracias al mismo plugin), así que la ausencia de audios no produce errores 404 en consola.
-- Voces siempre japonesas, asociadas a la frase por identificador (`voice/<personaje>/<frase>.mp3`); los subtítulos salen de los archivos de idioma.
-- Cualquier fallo de reproducción (p. ej. el navegador bloquea el autoplay) se ignora: el sonido nunca bloquea el juego.
+Tres canales + volumen general + silencio. Solo se intenta reproducir lo que existe, así que la ausencia de audios no produce errores. **En esta versión no hay ningún archivo de audio**: el sistema está listo, pero no se generó música de prueba.
 
 ### 3.7 Animaciones (`src/animation`)
 
-- Secuencias por pasos (`useSequence`) con duraciones en `timings.ts`.
-- **Ajustes → Velocidad rápida** reduce todas las animaciones a la mitad.
-- **Saltar ▸▸** acelera lo que queda de la secuencia, pero **no reordena ni omite pasos**: el choque/esquiva siempre se muestra antes que las misiones.
-- Nunca se puede saltar una decisión: las fases con reloj no tienen botón de saltar.
-- Se respeta `prefers-reduced-motion` del sistema.
+Secuencias por pasos con duraciones en `timings.ts`. **Saltar ▸▸** acelera lo que queda, pero no reordena ni omite pasos. Nunca se puede saltar una decisión.
+
+La pausa extra de 1 s (v0.2) se añade al final de las revelaciones de declaraciones, amagos y resolución. No se añade tras confirmar el último segundo, porque ahí aún no aparece información nueva (solo un destello antes de la resolución).
 
 ---
 
 ## 4. Preparación para el modo online (no implementado)
 
-Para añadir Supabase **no hay que reescribir las reglas**:
-
 1. Implementar `RemoteMatchController` con la interfaz `MatchController` (`src/services/online/`).
-2. El servidor (funciones de Supabase u otro backend) ejecuta el **mismo** `applyAction` del motor y valida turnos, plazos y permisos.
+2. El servidor ejecuta el **mismo** `applyAction` y valida turnos, plazos, abandonos y permisos.
 3. Cada cliente recibe solo `buildPlayerView(estado, suJugador)`.
-4. Los plazos los resuelve el servidor (`TIMEOUT`), no el navegador.
-5. Eventos sugeridos (GDD): `round_started`, `phase_opened`, `choice_confirmed` (solo acuse propio), `phase_revealed`, `round_resolved`, `duel_finished`.
-6. La cámara ya funciona para el jugador B (tests incluidos): cada cliente se ve de espaldas.
+4. Los plazos y los abandonos los resuelve el servidor.
 
 ---
 
 ## 5. Interfaz
 
-- Móvil vertical primero: marcador arriba, escena en el centro, **subtítulos y controles siempre visibles abajo** (los textos dramáticos van en la escena o en la barra de subtítulos y nunca tapan los botones).
-- Escritorio horizontal (≥ 900 px): escena a la izquierda, subtítulos y controles a la derecha.
-- Botones grandes (mín. 52–72 px de alto), foco visible con teclado.
-- Información para decidir siempre a la vista: declaración del rival en la parte superior de la escena; en la última decisión, ambos amagos («El rival amaga hacia SU derecha — en tu pantalla: hacia la izquierda») y qué pasaría si ambos mantenéis. Este último dato es solo una ayuda de lectura derivada de la tabla; no cambia ninguna regla.
-- Fase 0 sin límite de tiempo (como indica el GDD): el jugador continúa cuando ha leído su misión.
+- **Móvil vertical primero**, en filas: marcador (logo · puntos · ronda · sonido) → fase y temporizador → **franja de misión** (misión · Historial · Salir) → escena → subtítulos y controles. Los controles siempre están visibles.
+- **Escritorio horizontal (≥ 900 px)**: escena a la izquierda; a la derecha, el **historial** fijo arriba y los subtítulos y controles abajo.
+- **Móviles estrechos (≤ 430 px)**: los botones Historial y Salir se muestran solo con icono (☰ / ✕) para que la misión **nunca** se recorte.
+- **Historial en móvil**: se abre como panel encima de la escena, sin tapar los controles; se puede tener abierto mientras se decide.
+- **Salir / logo durante el duelo**: ventana de confirmación. El reloj **no se detiene** mientras está abierta (para que no sirva para ganar tiempo). Si el tiempo se agota con la ventana abierta, se cierra sola y se muestra la derrota por inactividad.
+- **Logo fuera del duelo o al terminar**: vuelve a la portada directamente, sin preguntar.
 
 ---
 
 ## 6. Inteligencia artificial
 
-Algoritmos sencillos, deterministas con semilla y verificables. **Sin IA generativa ni servicios externos.** No prometemos porcentajes de victoria: hay que medirlos jugando.
+Algoritmos sencillos, deterministas con semilla y verificables. Sin IA generativa ni servicios externos.
 
 | | Fácil | Normal | Difícil |
 |---|---|---|---|
@@ -163,41 +137,33 @@ Algoritmos sencillos, deterministas con semilla y verificables. **Sin IA generat
 | Antipatrones (no repetir perfil/acción) | No | No | Sí |
 | Declaraciones totalmente al azar | 60 % | 20 % | 10 % |
 
-**Perfiles internos** (se elige uno por ronda, con pesos según dificultad): *Impulsivo* (tiende a decir la verdad y a mantener), *Conservador* (tiende a no revelar y a maximizar), *Impredecible* (más azar).
+Perfiles internos por ronda: *Impulsivo*, *Conservador*, *Impredecible*. Con duelos más cortos (mejor de 3/5) la máquina tiene menos historial del que aprender; es esperable que Normal y Difícil se diferencien menos de Fácil que antes.
 
-**Decisión final**: estima la probabilidad de que cambies a partir de tu historial (frecuencia de CAMBIAR; en Difícil, condicionada a si los amagos chocaban y a tu supuesta misión según tus declaraciones y su sinceridad pasada), combina con cuánto coincidieron antes tus declaraciones de dirección con tus movimientos finales, y elige la dirección que maximiza cumplir su propia misión. Después aplica perfil, antipatrones y ruido.
-
-**Garantía sin trampas** (tests en `src/ai/bot.test.ts`):
-
-- la vista de la máquina no contiene tu objetivo ni tus decisiones confirmadas no reveladas;
-- dos partidas que solo difieren en tus secretos producen **exactamente la misma vista** y, con la misma semilla, **las mismas decisiones** de la máquina en las tres dificultades.
+**Garantía sin trampas** (tests en `src/ai/bot.test.ts`): la vista de la máquina no contiene tus secretos, y dos partidas que solo difieren en tus secretos producen la misma vista y las mismas decisiones de la máquina.
 
 ---
 
 ## 7. Pruebas
 
+110 pruebas automáticas (`npm test`):
+
 | Bloque | Qué se comprueba | Archivo |
 |---|---|---|
-| Colisiones | Las 4 combinaciones de la tabla | `engine/rules.test.ts` |
-| Cámara | Coherencia física y visual desde las dos cámaras | `engine/rules.test.ts` |
-| Objetivos | Las 4 combinaciones (y equiprobabilidad aproximada en 40 000 sorteos) | `engine/rules.test.ts` |
-| Puntuación | Gana A, gana B, ganan ambos, ninguno, sin negativos | `engine/rules.test.ts` |
-| Decisión final | Mantener / Cambiar | `engine/rules.test.ts` |
+| Colisiones y cámara | Las 4 combinaciones; coherencia desde las dos cámaras | `engine/rules.test.ts` |
+| Objetivos y puntuación | 4 combinaciones, equiprobabilidad, A/B/ambos/ninguno, sin negativos | `engine/rules.test.ts` |
+| Formato | Mejor de 3 y de 5, final anticipado, no anticipar si aún se puede empatar, desempate sin límite | `engine/rules.test.ts`, `engine/duel.test.ts` |
 | Estados | Orden de fases, transiciones inválidas, inmutabilidad | `engine/duel.test.ts` |
-| Duelos | Victoria a 3, 5 y 7; empate en la meta; desempate largo | `engine/duel.test.ts` |
-| Temporizadores | Confirmación, tiempo agotado (10/7/5 s), bloqueo tras confirmar, máquina dentro del límite | `game/LocalMatchController.test.ts` |
+| Abandono | En las 6 fases, abandonar ganando, nada después del final | `engine/duel.test.ts`, `game/LocalMatchController.test.ts` |
+| Temporizadores | Confirmación, tiempo agotado (10/7/5 s), bloqueo, la máquina dentro del límite | `game/LocalMatchController.test.ts` |
 | IA | Sin acceso a secretos; decisiones válidas; usa el historial público | `ai/bot.test.ts` |
-| Idiomas | Mismas claves en ES/EN/JA, sin textos vacíos, todas las frases con subtítulo | `i18n/i18n.test.ts` |
-| Interfaz | Botones, estados, idiomas, silencio, online desactivado, tiempo agotado, duelos completos a 3/5/7 sin errores ni avisos de consola, orden de la resolución | `test/ui.test.tsx` |
-
-Además, durante el desarrollo se jugaron duelos completos en un **Chromium real sin interfaz gráfica** (móvil 390×844 y escritorio 1280×800) comprobando que no había errores de consola ni peticiones fallidas, y revisando capturas de pantalla. Esa prueba no forma parte del proyecto (requiere un navegador instalado).
+| Idiomas | Mismas claves en ES/EN/JA, sin vacíos | `i18n/i18n.test.ts` |
+| Interfaz | Misión visible en todas las fases; historial sin revelar antes de tiempo; salir y logo con confirmación; +1 s entre fases y Saltar; duelos completos a 3 y 5 sin errores ni avisos | `test/ui.test.tsx` |
 
 ---
 
-## 8. Limitaciones conocidas del prototipo
+## 8. Limitaciones conocidas
 
-- Sin audio real (el sistema está listo; los archivos no existen todavía).
-- Placeholders geométricos: la sensación épica final dependerá de las ilustraciones y del sonido.
-- Si cambias de pestaña durante una fase con reloj, el tiempo sigue corriendo (igual que ocurrirá en online).
-- No hay botón para abandonar un duelo en curso (ver «Pendiente de decidir» en el resumen de entrega). Para salir, recarga la página.
+- Sin audio real (el sistema está listo; los archivos no existen).
+- Placeholders geométricos.
+- En móviles bajos (≈ 640 px de alto), la escena del último segundo queda pequeña porque se prioriza que los controles estén siempre visibles.
 - Equilibrio de la IA sin medir con jugadores reales.

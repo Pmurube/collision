@@ -26,12 +26,13 @@ const MOMENT: Record<string, string> = {
   dodge: 'Fase 4, tras «¡ESQUIVA PERFECTA!»: el PROPIO personaje',
   victory: 'Resultado del duelo: el PROPIO personaje si gana',
   defeat: 'Resultado del duelo: el PROPIO personaje si pierde por puntos',
-  timeout: 'Resultado del duelo: el PROPIO personaje si pierde por inactividad',
+  timeout: 'Resultado del duelo: el PROPIO personaje si pierde por inactividad o por abandono',
 };
 
-let md = `# AUDIO_NECESARIO — Música, efectos y voces de COLLISION
+const md = `# AUDIO_NECESARIO — Música, efectos y voces de COLLISION
 
 > Generado desde \`src/audio/catalog.ts\` y \`src/content/phrases.ts\` (\`npm run docs:audio\`).
+> **Estado actual: no hay ningún archivo de audio.** El sistema está preparado y el juego funciona en silencio hasta que se añadan.
 
 ## Cómo añadir un audio (sin tocar código)
 
@@ -44,6 +45,8 @@ let md = `# AUDIO_NECESARIO — Música, efectos y voces de COLLISION
 Recomendaciones técnicas: 44,1 kHz, estéreo para música y mono para voces/efectos, normalizado a −14 LUFS (música) y −16 LUFS (voces), picos por debajo de −1 dBFS. Efectos sin silencio al principio.
 
 Controles disponibles en el juego: volumen general, música, efectos y voces (0–100), botón de silencio global (siempre visible arriba a la derecha) y preferencia guardada en el navegador.
+
+Nota: los navegadores no permiten reproducir sonido hasta que el jugador toca la pantalla por primera vez. La música del menú empezará tras el primer toque.
 
 ## Música
 

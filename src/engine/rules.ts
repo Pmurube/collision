@@ -73,16 +73,21 @@ export function drawGoals(rng: Rng): PerPlayer<Goal> {
 }
 
 /**
- * El duelo termina cuando al menos un jugador alcanza la meta Y tiene más puntos que su rival.
- * Si ambos alcanzan la meta empatados, se sigue jugando (desempate sin límite).
+ * FORMATO "AL MEJOR DE N RONDAS" (N = 3 o 5).
+ * - Gana quien tenga más puntos al terminar las N rondas.
+ * - Si el rival ya no puede alcanzarle con las rondas que quedan, el duelo termina antes
+ *   (en cada ronda el que va por detrás puede recortar como máximo 1 punto).
+ * - Si hay empate tras las N rondas, se juega una ronda más (y otra…) hasta desempatar. Sin límite.
  */
-export function duelWinner(scores: PerPlayer<number>, target: number): PlayerId | null {
-  const reached = scores.A >= target || scores.B >= target;
-  if (!reached || scores.A === scores.B) return null;
+export function duelWinner(scores: PerPlayer<number>, roundsPlayed: number, bestOf: number): PlayerId | null {
+  if (scores.A === scores.B) return null;
+  const diff = Math.abs(scores.A - scores.B);
+  const remaining = Math.max(0, bestOf - roundsPlayed);
+  if (diff <= remaining) return null;
   return scores.A > scores.B ? 'A' : 'B';
 }
 
-/** La próxima ronda es de desempate si ambos han alcanzado la meta y están empatados. */
-export function isTiebreak(scores: PerPlayer<number>, target: number): boolean {
-  return scores.A >= target && scores.B >= target && scores.A === scores.B;
+/** Una ronda es de desempate si se juega después de las N rondas del formato. */
+export function isTiebreakRound(roundIndex: number, bestOf: number): boolean {
+  return roundIndex > bestOf;
 }

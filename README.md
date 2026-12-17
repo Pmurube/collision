@@ -1,126 +1,98 @@
-# COLLISION — prototipo 0.1
+# COLLISION — prototipo 0.2
 
 Duelo psicológico 1 contra 1: dos personas van a cruzarse por la calle y cada una tiene una misión secreta (CHOCAR o NO CHOCAR). Todo, narrado como la batalla más épica de sus vidas.
 
-Este prototipo incluye el modo **Persona contra máquina** completo, con placeholders gráficos, tres idiomas (ES/EN/JA) y el sistema de sonido preparado. El modo online aparece como «Próximamente».
+Este prototipo incluye el modo **Persona contra máquina** completo, con placeholders gráficos, tres idiomas (ES/EN/JA) y el sistema de sonido preparado (sin archivos de audio todavía). El modo online aparece como «Próximamente».
+
+## Novedades de la versión 0.2
+
+| Cambio | Detalle |
+|---|---|
+| Formato **Mejor de 3 / Mejor de 5** | Sustituye a «a 3/5/7 puntos». Gana quien sume más puntos al terminar las rondas. Si el rival ya no puede alcanzarte, el duelo termina antes. Si hay empate al final, se juega una ronda más hasta desempatar. |
+| Misión siempre visible | Franja bajo el temporizador: «TU MISIÓN: CHOCAR / NO CHOCAR» en todas las fases. |
+| Historial del duelo | Mensajes (F1), amagos (F2) y decisión final (F3) de cada uno, ronda a ronda. Lo del rival solo aparece cuando ya se ha revelado. En móvil: botón ☰. En escritorio: siempre visible a la derecha. |
+| +1 segundo entre fases | Pausa extra al final de la revelación de declaraciones, de amagos y de la resolución. **Saltar ▸▸** sigue acelerándolo. |
+| Salir con derrota | Botón **Salir** (✕) con confirmación → «Derrota por abandono». |
+| Logo arriba a la izquierda | Lleva a la portada. Durante un duelo pide confirmación (cuenta como abandono). |
 
 ---
 
-## 1. Ponerlo en marcha (sin instalar nada en tu ordenador)
+## 1. Actualizar el proyecto que ya tienes en GitHub
 
-Todo se hace desde el navegador con GitHub y GitHub Codespaces.
-
-> **¿Por qué no subimos los archivos arrastrándolos a GitHub?** La web de GitHub solo admite 100 archivos por subida y el proyecto tiene unos 150. Por eso subiremos el ZIP a Codespaces y lo descomprimiremos allí con un comando.
-
-### Paso 1 · Crear el repositorio en GitHub
-
-1. Entra en <https://github.com> y pulsa **New** (o el **+** de arriba a la derecha → **New repository**).
-2. **Repository name:** `collision`.
-3. Elige **Private** (recomendado).
-4. Marca **Add a README file** (así el repositorio no está vacío y se puede abrir en Codespaces).
-5. Pulsa **Create repository**.
-
-### Paso 2 · Abrirlo en Codespaces
-
-1. En la página del repositorio pulsa el botón verde **<> Code**.
-2. Pestaña **Codespaces** → **Create codespace on main**.
-3. Espera a que cargue el editor (parecido a VS Code, dentro del navegador).
-
-### Paso 3 · Subir el ZIP y descomprimirlo
-
-1. En la columna izquierda del editor (**Explorer**), arrastra el archivo `collision.zip` desde tu ordenador al espacio vacío bajo los archivos.
-2. Abre la terminal si no está abierta: menú ☰ → **Terminal** → **New Terminal**.
-3. Copia y pega este comando y pulsa Enter:
+1. Abre tu Codespace del repositorio `collision` (GitHub → tu repositorio → botón verde **<> Code** → pestaña **Codespaces** → el Codespace que ya creaste).
+2. Si el juego está en marcha en la terminal, páralo: haz clic en la terminal y pulsa `Ctrl + C`.
+3. Arrastra el nuevo ZIP a la columna izquierda (**Explorer**). Si pregunta si quieres reemplazar, di que sí.
+4. En la terminal, copia y pega (cambia el nombre si tu ZIP se llama distinto):
 
 ```bash
 unzip -o collision.zip && cp -r collision/. . && rm -rf collision collision.zip
 ```
 
-Ahora deberías ver en la columna izquierda carpetas como `src`, `public`, `scripts` y archivos como `package.json`.
-
-### Paso 4 · Comprobar la versión de Node
-
-```bash
-node -v
-```
-
-Si sale **v20.19 o superior** (v22, v24…), sigue al paso 5. Si sale una versión más antigua, ejecuta:
-
-```bash
-nvm install 22 && nvm use 22
-```
-
-### Paso 5 · Instalar las dependencias
+5. Instala y comprueba:
 
 ```bash
 npm install
-```
-
-Tarda uno o dos minutos. Es normal que aparezcan mensajes de «funding»; no son errores.
-
-### Paso 6 · Pasar las pruebas automáticas (opcional pero recomendado)
-
-```bash
 npm test
 ```
 
-Al final debe aparecer algo como `Tests  94 passed`.
+Debe terminar con algo como `Tests  110 passed`.
 
-### Paso 7 · Ejecutar el juego
+6. Arranca el juego:
 
 ```bash
 npm run dev
 ```
 
-### Paso 8 · Abrirlo en el navegador
-
-- Aparecerá un aviso abajo a la derecha: **«Your application running on port 5173 is available»** → pulsa **Open in Browser**.
-- Si no aparece: pestaña **PORTS** (junto a TERMINAL) → en la fila del puerto **5173** pulsa el icono del globo 🌐.
-- **Para probarlo en el móvil:** en la pestaña **PORTS**, clic derecho sobre el puerto 5173 → **Port Visibility** → **Public**, copia la dirección y ábrela en el móvil.
-
-Para parar el juego: haz clic en la terminal y pulsa `Ctrl + C`.
-
-### Paso 9 · Guardar el proyecto en GitHub
-
-Cuando todo funcione, guarda los archivos en el repositorio:
+7. Ábrelo: aviso **Open in Browser**, o pestaña **PORTS** → puerto 5173 → icono 🌐.
+8. Cuando lo hayas comprobado, guarda los cambios en GitHub:
 
 ```bash
 git add .
-git commit -m "Prototipo COLLISION 0.1"
+git commit -m "COLLISION 0.2: mejor de 3/5, misión visible, historial, salir"
 git push
 ```
 
-> No hace falta desplegar en Netlify todavía.
+## 2. Instalación desde cero (si empiezas un repositorio nuevo)
+
+1. En <https://github.com> → **New repository** → nombre `collision`, **Private**, marca **Add a README file** → **Create repository**.
+2. **<> Code** → **Codespaces** → **Create codespace on main**.
+3. Arrastra el ZIP a la columna izquierda y ejecuta en la terminal el comando del paso 4 anterior.
+4. Comprueba Node con `node -v` (debe ser v20.19 o superior; si no: `nvm install 22 && nvm use 22`).
+5. `npm install`, `npm test`, `npm run dev` y ábrelo en el navegador como en el apartado 1.
+
+> La web de GitHub solo admite 100 archivos por subida y el proyecto tiene unos 150; por eso se sube el ZIP a Codespaces.
+
+**Para probarlo en el móvil:** pestaña **PORTS** → clic derecho en el puerto 5173 → **Port Visibility** → **Public**, copia la dirección y ábrela en el móvil.
 
 ---
 
-## 2. Cómo comprobar que funciona (lista rápida)
+## 3. Cómo comprobar que funciona
 
 | # | Comprobación | Dónde |
 |---|---|---|
-| 1 | Se abre la portada con **COLLISION**, Jugar, Cómo jugar, Ajustes e idioma | Portada |
-| 2 | Jugar → **Contra la máquina**; «Online» aparece desactivado con «Próximamente» | Selección de modo |
-| 3–4 | Eliges dificultad (Fácil/Normal/Difícil) y 3, 5 o 7 puntos → Empezar | Configuración |
-| 5 | Ves **TU MISIÓN: CHOCAR / NO CHOCAR** y una frase dramática | Fase 0 |
-| 6–7 | Eliges una declaración, puedes cambiarla, **CONFIRMAR** la bloquea; luego ves la del rival | Fase 1 (10 s) |
-| 8–9 | Eliges IZQUIERDA/DERECHA y ves hacia dónde se mueven ambos (con texto «en tu pantalla: …») | Fase 2 (7 s) |
-| 10 | Eliges MANTENER o CAMBIAR | Fase 3 (5 s) |
-| 11–13 | Ves los movimientos (vista cenital) → ¡COLISIÓN!/¡ESQUIVA! → misiones → quién gana | Fase 4 |
-| 14 | El marcador se actualiza | Resultado de ronda |
-| 15–16 | El duelo continúa; si llegáis empatados a la meta aparece **RONDA DE DESEMPATE** | Marcador |
-| 17 | **Volver a jugar** y **Menú** funcionan | Resultado del duelo |
-| 18 | Cambiar idioma (ES/EN/日本語) en portada o Ajustes | Portada / Ajustes |
-| 19 | Botón de altavoz arriba a la derecha (silencio) y volúmenes en Ajustes | Siempre visible |
-| 20 | Se juega en ordenador y en móvil (vertical) | — |
-| Extra | Si no confirmas a tiempo: **Derrota por inactividad** con explicación | Cualquier fase con reloj |
+| 1 | Portada con COLLISION, Jugar, Cómo jugar, Ajustes e idioma | Portada |
+| 2 | Jugar → **Contra la máquina**; «Online» desactivado con «Próximamente» | Selección de modo |
+| 3 | Eliges dificultad y **Mejor de 3** o **Mejor de 5** → Empezar | Configuración |
+| 4 | El marcador indica «Ronda 1 de 3 · Mejor de 3» | Arriba |
+| 5 | Ves **TU MISIÓN** en grande y, debajo del temporizador, la franja con tu misión, que se mantiene en todas las fases | Fase 0 y siguientes |
+| 6 | Declaración: puedes cambiar de opción, **CONFIRMAR** la bloquea; luego ves la del rival | Fase 1 (10 s) |
+| 7 | Amago: ves hacia dónde se mueven ambos («en tu pantalla: …») | Fase 2 (7 s) |
+| 8 | Último segundo: MANTENER o CAMBIAR | Fase 3 (5 s) |
+| 9 | Resolución: movimientos → ¡COLISIÓN!/¡ESQUIVA! → misiones → ganadores | Fase 4 |
+| 10 | **Historial**: la declaración del rival aparece solo después de revelarse; al terminar la ronda se añaden el resultado y las misiones | Botón ☰ (móvil) / columna derecha (escritorio) |
+| 11 | Si hay empate tras las rondas: aviso de desempate y **RONDA DE DESEMPATE** | Resultado de ronda / marcador |
+| 12 | Si alguien ya no puede ser alcanzado (p. ej. 2–0 en un mejor de 3), el duelo termina | Resultado de ronda |
+| 13 | **Salir** (✕) → ventana de confirmación → «Derrota por abandono» | Franja de misión |
+| 14 | **Logo** arriba a la izquierda → durante el duelo pide confirmación y vuelve a la portada | Arriba a la izquierda |
+| 15 | **Volver a jugar** y **Menú** | Resultado del duelo |
+| 16 | Cambiar idioma y silenciar | Portada / Ajustes / altavoz |
+| 17 | Si no confirmas a tiempo: «Derrota por inactividad» | Fases con reloj |
 
-**Truco para pruebas:** añade `?seed=1234` al final de la dirección para que los objetivos y las decisiones de la máquina se repitan igual en cada partida (con las mismas decisiones tuyas).
-
-> Aún no hay archivos de audio: el juego funciona en silencio hasta que se añadan (ver `AUDIO_NECESARIO.md`).
+**Truco para pruebas:** añade `?seed=1234` al final de la dirección para que los objetivos y las decisiones de la máquina se repitan igual (si tú eliges lo mismo).
 
 ---
 
-## 3. Comandos disponibles
+## 4. Comandos disponibles
 
 | Comando | Qué hace |
 |---|---|
@@ -134,7 +106,7 @@ git push
 
 ---
 
-## 4. Estructura del proyecto
+## 5. Estructura del proyecto
 
 ```
 collision/
@@ -149,14 +121,10 @@ collision/
 │   ├── effects/                    Efectos y onomatopeyas
 │   ├── ui/                         Logotipo e iconos
 │   └── audio/music|sfx|voice/      Audio (vacío de momento)
-├── scripts/
-│   ├── asset-definitions.mjs       Inventario gráfico (fuente única de verdad)
-│   ├── generate-placeholders.mjs   Genera los SVG
-│   ├── generate-asset-docs.mjs     Genera ASSETS_NECESARIOS.md
-│   └── generate-audio-docs.mts     Genera AUDIO_NECESARIO.md
+├── scripts/                        Generadores de placeholders y documentación
 └── src/
     ├── engine/        1. MOTOR DE REGLAS (puro, sin interfaz) + tests
-    ├── game/          2. GESTIÓN DE PARTIDAS (controlador local, temporizadores) + tests
+    ├── game/          2. GESTIÓN DE PARTIDAS (controlador local, temporizadores, abandono) + tests
     ├── ai/            3. INTELIGENCIA ARTIFICIAL (bot sin trampas) + tests
     ├── ui/            4. INTERFAZ (pantallas, fases, componentes, estilos)
     ├── animation/     5. ANIMACIONES (cámara/geometría, duraciones, secuencias)
@@ -171,7 +139,7 @@ collision/
 
 ---
 
-## 5. Tareas habituales
+## 6. Tareas habituales
 
 **Sustituir una ilustración:** sube `nombre.webp` (o `.png`) junto al `nombre.svg` del mismo recurso. No hay que tocar código. Detalles y medidas en `ASSETS_NECESARIOS.md`.
 
@@ -179,20 +147,20 @@ collision/
 
 **Cambiar un texto:** edita `src/i18n/locales/es.json` (y `en.json`, `ja.json`). Las claves deben coincidir en los tres; un test lo comprueba.
 
-**Añadir una frase dramática:** añádela en `src/content/phrases.ts` (con su guion japonés) y su subtítulo en los tres archivos de idioma, dentro de `phrases`.
+**Ajustar la pausa entre fases:** `src/animation/timings.ts` → `PAUSA_ENTRE_FASES` (en milisegundos; 1000 = 1 segundo).
 
 **Ajustar la dificultad de la máquina:** `src/ai/config.ts`.
 
-**Ajustar la duración de las animaciones:** `src/animation/timings.ts`. Los tiempos de decisión (10/7/5 s) están en `src/game/timing.ts` y forman parte de las reglas.
+Los tiempos de decisión (10/7/5 s) están en `src/game/timing.ts` y forman parte de las reglas.
 
 ---
 
-## 6. Problemas frecuentes
+## 7. Problemas frecuentes
 
 | Problema | Solución |
 |---|---|
 | `npm: command not found` o error de versión de Node | `nvm install 22 && nvm use 22` y repite `npm install` |
 | No se abre el navegador | Pestaña **PORTS** → puerto 5173 → icono 🌐 |
-| La página sale en blanco tras añadir archivos | Recarga la página; si persiste, para con `Ctrl + C` y vuelve a `npm run dev` |
-| Pierdo siempre por inactividad | Tienes 10/7/5 segundos para pulsar **CONFIRMAR** después de elegir |
-| No suena nada | Normal: aún no hay archivos de audio. Revisa también el botón de altavoz |
+| No veo los cambios nuevos | Comprueba que el comando `unzip … cp …` terminó sin errores, para el juego (`Ctrl + C`), vuelve a `npm run dev` y recarga la página |
+| Pierdo siempre por inactividad | Tienes 10/7/5 segundos para pulsar **CONFIRMAR** después de elegir. Abrir el historial o la ventana de salir **no** detiene el reloj |
+| No suena nada | Normal: aún no hay archivos de audio (ver `AUDIO_NECESARIO.md`) |

@@ -54,6 +54,7 @@ export interface PlayerView {
   winner: PlayerId | null;
   endReason: DuelEndReason | null;
   timeout: { player: PlayerId; phase: TimedPhase } | null;
+  forfeitedBy: PlayerId | null;
 }
 
 const AFTER_RESOLUTION: Phase[] = ['RESOLUTION', 'ROUND_RESULT', 'DUEL_RESULT'];
@@ -89,13 +90,10 @@ export function buildPlayerView(state: DuelState, viewer: PlayerId): PlayerView 
     ownConfirmed: isTimedPhase(state.phase) ? hasConfirmed(state, state.phase, viewer) : false,
     phaseRevealed: isTimedPhase(state.phase) ? r.revealed[state.phase] : false,
     resolution: resolved ? r.resolution : null,
-    history: state.history.map((h) => structuredCloneSafe(h)),
+    history: state.history.map((h) => JSON.parse(JSON.stringify(h)) as CompletedRound),
     winner: state.winner,
     endReason: state.endReason,
     timeout: state.timeout,
+    forfeitedBy: state.forfeitedBy,
   };
-}
-
-function structuredCloneSafe<T>(v: T): T {
-  return JSON.parse(JSON.stringify(v)) as T;
 }

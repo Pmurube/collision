@@ -1,12 +1,15 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { LocalMatchController } from '../../game/LocalMatchController';
 import type { MatchController } from '../../game/MatchController';
 import type { Difficulty } from '../../ai/types';
-import type { TargetScore } from '../../engine/types';
+import type { BestOf } from '../../engine/types';
 import { useI18n } from '../../i18n/i18n';
 import { useAudio } from '../../audio/AudioProvider';
 import { ScoreBoard } from '../components/ScoreBoard';
+import { MissionStrip } from '../components/MissionStrip';
+import { HistoryPanel } from '../components/HistoryPanel';
 import { TimerBar } from '../components/TimerBar';
+import { ConfirmDialog } from '../components/common';
 import { ObjectivePhase } from '../scenes/ObjectivePhase';
 import { DeclarationPhase } from '../scenes/DeclarationPhase';
 import { FeintPhase } from '../scenes/FeintPhase';
@@ -17,7 +20,7 @@ import { DuelResultPhase } from '../scenes/DuelResultPhase';
 
 export interface GameConfig {
   difficulty: Difficulty;
-  targetScore: TargetScore;
+  bestOf: BestOf;
 }
 
 /** Semilla opcional para reproducir partidas: añade ?seed=1234 a la URL. */
@@ -46,11 +49,16 @@ export function GameScreen({ config, onMenu }: { config: GameConfig; onMenu: () 
   return <Match key={game.id} ctl={game.ctl} onPlayAgain={() => setRound((r) => r + 1)} onMenu={onMenu} />;
 }
 
+type ExitIntent = null | 'forfeit' | 'home';
+
 function Match({ ctl, onPlayAgain, onMenu }: { ctl: MatchController; onPlayAgain: () => void; onMenu: () => void }) {
   const { t } = useI18n();
   const { audio, clearSubtitle } = useAudio();
   const { view, timing } = useSyncExternalStore(ctl.subscribe, ctl.getSnapshot, ctl.getSnapshot);
   const phase = view.phase;
+  const finished = phase === 'DUEL_RESULT';
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [exitIntent, setExitIntent] = useState<ExitIntent>(null);
 
   useEffect(() => {
     if (phase === 'OBJECTIVE' || phase === 'DECLARATION' || phase === 'FEINT' || phase === 'FINAL_DECISION') audio.playMusic('mus_tension');
@@ -58,6 +66,21 @@ function Match({ ctl, onPlayAgain, onMenu }: { ctl: MatchController; onPlayAgain
   }, [phase, audio]);
 
   useEffect(() => () => clearSubtitle(), [clearSubtitle]);
+
+  // Si el duelo termina mientras la ventana de abandono está abierta (p. ej. por tiempo), se cierra.
+  useEffect(() => {
+    if (finished && exitIntent === 'forfeit') setExitIntent(null);
+  }, [finished, exitIntent]);
+
+  // Logo: durante el duelo pide confirmación (abandonar = derrota); al terminar, va directo.
+  const requestHome = useCallback(() => (finished ? onMenu() : setExitIntent('home')), [finished, onMenu]);
+  const cancelExit = useCallback(() => setExitIntent(null), []);
+  const confirmExit = () => {
+    const intent = exitIntent;
+    setExitIntent(null);
+    ctl.forfeit();
+    if (intent === 'home') onMenu();
+  };
 
   const key = `${view.roundIndex}-${phase}`;
   let content;
@@ -87,12 +110,29 @@ function Match({ ctl, onPlayAgain, onMenu }: { ctl: MatchController; onPlayAgain
 
   return (
     <div className={`game game--${phase.toLowerCase()}`} data-phase={phase}>
-      <ScoreBoard view={view} />
+      <ScoreBoard view={view} onHome={requestHome} />
       <div className="phase-head">
         <span className="phase-head__name" data-testid="phase-name">{t(`phase.${phase}`)}</span>
         <TimerBar key={timing ? `${timing.phase}-${timing.deadline}` : 'none'} timing={timing} now={ctl.now} />
       </div>
+      <MissionStrip
+        view={view}
+        historyOpen={historyOpen}
+        onToggleHistory={() => setHistoryOpen((o) => !o)}
+        onExit={() => setExitIntent('forfeit')}
+      />
       {content}
+      <HistoryPanel view={view} open={historyOpen} onClose={() => setHistoryOpen(false)} />
+      {exitIntent && (
+        <ConfirmDialog
+          title={t('exit.title')}
+          body={t('exit.body')}
+          confirmLabel={t('exit.confirm')}
+          cancelLabel={t('exit.cancel')}
+          onConfirm={confirmExit}
+          onCancel={cancelExit}
+        />
+      )}
     </div>
   );
 }

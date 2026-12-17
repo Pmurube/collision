@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { createBot } from './bot';
 import { applyAction, createDuel } from '../engine/duel';
 import { createSeededRng } from '../engine/random';
-import { buildPlayerView } from '../engine/view';
+import { buildPlayerView, type PlayerView } from '../engine/view';
 import type { Difficulty } from './types';
-import type { DuelState, Goal } from '../engine/types';
+import type { CompletedRound, DuelState, Goal } from '../engine/types';
 
 const DIFFS: Difficulty[] = ['EASY', 'NORMAL', 'HARD'];
 
 /** Construye un estado en la fase indicada; el humano (A) puede haber confirmado ya en secreto. */
 function stateAt(humanGoal: Goal, humanSecret: 'PASS_LEFT' | 'WANT_COLLIDE', humanFinal: 'KEEP' | 'SWITCH') {
-  let s: DuelState = createDuel({ targetScore: 3, mode: 'VS_BOT' }, { A: humanGoal, B: 'COLLIDE' });
+  let s: DuelState = createDuel({ bestOf: 3, mode: 'VS_BOT' }, { A: humanGoal, B: 'COLLIDE' });
   s = applyAction(s, { type: 'ACK_OBJECTIVE', player: 'A' });
   s = applyAction(s, { type: 'ACK_OBJECTIVE', player: 'B' });
   const decl = s;
@@ -29,7 +29,7 @@ describe('IA: no accede a información secreta del humano', () => {
     const { finalWithHumanConfirmed } = stateAt('AVOID', 'PASS_LEFT', 'SWITCH');
     const v = buildPlayerView(finalWithHumanConfirmed, 'B');
     expect(v.opponentGoal).toBeNull();
-    expect(JSON.stringify(v)).not.toContain('AVOID'); // el único AVOID es el objetivo secreto de A
+    expect(JSON.stringify(v)).not.toContain('AVOID');
   });
 
   it('la vista del bot no contiene decisiones confirmadas pero no reveladas', () => {
@@ -78,33 +78,44 @@ describe('IA: no accede a información secreta del humano', () => {
 });
 
 describe('IA: memoria (sin trampas, solo historial público)', () => {
-  it('NORMAL/DIFÍCIL se adaptan a un humano que siempre mantiene', () => {
-    // Humano: siempre amaga LEFT y MANTIENE. Bot quiere CHOCAR → debería terminar en RIGHT.
-    for (const d of ['NORMAL', 'HARD'] as Difficulty[]) {
-      let s: DuelState = createDuel({ targetScore: 7, mode: 'VS_BOT' }, { A: 'AVOID', B: 'COLLIDE' });
-      const bot = createBot(d, createSeededRng(3));
-      let lateHits = 0;
-      for (let round = 0; round < 12; round++) {
-        bot.startRound(buildPlayerView(s, 'B'));
-        s = applyAction(s, { type: 'ACK_OBJECTIVE', player: 'A' });
-        s = applyAction(s, { type: 'ACK_OBJECTIVE', player: 'B' });
-        s = applyAction(s, { type: 'CONFIRM_DECLARATION', player: 'A', value: 'NO_REVEAL' });
-        s = applyAction(s, { type: 'CONFIRM_DECLARATION', player: 'B', value: bot.decideDeclaration(buildPlayerView(s, 'B')) });
-        s = applyAction(s, { type: 'ADVANCE' });
-        s = applyAction(s, { type: 'CONFIRM_FEINT', player: 'A', value: 'LEFT' });
-        s = applyAction(s, { type: 'CONFIRM_FEINT', player: 'B', value: bot.decideFeint(buildPlayerView(s, 'B')) });
-        s = applyAction(s, { type: 'ADVANCE' });
-        s = applyAction(s, { type: 'CONFIRM_FINAL', player: 'A', value: 'KEEP' });
-        s = applyAction(s, { type: 'CONFIRM_FINAL', player: 'B', value: bot.decideFinal(buildPlayerView(s, 'B')) });
-        s = applyAction(s, { type: 'ADVANCE' });
-        if (round >= 6 && s.round.resolution!.collided) lateHits++;
-        s = applyAction(s, { type: 'ADVANCE' });
-        if (s.winner) break;
-        s = applyAction(s, { type: 'ADVANCE', nextGoals: { A: 'AVOID', B: 'COLLIDE' } });
+  /** Historial público de 6 rondas en las que el humano amagó a SU izquierda y MANTUVO siempre. */
+  const humanAlwaysKeeps: CompletedRound[] = Array.from({ length: 6 }, (_, i) => ({
+    index: i + 1,
+    isTiebreak: false,
+    goals: { A: 'AVOID', B: 'AVOID' },
+    declarations: { A: 'NO_REVEAL', B: 'NO_REVEAL' },
+    resolution: {
+      feints: { A: 'LEFT', B: 'LEFT' },
+      finalActions: { A: 'KEEP', B: 'KEEP' },
+      finalDirections: { A: 'LEFT', B: 'LEFT' },
+      collided: false,
+      achieved: { A: true, B: true },
+      points: { A: 1, B: 1 },
+    },
+    scoresAfter: { A: i + 1, B: i + 1 },
+  }));
+
+  /** Ronda actual vista por la máquina: ambos amagan a su izquierda. La máquina quiere CHOCAR. */
+  const botView: PlayerView = {
+    viewer: 'B', opponent: 'A', config: { bestOf: 5, mode: 'VS_BOT' }, phase: 'FINAL_DECISION',
+    roundIndex: 7, isTiebreak: true, scores: { A: 6, B: 6 }, ownGoal: 'COLLIDE', opponentGoal: null,
+    own: { declaration: 'NO_REVEAL', feint: 'LEFT', finalAction: null },
+    rival: { declaration: 'NO_REVEAL', feint: 'LEFT', finalAction: null },
+    ownConfirmed: false, phaseRevealed: false, resolution: null, history: humanAlwaysKeeps,
+    winner: null, endReason: null, timeout: null, forfeitedBy: null,
+  };
+
+  for (const d of ['NORMAL', 'HARD'] as Difficulty[]) {
+    it(`${d}: ante un humano que siempre mantiene, CAMBIA más a menudo para chocar`, () => {
+      let switches = 0;
+      const N = 300;
+      for (let seed = 1; seed <= N; seed++) {
+        const bot = createBot(d, createSeededRng(seed));
+        bot.startRound(botView);
+        if (bot.decideFinal(botView) === 'SWITCH') switches++;
       }
-      // No es una promesa de % de victoria: solo verifica que el patrón se usa.
-      expect(s.scores.B).toBeGreaterThan(s.scores.A);
-      expect(lateHits).toBeGreaterThanOrEqual(0);
-    }
-  });
+      // No es una promesa de % de victoria: solo verifica que el patrón público se usa.
+      expect(switches / N).toBeGreaterThan(0.6);
+    });
+  }
 });

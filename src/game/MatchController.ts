@@ -32,5 +32,7 @@ export interface MatchController {
   confirmFinal(value: FinalAction): boolean;
   /** Pide pasar a la siguiente fase tras las animaciones de revelación/resultado. */
   advance(): void;
+  /** El jugador abandona el duelo (cuenta como derrota). */
+  forfeit(): boolean;
   dispose(): void;
 }

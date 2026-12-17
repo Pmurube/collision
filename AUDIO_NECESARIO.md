@@ -1,6 +1,7 @@
 # AUDIO_NECESARIO — Música, efectos y voces de COLLISION
 
 > Generado desde `src/audio/catalog.ts` y `src/content/phrases.ts` (`npm run docs:audio`).
+> **Estado actual: no hay ningún archivo de audio.** El sistema está preparado y el juego funciona en silencio hasta que se añadan.
 
 ## Cómo añadir un audio (sin tocar código)
 
@@ -14,6 +15,8 @@ Recomendaciones técnicas: 44,1 kHz, estéreo para música y mono para voces/efe
 
 Controles disponibles en el juego: volumen general, música, efectos y voces (0–100), botón de silencio global (siempre visible arriba a la derecha) y preferencia guardada en el navegador.
 
+Nota: los navegadores no permiten reproducir sonido hasta que el jugador toca la pantalla por primera vez. La música del menú empezará tras el primer toque.
+
 ## Música
 
 | Identificador | Archivo | Momento de reproducción | Duración recomendada | Bucle |
@@ -22,7 +25,7 @@ Controles disponibles en el juego: volumen general, música, efectos y voces (0�
 | `mus_tension` | `public/assets/audio/music/mus_tension.mp3` | Fases 0–3 (destino, declaración, amago, último segundo) | Bucle 45–60 s | Sí |
 | `mus_resolution` | `public/assets/audio/music/mus_resolution.mp3` | Fase 4 y resultado de ronda | 6–10 s | No |
 | `mus_victory` | `public/assets/audio/music/mus_victory.mp3` | Resultado del duelo (victoria) | 8–15 s | No |
-| `mus_defeat` | `public/assets/audio/music/mus_defeat.mp3` | Resultado del duelo (derrota) | 8–15 s | No |
+| `mus_defeat` | `public/assets/audio/music/mus_defeat.mp3` | Resultado del duelo (derrota, también por inactividad o abandono) | 8–15 s | No |
 
 ## Efectos de sonido
 
@@ -89,7 +92,7 @@ Controles disponibles en el juego: volumen general, música, efectos y voces (0�
 | 36 | `defeat_1` | defeat | 馬鹿な…俺の歩みを読んだというのか… | Imposible… ¿cómo ha leído mis pasos? | Impossible… how did they read my steps? | 2.5 s | Resultado del duelo: el PROPIO personaje si pierde por puntos | `voice/red/defeat_1.mp3`, `voice/blue/defeat_1.mp3` |
 | 37 | `defeat_2` | defeat | この道に…拒まれた… | La calle… me ha rechazado. | The street… has rejected me. | 1.9 s | Resultado del duelo: el PROPIO personaje si pierde por puntos | `voice/red/defeat_2.mp3`, `voice/blue/defeat_2.mp3` |
 | 38 | `defeat_3` | defeat | また歩き出す。そして次こそは… | Volveré a caminar. Y esa vez… | I will walk again. And next time… | 2.3 s | Resultado del duelo: el PROPIO personaje si pierde por puntos | `voice/red/defeat_3.mp3`, `voice/blue/defeat_3.mp3` |
-| 39 | `timeout_1` | timeout | 迷った…そして運命は俺を置いていった。 | Dudé… y el destino siguió sin mí. | I hesitated… and destiny moved on without me. | 2.6 s | Resultado del duelo: el PROPIO personaje si pierde por inactividad | `voice/red/timeout_1.mp3`, `voice/blue/timeout_1.mp3` |
+| 39 | `timeout_1` | timeout | 迷った…そして運命は俺を置いていった。 | Dudé… y el destino siguió sin mí. | I hesitated… and destiny moved on without me. | 2.6 s | Resultado del duelo: el PROPIO personaje si pierde por inactividad o por abandono | `voice/red/timeout_1.mp3`, `voice/blue/timeout_1.mp3` |
 
 ## Notas
 

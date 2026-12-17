@@ -1,7 +1,7 @@
 /* =========================================================================
    COLLISION — estilos del prototipo
    Mobile-first (vertical). En escritorio horizontal: escena a la izquierda,
-   subtítulos y controles a la derecha.
+   historial, subtítulos y controles a la derecha.
    ========================================================================= */
 
 :root {
@@ -58,23 +58,28 @@ img { max-width: 100%; }
   text-align: center;
 }
 .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
-.btn:focus-visible, .chip:focus-visible, .icon-btn:focus-visible, .mode-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, .chip:focus-visible, .icon-btn:focus-visible, .mode-card:focus-visible, .logo-btn:focus-visible, .strip-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn--primary { background: var(--accent); color: #111; text-transform: uppercase; letter-spacing: 0.04em; }
+.btn--danger { background: var(--red); color: #fff; text-transform: uppercase; }
 .btn--ghost { background: transparent; border-color: #444; box-shadow: none; min-height: 40px; font-weight: 600; color: var(--muted); }
 .btn--big { width: 100%; font-size: 1.2rem; min-height: 60px; }
 .btn--choice.is-selected { background: #fff; color: #111; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent), 0 4px 0 #000; }
 .btn--direction { font-size: 1.15rem; min-height: 72px; }
 .btn__main { font-size: 1.1rem; }
 .btn__sub { font-size: 0.78rem; font-weight: 500; opacity: 0.85; }
+.btn__row { display: inline-flex; align-items: center; gap: 0.45rem; }
+.btn__icon { width: 1.6em; height: 1.6em; flex: none; }
 .chip {
   border: 2px solid #555; background: var(--panel); color: var(--text); border-radius: 999px;
   padding: 0.45rem 0.9rem; font: inherit; font-weight: 700; cursor: pointer; min-height: 40px;
 }
 .chip.is-selected { background: var(--accent); color: #111; border-color: #000; }
-.icon-btn { background: transparent; border: 0; padding: 4px; cursor: pointer; width: 44px; height: 44px; }
+.icon-btn { background: transparent; border: 0; padding: 4px; cursor: pointer; width: 44px; height: 44px; flex: none; }
 .icon-btn img { width: 100%; height: 100%; }
 .link-btn { background: none; border: 0; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; padding: 0.5rem 0; }
+.logo-btn { background: none; border: 0; padding: 2px; cursor: pointer; display: inline-flex; align-items: center; flex: none; }
+.logo-btn img { height: 26px; width: auto; display: block; }
 
 /* ---------------------------------------------------------------- pantallas de menú */
 .screen {
@@ -88,6 +93,7 @@ img { max-width: 100%; }
 .screen::before { content: ''; position: fixed; inset: 0; background: rgba(5, 5, 12, 0.55); pointer-events: none; }
 .screen > * { position: relative; }
 .screen__top { display: flex; justify-content: space-between; align-items: center; }
+.screen__nav { display: inline-flex; align-items: center; gap: 0.8rem; }
 .screen__title { font-size: 1.7rem; margin: 0.5rem 0 1rem; text-transform: uppercase; font-style: italic; text-align: center; }
 .screen__body { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
 .screen--error { align-items: center; justify-content: center; gap: 1rem; text-align: center; }
@@ -132,51 +138,119 @@ img { max-width: 100%; }
 /* ---------------------------------------------------------------- juego: estructura */
 .game {
   height: 100dvh;
+  overflow: hidden;
   min-height: 100%;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
-  grid-template-areas: 'hud' 'head' 'stage' 'side';
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  grid-template-areas: 'hud' 'head' 'mission' 'stage' 'side';
   background: var(--bg);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .hud { grid-area: hud; }
 .phase-head { grid-area: head; }
+.mission-strip { grid-area: mission; }
 .stage-area { grid-area: stage; position: relative; min-height: 0; overflow: hidden; }
 .side-panel { grid-area: side; display: flex; flex-direction: column; min-height: 0; }
+
+/* Historial: en móvil, panel que se abre SOBRE la escena (los controles siguen visibles) */
+.history {
+  grid-area: stage; position: relative; z-index: 20; display: none;
+  background: rgba(8, 8, 14, 0.97); overflow-y: auto; padding: 0.5rem 0.6rem 0.8rem; min-height: 0;
+}
+.history.is-open { display: block; }
 
 @media (min-width: 900px) and (orientation: landscape) {
   .game {
     grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
-    grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-areas: 'hud hud' 'head head' 'stage side';
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'hud hud' 'head head' 'mission mission' 'stage history' 'stage side';
   }
-  .side-panel { border-left: 3px solid #000; overflow-y: auto; }
-  .controls { flex: 1; justify-content: center; }
+  .history { grid-area: history; display: block; border-left: 3px solid #000; border-bottom: 2px solid #000; background: #101018; }
+  .mission-strip .history-toggle, .history .history__close { display: none; }
+  .side-panel { border-left: 3px solid #000; }
+}
+
+/* Móvil en horizontal (pantallas bajas): compactar */
+@media (max-height: 560px) and (orientation: landscape) and (max-width: 899px) {
+  .game { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; grid-template-areas: 'hud hud' 'head head' 'mission mission' 'stage side'; }
+  .side-panel { overflow-y: auto; }
 }
 
 .hud {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.5rem;
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 0.5rem;
   padding: max(4px, env(safe-area-inset-top)) 8px 4px; background: #000; position: relative;
 }
-.hud__score { font-weight: 900; font-size: 1.15rem; display: flex; gap: 0.4rem; align-items: center; }
-.hud__player b { font-size: 1.5rem; display: inline-block; min-width: 1.2em; text-align: center; }
+.hud__score { font-weight: 900; font-size: 1.05rem; display: flex; gap: 0.35rem; align-items: center; white-space: nowrap; }
+.hud__player b { font-size: 1.4rem; display: inline-block; min-width: 1.1em; text-align: center; }
 .hud__player--you { color: var(--red); }
 .hud__player--rival { color: #6b9cff; }
-.hud__meta { color: var(--muted); font-size: 0.8rem; display: flex; gap: 0.3rem; justify-content: flex-end; flex-wrap: wrap; text-align: right; }
+.hud__meta span { white-space: nowrap; }
+.hud__meta { color: var(--muted); font-size: 0.72rem; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; line-height: 1.2; }
 .hud__tiebreak {
-  position: absolute; left: 50%; top: 100%; transform: translate(-50%, -30%); z-index: 5;
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, -30%); z-index: 25;
   background: var(--accent); color: #111; font-weight: 900; padding: 0.15rem 0.7rem; border: 2px solid #000;
   border-radius: 6px; animation: pulse 1s infinite alternate; white-space: nowrap;
 }
+
 .phase-head { display: flex; align-items: center; gap: 0.6rem; padding: 6px 10px; background: var(--panel); }
 .phase-head__name { font-weight: 900; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.04em; white-space: nowrap; }
+
+/* Franja de misión + Historial + Salir */
+.mission-strip { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 4px 6px; background: #0f0f17; border-bottom: 2px solid #000; min-width: 0; }
+.mission-chip { flex: none; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.03em; padding: 0.2rem 0.6rem; border-radius: 999px; border: 2px solid #000; white-space: nowrap; }
+.mission-chip b { font-size: 0.95rem; font-style: italic; }
+.mission-chip--COLLIDE { background: var(--hit); color: #111; }
+.mission-chip--AVOID { background: var(--dodge); color: #111; }
+.mission-strip__actions { display: inline-flex; gap: 0.3rem; min-width: 0; }
+.strip-btn {
+  appearance: none; border: 2px solid #444; background: var(--panel-2); color: var(--text); border-radius: 999px;
+  font: inherit; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.55rem; min-height: 34px; cursor: pointer; white-space: nowrap;
+}
+.strip-btn { display: inline-flex; align-items: center; gap: 0.3rem; }
+.strip-btn__icon { font-size: 0.95rem; line-height: 1; }
+.strip-btn.is-on { background: #fff; color: #111; }
+.strip-btn--exit { border-color: #6b2a30; color: #ff9aa2; }
+
+@media (max-width: 430px) {
+  .mission-chip { font-size: 0.72rem; padding: 0.2rem 0.45rem; letter-spacing: 0; }
+  .mission-chip b { font-size: 0.85rem; }
+  .strip-btn { min-width: 36px; justify-content: center; padding: 0.2rem 0.5rem; }
+  .strip-btn__text { display: none; }
+}
+@media (max-width: 370px) {
+  .logo-btn img { height: 20px; }
+  .hud__score { font-size: 0.9rem; }
+  .hud__player b { font-size: 1.15rem; }
+}
+
+/* Historial */
+.history__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+.history__head h2 { margin: 0; font-size: 0.95rem; text-transform: uppercase; color: var(--accent); }
+.history-round { background: var(--panel); border: 2px solid #000; border-radius: 10px; padding: 0.35rem 0.45rem; margin-bottom: 0.45rem; }
+.history-round.is-current { border-color: var(--accent); }
+.history-round header { display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; font-size: 0.85rem; margin-bottom: 0.2rem; }
+.history-round header span { font-weight: 900; font-style: italic; font-size: 0.8rem; }
+.history-round__tb { background: var(--accent); color: #111; padding: 0 0.35rem; border-radius: 4px; font-style: normal !important; }
+.history-round table { width: 100%; border-collapse: collapse; font-size: 0.78rem; table-layout: fixed; }
+.history-round th, .history-round td { padding: 0.18rem 0.25rem; vertical-align: top; text-align: left; border-top: 1px solid #2a2a36; overflow-wrap: anywhere; }
+.history-round thead th { border-top: 0; font-size: 0.72rem; }
+.history-round tbody th { color: var(--muted); font-weight: 600; width: 23%; }
+.history-round .col-you { color: #ff9aa2; }
+.history-round .col-rival { color: #8fb4ff; }
+
+/* Diálogo de confirmación */
+.dialog-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.dialog { background: var(--panel); border: 3px solid #000; border-radius: var(--radius); padding: 1rem; width: min(100%, 420px); box-shadow: 0 8px 0 #000; }
+.dialog h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.dialog p { margin: 0 0 0.9rem; color: var(--muted); }
 
 .timer { position: relative; flex: 1; height: 26px; background: #2a2a36; border-radius: 999px; overflow: hidden; border: 2px solid #000; }
 .timer--idle { visibility: hidden; }
 .timer__bar { position: absolute; inset: 0 auto 0 0; background: var(--accent); transition: width 0.1s linear; }
 .timer.is-urgent .timer__bar { background: var(--red); }
 .timer.is-urgent { animation: shake 0.25s infinite; }
-.timer__secs { position: relative; display: block; text-align: center; font-weight: 900; color: #111; line-height: 22px; mix-blend-mode: normal; text-shadow: 0 0 3px #fff; }
+.timer__secs { position: relative; display: block; text-align: center; font-weight: 900; color: #111; line-height: 22px; text-shadow: 0 0 3px #fff; }
 
 .subtitle { min-height: 2.6rem; padding: 0.3rem 0.8rem; background: #000; display: flex; align-items: center; }
 .subtitle__line { margin: 0; font-size: 0.95rem; animation: fadeIn 0.2s; }
@@ -223,6 +297,7 @@ img { max-width: 100%; }
 .figure__label { position: absolute; top: -1.6em; font-size: 1.6rem; font-weight: 900; color: var(--accent); text-shadow: 0 0 4px #000, 0 0 2px #000; }
 .figure--own .figure__label { top: 8%; font-size: 2.2rem; }
 .figure.is-walking img { animation: bob 0.5s infinite alternate ease-in-out; }
+.figure__trail { position: absolute; top: 55%; width: 70%; opacity: 0.8; pointer-events: none; }
 .reminder { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 6; background: rgba(0,0,0,0.75); padding: 0.3rem 0.5rem; border-radius: 8px; font-size: 0.85rem; }
 
 /* Destino */
@@ -253,6 +328,8 @@ img { max-width: 100%; }
 .ono--corner { right: 2%; top: 30%; width: 34%; }
 .ono--center { left: 50%; top: 18%; width: 46%; transform: translateX(-50%); }
 .fx-transition { opacity: 0.9; animation: wipe 0.5s forwards; z-index: 8; }
+.fx-flash { position: absolute; left: 36%; top: 22%; width: 28%; z-index: 6; pointer-events: none; mix-blend-mode: screen; }
+.fx-particles { opacity: 0.7; z-index: 4; mix-blend-mode: screen; animation: fadeIn 0.3s both; }
 
 /* Último segundo */
 .final-scene { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; }
@@ -330,15 +407,13 @@ img { max-width: 100%; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.05s !important; }
 }
 
-/* Pantallas muy bajas (móvil horizontal): compactar */
-@media (max-height: 560px) and (orientation: landscape) and (max-width: 899px) {
-  .game { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; grid-template-areas: 'hud hud' 'head head' 'stage side'; }
-  .side-panel { overflow-y: auto; }
+/* Pantallas bajas (móviles pequeños): priorizar escena y controles */
+@media (max-height: 700px) and (orientation: portrait) {
+  .eyes { height: 24px; }
+  .controls { gap: 0.4rem; padding: 0.5rem 0.6rem 0.6rem; }
+  .btn--direction { min-height: 56px; }
+  .btn--big { min-height: 50px; }
+  .subtitle { min-height: 2rem; }
+  .feint-info { padding: 0.35rem 0.5rem; font-size: 0.85rem; }
+  .prompt { font-size: 0.95rem; }
 }
-
-/* Iconos dentro de botones y efectos añadidos */
-.btn__row { display: inline-flex; align-items: center; gap: 0.45rem; }
-.btn__icon { width: 1.6em; height: 1.6em; flex: none; }
-.figure__trail { position: absolute; top: 55%; width: 70%; opacity: 0.8; pointer-events: none; }
-.fx-flash { position: absolute; left: 36%; top: 22%; width: 28%; z-index: 6; pointer-events: none; mix-blend-mode: screen; }
-.fx-particles { opacity: 0.7; z-index: 4; mix-blend-mode: screen; animation: fadeIn 0.3s both; }

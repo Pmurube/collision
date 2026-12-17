@@ -13,8 +13,8 @@ export function DuelResultPhase({ view, onPlayAgain, onMenu }: { view: PlayerVie
   const { t } = useI18n();
   const { audio, say } = useAudio();
   const won = view.winner === view.viewer;
-  const byTimeout = view.endReason === 'TIMEOUT';
-  const phrase = useMemo(() => randomPhrase(won ? 'victory' : byTimeout ? 'timeout' : 'defeat'), [won, byTimeout]);
+  const reason = view.endReason;
+  const phrase = useMemo(() => randomPhrase(won ? 'victory' : reason === 'SCORE' ? 'defeat' : 'timeout'), [won, reason]);
 
   useEffect(() => {
     audio.playMusic(won ? 'mus_victory' : 'mus_defeat');
@@ -23,23 +23,29 @@ export function DuelResultPhase({ view, onPlayAgain, onMenu }: { view: PlayerVie
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  let title = t(won ? 'duelResult.victory' : 'duelResult.defeat');
+  let explain = t(won ? 'duelResult.scoreExplainYou' : 'duelResult.scoreExplainRival');
+  if (reason === 'TIMEOUT' && view.timeout) {
+    title = t('duelResult.timeoutTitle');
+    explain = t('duelResult.timeoutExplain', { phase: t(`phase.${view.timeout.phase}`) });
+  } else if (reason === 'FORFEIT') {
+    title = t('duelResult.forfeitTitle');
+    explain = t('duelResult.forfeitExplain');
+  }
+
   return (
     <PhaseLayout
       scene={
         <div className="stage stage--result" style={{ backgroundImage: `url(${assetUrl(won ? 'bg.victory' : 'bg.defeat')})` }}>
           <img className="result-pose anim-rise" src={characterAsset(ownChar(view), won ? 'victory' : 'defeat')} alt={won ? 'Pose de victoria' : 'Pose de derrota'} />
           <div className="result-title anim-slam" data-testid="duel-result">
-            {byTimeout ? t('duelResult.timeoutTitle') : t(won ? 'duelResult.victory' : 'duelResult.defeat')}
+            {title}
           </div>
         </div>
       }
       controls={
         <>
-          <p className="explain" data-testid="duel-explain">
-            {byTimeout && view.timeout
-              ? t('duelResult.timeoutExplain', { phase: t(`phase.${view.timeout.phase}`) })
-              : t(won ? 'duelResult.scoreExplainYou' : 'duelResult.scoreExplainRival')}
-          </p>
+          <p className="explain" data-testid="duel-explain">{explain}</p>
           <p className="final-score">
             {t('duelResult.finalScore')}: <b>{t('hud.you')} {view.scores[view.viewer]}</b> – <b>{view.scores[view.opponent]} {t('hud.rival')}</b>
           </p>

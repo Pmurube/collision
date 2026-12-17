@@ -36,16 +36,16 @@ function Router() {
       );
       break;
     case 'mode':
-      screen = <ModeScreen onBot={() => setRoute({ name: 'setup' })} onBack={toTitle} />;
+      screen = <ModeScreen onBot={() => setRoute({ name: 'setup' })} onBack={toTitle} onHome={toTitle} />;
       break;
     case 'setup':
-      screen = <SetupScreen onStart={(config) => setRoute({ name: 'game', config })} onBack={() => setRoute({ name: 'mode' })} />;
+      screen = <SetupScreen onStart={(config) => setRoute({ name: 'game', config })} onBack={() => setRoute({ name: 'mode' })} onHome={toTitle} />;
       break;
     case 'tutorial':
-      screen = <TutorialScreen onBack={toTitle} />;
+      screen = <TutorialScreen onBack={toTitle} onHome={toTitle} />;
       break;
     case 'settings':
-      screen = <SettingsScreen onBack={toTitle} />;
+      screen = <SettingsScreen onBack={toTitle} onHome={toTitle} />;
       break;
     case 'game':
       screen = <GameScreen config={route.config} onMenu={toTitle} />;

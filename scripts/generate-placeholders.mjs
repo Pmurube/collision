@@ -137,7 +137,7 @@ function background(a) {
     extra = `<rect x="${w * 0.2}" y="0" width="${w * 0.6}" height="${h}" fill="#8d99ae" stroke="#000" stroke-width="6"/>
 <line x1="${w / 2}" y1="0" x2="${w / 2}" y2="${h}" stroke="#fff" stroke-width="10" stroke-dasharray="60 40"/>`;
   } else if (['tension', 'speed', 'destiny', 'impact'].includes(key)) {
-    extra = `<g stroke="${key === 'impact' ? '#fff' : '#ffffff'}" stroke-opacity="0.25" stroke-width="8">${Array.from({ length: 36 }, (_, i) => { const t = (i / 36) * Math.PI * 2; return `<line x1="${w / 2 + Math.cos(t) * w * 0.15}" y1="${h / 2 + Math.sin(t) * h * 0.15}" x2="${w / 2 + Math.cos(t) * w}" y2="${h / 2 + Math.sin(t) * h}"/>`; }).join('')}</g>`;
+    extra = `<g stroke="#ffffff" stroke-opacity="0.25" stroke-width="8">${Array.from({ length: 36 }, (_, i) => { const t = (i / 36) * Math.PI * 2; return `<line x1="${w / 2 + Math.cos(t) * w * 0.15}" y1="${h / 2 + Math.sin(t) * h * 0.15}" x2="${w / 2 + Math.cos(t) * w}" y2="${h / 2 + Math.sin(t) * h}"/>`; }).join('')}</g>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>

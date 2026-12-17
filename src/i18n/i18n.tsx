@@ -1,7 +1,7 @@
 /**
  * Sistema de traducciones mínimo (sin dependencias).
  * Todos los textos viven en src/i18n/locales/{es,en,ja}.json con identificadores únicos.
- * Uso: const { t } = useI18n();  t('hud.round', { n: 3 })
+ * Uso: const { t } = useI18n();  t('hud.round', { n: 3, total: 5 })
  */
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
 import es from './locales/es.json';

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useI18n } from '../../i18n/i18n';
 import { useSettings } from '../../settings/settings';
 import { DIFFICULTIES, type Difficulty } from '../../ai/types';
-import { TARGET_SCORES, type TargetScore } from '../../engine/types';
+import { BEST_OF_OPTIONS, type BestOf } from '../../engine/types';
 import { ONLINE_AVAILABLE } from '../../services/online/RemoteMatchController';
 import { Asset, Button, LanguageSelector, Screen } from '../components/common';
 import { characterAsset } from '../../assets/registry';
@@ -32,10 +32,10 @@ export function TitleScreen({ onPlay, onTutorial, onSettings }: { onPlay: () => 
   );
 }
 
-export function ModeScreen({ onBot, onBack }: { onBot: () => void; onBack: () => void }) {
+export function ModeScreen({ onBot, onBack, onHome }: { onBot: () => void; onBack: () => void; onHome: () => void }) {
   const { t } = useI18n();
   return (
-    <Screen title={t('mode.title')} onBack={onBack}>
+    <Screen title={t('mode.title')} onBack={onBack} onHome={onHome}>
       <div className="menu">
         <button type="button" className="mode-card" onClick={onBot} data-testid="mode-bot">
           <Asset id="ui.icon_bot" className="mode-card__icon" />
@@ -57,12 +57,12 @@ export function ModeScreen({ onBot, onBack }: { onBot: () => void; onBack: () =>
   );
 }
 
-export function SetupScreen({ onStart, onBack }: { onStart: (c: GameConfig) => void; onBack: () => void }) {
+export function SetupScreen({ onStart, onBack, onHome }: { onStart: (c: GameConfig) => void; onBack: () => void; onHome: () => void }) {
   const { t } = useI18n();
   const [difficulty, setDifficulty] = useState<Difficulty>('NORMAL');
-  const [targetScore, setTarget] = useState<TargetScore>(3);
+  const [bestOf, setBestOf] = useState<BestOf>(3);
   return (
-    <Screen title={t('setup.title')} onBack={onBack}>
+    <Screen title={t('setup.title')} onBack={onBack} onHome={onHome}>
       <fieldset className="field">
         <legend>{t('setup.difficulty')}</legend>
         <div className="choice-grid choice-grid--three">
@@ -75,23 +75,24 @@ export function SetupScreen({ onStart, onBack }: { onStart: (c: GameConfig) => v
         </div>
       </fieldset>
       <fieldset className="field">
-        <legend>{t('setup.points')}</legend>
-        <div className="choice-grid choice-grid--three">
-          {TARGET_SCORES.map((n) => (
-            <Button key={n} variant="choice" selected={targetScore === n} onClick={() => setTarget(n)} data-testid={`target-${n}`}>
-              {t('setup.pointsOption', { n })}
+        <legend>{t('setup.format')}</legend>
+        <div className="choice-grid choice-grid--two">
+          {BEST_OF_OPTIONS.map((n) => (
+            <Button key={n} variant="choice" selected={bestOf === n} onClick={() => setBestOf(n)} data-testid={`bestof-${n}`}>
+              <span className="btn__main">{t('setup.bestOf', { n })}</span>
+              <span className="btn__sub">{t('setup.bestOfDesc', { n })}</span>
             </Button>
           ))}
         </div>
       </fieldset>
-      <Button variant="primary" className="btn--big" onClick={() => onStart({ difficulty, targetScore })} data-testid="start">
+      <Button variant="primary" className="btn--big" onClick={() => onStart({ difficulty, bestOf })} data-testid="start">
         {t('setup.start')}
       </Button>
     </Screen>
   );
 }
 
-export function SettingsScreen({ onBack }: { onBack: () => void }) {
+export function SettingsScreen({ onBack, onHome }: { onBack: () => void; onHome: () => void }) {
   const { t } = useI18n();
   const { settings, update } = useSettings();
   const slider = (key: 'master' | 'music' | 'sfx' | 'voice') => (
@@ -109,7 +110,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
     </label>
   );
   return (
-    <Screen title={t('settings.title')} onBack={onBack}>
+    <Screen title={t('settings.title')} onBack={onBack} onHome={onHome}>
       <fieldset className="field">
         <legend>{t('settings.language')}</legend>
         <LanguageSelector />
@@ -141,10 +142,10 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
   );
 }
 
-export function TutorialScreen({ onBack }: { onBack: () => void }) {
+export function TutorialScreen({ onBack, onHome }: { onBack: () => void; onHome: () => void }) {
   const { t } = useI18n();
   return (
-    <Screen title={t('tutorial.title')} onBack={onBack}>
+    <Screen title={t('tutorial.title')} onBack={onBack} onHome={onHome}>
       <div className="tutorial">
         <p>{t('tutorial.s1')}</p>
         <ol>
@@ -154,6 +155,7 @@ export function TutorialScreen({ onBack }: { onBack: () => void }) {
           <li>{t('tutorial.s5')}</li>
         </ol>
         <p className="warn">{t('tutorial.s6')}</p>
+        <p>{t('tutorial.s7')}</p>
         <h2>{t('tutorial.directionsTitle')}</h2>
         <div className="tutorial__diagram">
           <div className="tutorial__fig tutorial__fig--rival">

@@ -1,175 +1,87 @@
 {
-  "app": {
-    "title": "COLLISION",
-    "tagline": "An epic psychological battle… to get past someone on the sidewalk."
-  },
-  "menu": {
-    "play": "Play",
-    "howToPlay": "How to play",
-    "settings": "Settings",
-    "language": "Language",
-    "back": "Back",
-    "menu": "Menu"
-  },
-  "lang": {
-    "es": "Español",
-    "en": "English",
-    "ja": "日本語"
-  },
+  "app": { "title": "COLLISION", "tagline": "An epic psychological battle… to get past someone on the sidewalk." },
+  "menu": { "play": "Play", "howToPlay": "How to play", "settings": "Settings", "language": "Language", "back": "Back", "menu": "Menu", "home": "Go to the title screen" },
+  "lang": { "es": "Español", "en": "English", "ja": "日本語" },
   "mode": {
-    "title": "Choose a mode",
-    "vsBot": "Versus the machine",
-    "vsBotDesc": "A duel against a computer-controlled rival.",
-    "online": "Online: player versus player",
-    "onlineDesc": "Two players on different devices.",
-    "comingSoon": "Coming soon"
+    "title": "Choose a mode", "vsBot": "Versus the machine", "vsBotDesc": "A duel against a computer-controlled rival.",
+    "online": "Online: player versus player", "onlineDesc": "Two players on different devices.", "comingSoon": "Coming soon"
   },
-  "setup": {
-    "title": "Set up the duel",
-    "difficulty": "Difficulty",
-    "points": "Points to win",
-    "pointsOption": "First to {n}",
-    "start": "Start"
-  },
+  "setup": { "title": "Set up the duel", "difficulty": "Difficulty", "format": "Duel format", "bestOf": "Best of {n}", "bestOfDesc": "{n} rounds. Tiebreak if tied.", "start": "Start" },
   "difficulty": {
-    "EASY": "Easy",
-    "NORMAL": "Normal",
-    "HARD": "Hard",
+    "EASY": "Easy", "NORMAL": "Normal", "HARD": "Hard",
     "EASY_desc": "Impulsive, chaotic rival. Barely remembers anything.",
     "NORMAL_desc": "Remembers your moves and your declarations.",
     "HARD_desc": "Looks for patterns and switches strategies."
   },
   "settings": {
-    "title": "Settings",
-    "language": "Language",
-    "master": "Master volume",
-    "music": "Music",
-    "sfx": "Sound effects",
-    "voice": "Voices",
-    "mute": "Mute",
-    "unmute": "Unmute",
-    "sound": "Sound",
-    "soundOn": "On",
-    "soundOff": "Muted",
-    "animSpeed": "Animation speed",
-    "animNormal": "Normal",
-    "animFast": "Fast",
+    "title": "Settings", "language": "Language", "master": "Master volume", "music": "Music", "sfx": "Sound effects", "voice": "Voices",
+    "mute": "Mute", "unmute": "Unmute", "sound": "Sound", "soundOn": "On", "soundOff": "Muted",
+    "animSpeed": "Animation speed", "animNormal": "Normal", "animFast": "Fast",
     "voiceNote": "Characters always speak Japanese. Subtitles appear in your language.",
     "audioMissingNote": "Prototype: there are no audio files yet. The game plays silently until they are added."
   },
   "hud": {
-    "you": "YOU",
-    "rival": "RIVAL",
-    "round": "Round {n}",
-    "target": "First to {n}",
-    "tiebreak": "TIEBREAK ROUND",
-    "seconds": "{s}s",
-    "timeLeft": "Time left"
+    "you": "YOU", "rival": "RIVAL", "round": "Round {n} of {total}", "roundExtra": "Round {n}", "format": "Best of {n}",
+    "tiebreak": "TIEBREAK ROUND", "seconds": "{s}s", "timeLeft": "Time left", "mission": "MISSION", "history": "History", "exit": "Quit"
   },
   "phase": {
-    "OBJECTIVE": "Phase 0 · Destiny",
-    "DECLARATION": "Phase 1 · The Declaration",
-    "FEINT": "Phase 2 · The Feint",
-    "FINAL_DECISION": "Phase 3 · The Last Second",
-    "RESOLUTION": "Phase 4 · The Resolution",
-    "ROUND_RESULT": "Round result",
-    "DUEL_RESULT": "Duel result"
+    "OBJECTIVE": "Phase 0 · Destiny", "DECLARATION": "Phase 1 · The Declaration", "FEINT": "Phase 2 · The Feint",
+    "FINAL_DECISION": "Phase 3 · The Last Second", "RESOLUTION": "Phase 4 · The Resolution", "ROUND_RESULT": "Round result", "DUEL_RESULT": "Duel result"
   },
-  "goal": {
-    "COLLIDE": "COLLIDE",
-    "AVOID": "DON'T COLLIDE"
-  },
+  "goal": { "COLLIDE": "COLLIDE", "AVOID": "DON'T COLLIDE" },
   "objective": {
     "yourMission": "YOUR MISSION",
-    "secretNote": "Only you know your mission. Your rival has secretly received theirs.",
+    "secretNote": "Only you know your mission. Your rival has secretly received theirs. It will stay visible at the top.",
     "continue": "Got it"
   },
   "declarations": {
-    "PASS_LEFT": "I'll pass on my left",
-    "PASS_RIGHT": "I'll pass on my right",
-    "WANT_COLLIDE": "I want to collide with you",
-    "WANT_AVOID": "I don't want to collide with you",
-    "NO_REVEAL": "I won't reveal my strategy"
+    "PASS_LEFT": "I'll pass on my left", "PASS_RIGHT": "I'll pass on my right", "WANT_COLLIDE": "I want to collide with you",
+    "WANT_AVOID": "I don't want to collide with you", "NO_REVEAL": "I won't reveal my strategy"
   },
-  "declaration": {
-    "prompt": "What do you tell your rival?",
-    "hint": "You can lie. Nothing you say binds you.",
-    "rivalSays": "Your rival declares",
-    "youSay": "You declare"
-  },
+  "declaration": { "prompt": "What do you tell your rival?", "hint": "You can lie. Nothing you say binds you.", "rivalSays": "Your rival declares", "youSay": "You declare" },
   "action": {
-    "confirm": "CONFIRM",
-    "waiting": "Decision locked. Waiting for your rival…",
-    "chooseFirst": "Pick an option",
-    "skip": "Skip ▸▸",
-    "KEEP": "KEEP",
-    "SWITCH": "SWITCH"
+    "confirm": "CONFIRM", "waiting": "Decision locked. Waiting for your rival…", "chooseFirst": "Pick an option",
+    "skip": "Skip ▸▸", "KEEP": "KEEP", "SWITCH": "SWITCH"
   },
-  "direction": {
-    "LEFT": "LEFT",
-    "RIGHT": "RIGHT"
-  },
-  "dir": {
-    "LEFT": "left",
-    "RIGHT": "right"
-  },
+  "direction": { "LEFT": "LEFT", "RIGHT": "RIGHT" },
+  "dir": { "LEFT": "left", "RIGHT": "right" },
   "feint": {
     "prompt": "Choose your feint: which way is your first step?",
     "hint": "Left and right from YOUR character's point of view. You're right behind them: their right is your right.",
-    "yourFeint": "You feint to your {dir}",
-    "rivalFeint": "Your rival feints to THEIR {dir}",
-    "rivalOnScreen": "on your screen: to the {side}",
-    "ifBothKeep": "If you both keep: {outcome}"
+    "yourFeint": "You feint to your {dir}", "rivalFeint": "Your rival feints to THEIR {dir}",
+    "rivalOnScreen": "on your screen: to the {side}", "ifBothKeep": "If you both keep: {outcome}"
   },
-  "outcome": {
-    "collision": "COLLISION",
-    "dodge": "DODGE"
-  },
-  "final": {
-    "prompt": "LAST SECOND! Keep or switch?",
-    "keepDesc": "You keep going to your {dir}",
-    "switchDesc": "You switch to your {dir}"
-  },
+  "outcome": { "collision": "COLLISION", "dodge": "DODGE" },
+  "final": { "prompt": "LAST SECOND! Keep or switch?", "keepDesc": "You keep going to your {dir}", "switchDesc": "You switch to your {dir}" },
   "resolution": {
-    "finalMoves": "Final moves",
-    "youWent": "You: {action} → to your {dir}",
-    "rivalWent": "Rival: {action} → to THEIR {dir}",
-    "collision": "COLLISION!",
-    "dodge": "PERFECT DODGE!",
-    "goalsRevealed": "Missions revealed",
-    "yourGoal": "Your mission",
-    "rivalGoal": "Rival's mission",
-    "achieved": "ACHIEVED · +1",
-    "failed": "FAILED · +0",
-    "cenitalLabel": "Top-down view"
+    "finalMoves": "Final moves", "youWent": "You: {action} → to your {dir}", "rivalWent": "Rival: {action} → to THEIR {dir}",
+    "collision": "COLLISION!", "dodge": "PERFECT DODGE!", "goalsRevealed": "Missions revealed", "yourGoal": "Your mission",
+    "rivalGoal": "Rival's mission", "achieved": "ACHIEVED · +1", "failed": "FAILED · +0", "cenitalLabel": "Top-down view"
   },
-  "roundWinner": {
-    "you": "You win the round!",
-    "rival": "Your rival wins the round",
-    "both": "You both win!",
-    "none": "Nobody wins the round"
-  },
+  "roundWinner": { "you": "You win the round!", "rival": "Your rival wins the round", "both": "You both win!", "none": "Nobody wins the round" },
   "roundResult": {
-    "title": "Round {n}",
-    "physical": "What happened",
-    "points": "Round points",
-    "score": "Score",
-    "continue": "Next round",
-    "toDuelResult": "See the duel result",
-    "tiebreakNext": "Tied at the target! A tiebreak round will be played.",
+    "title": "Round {n}", "physical": "What happened", "points": "Round points", "score": "Score", "continue": "Next round",
+    "toDuelResult": "See the duel result", "tiebreakNext": "It's a tie! One more round will be played to break it.",
     "whyCollide": "You went to different sides (one left, one right): you collided.",
     "whyDodge": "You both went to the same side of your own: you dodged each other."
   },
+  "history": {
+    "title": "Duel history", "round": "Round {n}", "current": "Round {n} · in progress", "tiebreak": "tiebreak",
+    "f1": "P1 · Message", "f2": "P2 · Feint", "f3": "P3 · Final", "mission": "Mission", "yourDir": "your {dir}", "theirDir": "THEIR {dir}",
+    "unknown": "—", "hidden": "hidden", "empty": "Each round's declarations and moves will appear here.", "close": "Close"
+  },
+  "exit": {
+    "title": "Forfeit the duel?", "body": "If you leave now, you lose the duel. The clock keeps running while you decide.",
+    "confirm": "Forfeit", "cancel": "Keep playing"
+  },
   "duelResult": {
-    "victory": "VICTORY!",
-    "defeat": "DEFEAT",
-    "finalScore": "Final score",
-    "playAgain": "Play again",
-    "menu": "Menu",
-    "scoreExplainYou": "You reached the target with more points than your rival.",
-    "scoreExplainRival": "Your rival reached the target with more points than you.",
+    "victory": "VICTORY!", "defeat": "DEFEAT", "finalScore": "Final score", "playAgain": "Play again", "menu": "Menu",
+    "scoreExplainYou": "You finished the duel with more points than your rival.",
+    "scoreExplainRival": "Your rival finished the duel with more points than you.",
     "timeoutTitle": "Defeat by inactivity",
-    "timeoutExplain": "Time ran out in “{phase}” before you confirmed. In COLLISION, whoever doesn't decide loses the duel."
+    "timeoutExplain": "Time ran out in “{phase}” before you confirmed. In COLLISION, whoever doesn't decide loses the duel.",
+    "forfeitTitle": "Defeat by forfeit",
+    "forfeitExplain": "You forfeited the duel. In COLLISION, walking away is losing too."
   },
   "tutorial": {
     "title": "How to play",
@@ -179,64 +91,32 @@
     "s4": "3 · Last second (5s): KEEP your direction or SWITCH to the other side.",
     "s5": "4 · Resolution: see whether you collide, missions are revealed, and each accomplished mission scores 1 point. Both, one or neither may score.",
     "s6": "If you don't confirm in time, you lose the duel by inactivity.",
+    "s7": "During the duel your mission and the history of what each of you said and did are always visible.",
     "directionsTitle": "Left and right ALWAYS belong to each character",
     "ownLabel": "You, seen from behind: your right is the right of your screen.",
     "rivalLabel": "Rival, facing you: THEIR right is the left of your screen.",
+    "theirLeft": "THEIR left", "theirRight": "THEIR right", "yourLeft": "your left", "yourRight": "your right",
     "rule": "Both to your own left, or both to your own right: you dodge. One to their left and the other to their right: you COLLIDE!",
-    "goal": "The duel goes to whoever reaches the target (3, 5 or 7) with more points. If you reach it tied, tiebreak rounds are played.",
-    "theirLeft": "THEIR left",
-    "theirRight": "THEIR right",
-    "yourLeft": "your left",
-    "yourRight": "your right"
+    "goal": "Duels are best of 3 or best of 5 rounds: whoever scores more points wins. If one player can no longer be caught, the duel ends early. If it's tied at the end, one more round is played until the tie is broken."
   },
-  "speaker": {
-    "you": "You",
-    "rival": "Rival"
-  },
+  "speaker": { "you": "You", "rival": "Rival" },
   "errors": {
     "generic": "Something went wrong. Go back to the menu and try again.",
-    "ALREADY_CONFIRMED": "You had already confirmed this decision.",
-    "INVALID_PHASE": "That action isn't available right now."
+    "ALREADY_CONFIRMED": "You had already confirmed this decision.", "INVALID_PHASE": "That action isn't available right now."
   },
   "phrases": {
-    "intro_1": "So you're the one walking toward me…",
-    "intro_2": "This sidewalk is too narrow for the two of us.",
-    "intro_3": "I've waited my whole life for this crossing.",
-    "obj_collide_1": "No matter what happens, our paths must cross.",
-    "obj_collide_2": "This encounter is written in the stars… and on the sidewalk.",
-    "obj_collide_3": "My shoulder demands yours.",
-    "obj_avoid_1": "Our destinies must never meet.",
-    "obj_avoid_2": "Not a brush. Not a glance. Nothing.",
-    "obj_avoid_3": "I'll cross this street like the wind through cherry blossoms.",
-    "decl_pass_left": "I'll pass on my left.",
-    "decl_pass_right": "I'll pass on my right.",
-    "decl_want_collide": "I want to collide with you.",
-    "decl_want_avoid": "I don't want to collide with you.",
-    "decl_no_reveal": "I won't reveal my strategy.",
-    "feint_1": "My very first step is already a trap!",
-    "feint_2": "Did you see that? That step had three intentions.",
-    "feint_3": "The asphalt trembles beneath my feint.",
-    "final_1": "I have foreseen your every move!",
-    "final_2": "You can't escape my strategy!",
-    "final_3": "This second will last an eternity.",
-    "switch_1": "Dragon Step Switch!",
-    "switch_2": "My true path was the other one all along!",
-    "switch_3": "Cutting Wind Turn!",
-    "keep_1": "My path is one and only.",
-    "keep_2": "A true warrior never hesitates.",
-    "keep_3": "Straight ahead, toward my destiny.",
-    "collision_1": "Our shoulders have sealed our fate!",
-    "collision_2": "The impact shook the entire street!",
-    "collision_3": "It was inevitable…",
-    "dodge_1": "You didn't even brush me.",
-    "dodge_2": "Two souls, two paths.",
-    "dodge_3": "We passed each other like two comets.",
-    "victory_1": "This sidewalk belongs to me now.",
-    "victory_2": "Everything went exactly as planned.",
-    "victory_3": "Remember the name of the one who crossed your path.",
-    "defeat_1": "Impossible… how did they read my steps?",
-    "defeat_2": "The street… has rejected me.",
-    "defeat_3": "I will walk again. And next time…",
+    "intro_1": "So you're the one walking toward me…", "intro_2": "This sidewalk is too narrow for the two of us.", "intro_3": "I've waited my whole life for this crossing.",
+    "obj_collide_1": "No matter what happens, our paths must cross.", "obj_collide_2": "This encounter is written in the stars… and on the sidewalk.", "obj_collide_3": "My shoulder demands yours.",
+    "obj_avoid_1": "Our destinies must never meet.", "obj_avoid_2": "Not a brush. Not a glance. Nothing.", "obj_avoid_3": "I'll cross this street like the wind through cherry blossoms.",
+    "decl_pass_left": "I'll pass on my left.", "decl_pass_right": "I'll pass on my right.", "decl_want_collide": "I want to collide with you.", "decl_want_avoid": "I don't want to collide with you.", "decl_no_reveal": "I won't reveal my strategy.",
+    "feint_1": "My very first step is already a trap!", "feint_2": "Did you see that? That step had three intentions.", "feint_3": "The asphalt trembles beneath my feint.",
+    "final_1": "I have foreseen your every move!", "final_2": "You can't escape my strategy!", "final_3": "This second will last an eternity.",
+    "switch_1": "Dragon Step Switch!", "switch_2": "My true path was the other one all along!", "switch_3": "Cutting Wind Turn!",
+    "keep_1": "My path is one and only.", "keep_2": "A true warrior never hesitates.", "keep_3": "Straight ahead, toward my destiny.",
+    "collision_1": "Our shoulders have sealed our fate!", "collision_2": "The impact shook the entire street!", "collision_3": "It was inevitable…",
+    "dodge_1": "You didn't even brush me.", "dodge_2": "Two souls, two paths.", "dodge_3": "We passed each other like two comets.",
+    "victory_1": "This sidewalk belongs to me now.", "victory_2": "Everything went exactly as planned.", "victory_3": "Remember the name of the one who crossed your path.",
+    "defeat_1": "Impossible… how did they read my steps?", "defeat_2": "The street… has rejected me.", "defeat_3": "I will walk again. And next time…",
     "timeout_1": "I hesitated… and destiny moved on without me."
   }
 }

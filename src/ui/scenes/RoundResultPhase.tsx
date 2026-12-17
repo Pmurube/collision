@@ -1,5 +1,5 @@
 import { useI18n } from '../../i18n/i18n';
-import { isTiebreak } from '../../engine/rules';
+import { isTiebreakRound } from '../../engine/rules';
 import type { MatchController } from '../../game/MatchController';
 import type { PlayerView } from '../../engine/view';
 import { Button } from '../components/common';
@@ -14,7 +14,7 @@ export function RoundResultPhase({ view, ctl }: { view: PlayerView; ctl: MatchCo
   const me = view.viewer;
   const opp = view.opponent;
   const finished = view.winner !== null;
-  const tiebreakNext = !finished && isTiebreak(view.scores, view.config.targetScore);
+  const tiebreakNext = !finished && isTiebreakRound(view.roundIndex + 1, view.config.bestOf);
 
   return (
     <PhaseLayout

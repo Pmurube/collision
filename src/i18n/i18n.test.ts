@@ -20,9 +20,10 @@ describe('Traducciones', () => {
     });
   }
   it('interpola parámetros', () => {
-    expect(translate('es', 'hud.round', { n: 4 })).toBe('Ronda 4');
-    expect(translate('en', 'hud.round', { n: 4 })).toBe('Round 4');
-    expect(translate('ja', 'hud.round', { n: 4 })).toBe('第4ラウンド');
+    expect(translate('es', 'hud.round', { n: 2, total: 5 })).toBe('Ronda 2 de 5');
+    expect(translate('en', 'hud.round', { n: 2, total: 5 })).toBe('Round 2 of 5');
+    expect(translate('ja', 'hud.format', { n: 3 })).toBe('3本勝負');
+    expect(translate('es', 'setup.bestOf', { n: 3 })).toBe('Mejor de 3');
   });
   it('las frases obligatorias existen', () => {
     expect(translate('es', 'phrases.obj_collide_1')).toBe('No importa lo que ocurra. Nuestros caminos deben cruzarse.');

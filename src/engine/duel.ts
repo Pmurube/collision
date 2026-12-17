@@ -4,13 +4,15 @@
  * Flujo de una ronda:
  *   OBJECTIVE → DECLARATION → FEINT → FINAL_DECISION → RESOLUTION → ROUND_RESULT
  *   → (OBJECTIVE de la siguiente ronda | DUEL_RESULT)
+ * En cualquier momento antes de DUEL_RESULT un jugador puede abandonar (FORFEIT) y pierde.
  *
  * Cualquier acción no permitida lanza RuleError y el estado NO cambia.
  * La función `applyAction` nunca muta el estado recibido: devuelve uno nuevo.
  */
 import { RuleError } from './errors';
-import { duelWinner, isTiebreak, resolveRound } from './rules';
+import { duelWinner, isTiebreakRound, resolveRound } from './rules';
 import {
+  BEST_OF_OPTIONS,
   DECLARATIONS,
   DIRECTIONS,
   FINAL_ACTIONS,
@@ -40,8 +42,8 @@ function newRound(index: number, goals: PerPlayer<Goal>, tiebreak: boolean): Rou
 }
 
 export function createDuel(config: DuelConfig, firstGoals: PerPlayer<Goal>): DuelState {
-  if (![3, 5, 7].includes(config.targetScore)) {
-    throw new RuleError('INVALID_VALUE', `Meta no válida: ${config.targetScore}`);
+  if (!BEST_OF_OPTIONS.includes(config.bestOf)) {
+    throw new RuleError('INVALID_VALUE', `Formato no válido: mejor de ${config.bestOf}`);
   }
   return {
     config: { ...config },
@@ -52,6 +54,7 @@ export function createDuel(config: DuelConfig, firstGoals: PerPlayer<Goal>): Due
     winner: null,
     endReason: null,
     timeout: null,
+    forfeitedBy: null,
   };
 }
 
@@ -140,6 +143,17 @@ export function applyAction(state: DuelState, action: DuelAction): DuelState {
       };
     }
 
+    case 'FORFEIT': {
+      if (state.phase === 'DUEL_RESULT') throw new RuleError('DUEL_FINISHED');
+      return {
+        ...state,
+        phase: 'DUEL_RESULT',
+        winner: otherPlayer(action.player),
+        endReason: 'FORFEIT',
+        forfeitedBy: action.player,
+      };
+    }
+
     case 'ADVANCE':
       return advance(state, action.nextGoals);
   }
@@ -176,7 +190,7 @@ function advance(state: DuelState, nextGoals?: PerPlayer<Goal>): DuelState {
         resolution: res,
         scoresAfter: { ...scores },
       };
-      const winner = duelWinner(scores, state.config.targetScore);
+      const winner = duelWinner(scores, r.index, state.config.bestOf);
       return {
         ...state,
         phase: 'ROUND_RESULT',
@@ -189,8 +203,8 @@ function advance(state: DuelState, nextGoals?: PerPlayer<Goal>): DuelState {
     case 'ROUND_RESULT': {
       if (state.winner) return { ...state, phase: 'DUEL_RESULT' };
       if (!nextGoals) throw new RuleError('MISSING_NEXT_GOALS');
-      const tiebreak = isTiebreak(state.scores, state.config.targetScore);
-      return { ...state, phase: 'OBJECTIVE', round: newRound(r.index + 1, nextGoals, tiebreak) };
+      const next = r.index + 1;
+      return { ...state, phase: 'OBJECTIVE', round: newRound(next, nextGoals, isTiebreakRound(next, state.config.bestOf)) };
     }
     case 'DUEL_RESULT':
       throw new RuleError('DUEL_FINISHED');

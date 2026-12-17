@@ -32,9 +32,10 @@ const S = {
   title: 'Portada',
   tutorial: 'Tutorial',
   menus: 'Menús (modo, configuración, ajustes)',
+  hud: 'Marcador superior (todas las fases y menús)',
 };
 
-/** Recursos que existen POR CADA personaje. {c} se sustituye por red/blue. */
+/** Recursos que existen POR CADA personaje. */
 const PER_CHARACTER = [
   { key: 'back_neutral', kind: 'body', view: 'back', label: 'De espaldas · neutro', desc: 'Personaje de espaldas a la cámara, posición neutra, listo para caminar. Se usa cuando es el personaje PROPIO.', perspective: 'Tercera persona, detrás, ligeramente elevada', anim: 'Estático (balanceo por código)', screens: [S.objective, S.feint, S.tutorial], ...BODY },
   { key: 'back_walk', kind: 'body', view: 'back', label: 'De espaldas · caminando', desc: 'De espaldas, caminando hacia el fondo. Pose de paso dramática.', perspective: 'Tercera persona, detrás', anim: 'Estático o 2 fotogramas alternos (_walk_1/_walk_2)', screens: [S.feint], ...BODY },
@@ -61,31 +62,31 @@ const BACKGROUNDS = [
   { key: 'street_top', label: 'Calle vista cenital', desc: 'La misma acera vista desde arriba, vertical. Dos carriles verticales.', screens: [S.resolution] },
   { key: 'destiny', label: 'Fondo dramático del destino', desc: 'Fondo negro/rojo con rayos y nubes de tormenta para la presentación del objetivo.', screens: [S.objective] },
   { key: 'tension', label: 'Fondo de tensión', desc: 'Degradado oscuro con líneas de concentración manga.', screens: [S.declaration, S.final] },
-  { key: 'speed', label: 'Fondo de velocidad', desc: 'Fondo abstracto con líneas de velocidad horizontales.', screens: [S.final] },
-  { key: 'impact', label: 'Fondo de impacto', desc: 'Explosión blanca/amarilla de manga para el choque.', screens: [S.resolution] },
+  { key: 'speed', label: 'Fondo de velocidad', desc: 'Fondo abstracto con líneas de velocidad horizontales.', screens: [S.final, S.round] },
+  { key: 'impact', label: 'Fondo de impacto', desc: 'Explosión blanca/amarilla de manga para el choque.', screens: [S.resolution, S.round] },
   { key: 'victory', label: 'Fondo de victoria', desc: 'Rayos de sol dorados, cielo épico.', screens: [S.duel] },
   { key: 'defeat', label: 'Fondo de derrota', desc: 'Lluvia gris, tonos fríos y desaturados.', screens: [S.duel] },
 ];
 
 const EFFECTS = [
   { key: 'speedlines', label: 'Líneas de velocidad', desc: 'Líneas radiales de concentración, centro vacío. Transparente.', w: 1920, h: 1920, ratio: '1:1', anchor: 'Centro', screens: [S.final, S.objective] },
-  { key: 'flash', label: 'Destello', desc: 'Destello estelar blanco (brillo de ojos/espada).', w: 1024, h: 1024, ratio: '1:1', anchor: 'Centro', screens: [S.declaration, S.final, S.resolution] },
-  { key: 'motion', label: 'Estela de movimiento', desc: 'Estela horizontal de desplazamiento lateral. Se dibuja hacia la DERECHA; el código la refleja para la izquierda (es un efecto, no un personaje).', w: 800, h: 300, ratio: '8:3', anchor: 'Centro derecho', screens: [S.feint, S.resolution] },
+  { key: 'flash', label: 'Destello', desc: 'Destello estelar blanco (brillo de ojos/espada).', w: 1024, h: 1024, ratio: '1:1', anchor: 'Centro', screens: [S.declaration] },
+  { key: 'motion', label: 'Estela de movimiento', desc: 'Estela horizontal de desplazamiento lateral. Se dibuja hacia la DERECHA; el código la refleja para la izquierda (es un efecto, no un personaje).', w: 800, h: 300, ratio: '8:3', anchor: 'Centro derecho', screens: [S.feint] },
   { key: 'impact', label: 'Choque', desc: 'Estallido de impacto con estrellas y fragmentos.', w: 1024, h: 1024, ratio: '1:1', anchor: 'Centro', screens: [S.resolution] },
   { key: 'dodge', label: 'Esquiva', desc: 'Dos estelas paralelas que se cruzan sin tocarse.', w: 1024, h: 512, ratio: '2:1', anchor: 'Centro', screens: [S.resolution] },
-  { key: 'particles', label: 'Partículas', desc: 'Polvo/chispas sueltas (hoja de sprites o imagen única).', w: 512, h: 512, ratio: '1:1', anchor: 'Centro', screens: [S.resolution, S.duel] },
+  { key: 'particles', label: 'Partículas', desc: 'Polvo/chispas sueltas (hoja de sprites o imagen única).', w: 512, h: 512, ratio: '1:1', anchor: 'Centro', screens: [S.resolution] },
   { key: 'shake', notUsed: true, label: 'Sacudida (guía)', desc: 'La sacudida se hace por CÓDIGO (CSS). Este archivo es solo una guía visual opcional de intensidad; no es obligatorio.', w: 512, h: 512, ratio: '1:1', anchor: 'Centro', screens: [S.final, S.resolution], optional: true },
   { key: 'sfx_don', label: 'Onomatopeya ドン (DON)', desc: 'Letras japonesas ドン, rotundas. Revelación/impacto. Texto japonés como dibujo: no se traduce.', w: 800, h: 400, ratio: '2:1', anchor: 'Centro', screens: [S.declaration, S.resolution] },
-  { key: 'sfx_gogogo', label: 'Onomatopeya ゴゴゴ (GOGOGO)', desc: 'Letras ゴゴゴ temblorosas de amenaza.', w: 800, h: 400, ratio: '2:1', anchor: 'Centro', screens: [S.objective, S.final] },
+  { key: 'sfx_gogogo', label: 'Onomatopeya ゴゴゴ (GOGOGO)', desc: 'Letras ゴゴゴ temblorosas de amenaza.', w: 800, h: 400, ratio: '2:1', anchor: 'Centro', screens: [S.objective] },
   { key: 'sfx_zuba', label: 'Onomatopeya ズバッ (ZUBA)', desc: 'Letras ズバッ afiladas de movimiento rápido/esquiva.', w: 800, h: 400, ratio: '2:1', anchor: 'Centro', screens: [S.resolution] },
   { key: 'sfx_dododo', label: 'Onomatopeya ドドド (DODODO)', desc: 'Letras ドドド de tensión creciente.', w: 800, h: 400, ratio: '2:1', anchor: 'Centro', screens: [S.feint] },
-  { key: 'manga_transition', label: 'Transición de viñetas manga', desc: 'Marcos de viñeta diagonales en blanco y negro para las transiciones entre fases.', w: 1920, h: 1920, ratio: '1:1', anchor: 'Centro', screens: [S.declaration, S.feint, S.final] },
+  { key: 'manga_transition', label: 'Transición de viñetas manga', desc: 'Marcos de viñeta diagonales en blanco y negro para las transiciones entre fases.', w: 1920, h: 1920, ratio: '1:1', anchor: 'Centro', screens: [S.declaration] },
 ];
 
 const UI = [
-  { key: 'logo', label: 'Logotipo COLLISION', desc: 'Logotipo del juego. ES LA ÚNICA imagen con texto (marca, no traducible).', w: 1200, h: 400, ratio: '3:1', anchor: 'Centro', screens: [S.title] },
-  { key: 'icon_left', label: 'Icono flecha izquierda', desc: 'Flecha hacia la izquierda, trazo grueso.', w: 256, h: 256, ratio: '1:1', anchor: 'Centro', screens: [S.feint, S.tutorial] },
-  { key: 'icon_right', label: 'Icono flecha derecha', desc: 'Flecha hacia la derecha, trazo grueso.', w: 256, h: 256, ratio: '1:1', anchor: 'Centro', screens: [S.feint, S.tutorial] },
+  { key: 'logo', label: 'Logotipo COLLISION', desc: 'Logotipo del juego. ES LA ÚNICA imagen con texto (marca, no traducible). También se usa pequeño (≈26 px de alto) arriba a la izquierda como botón para volver a la portada: debe leerse bien en tamaño reducido.', w: 1200, h: 400, ratio: '3:1', anchor: 'Centro', screens: [S.title, S.hud] },
+  { key: 'icon_left', label: 'Icono flecha izquierda', desc: 'Flecha hacia la izquierda, trazo grueso.', w: 256, h: 256, ratio: '1:1', anchor: 'Centro', screens: [S.feint] },
+  { key: 'icon_right', label: 'Icono flecha derecha', desc: 'Flecha hacia la derecha, trazo grueso.', w: 256, h: 256, ratio: '1:1', anchor: 'Centro', screens: [S.feint] },
   { key: 'icon_keep', label: 'Icono MANTENER', desc: 'Flecha recta hacia delante.', w: 256, h: 256, ratio: '1:1', anchor: 'Centro', screens: [S.final] },
   { key: 'icon_switch', label: 'Icono CAMBIAR', desc: 'Flecha en zigzag.', w: 256, h: 256, ratio: '1:1', anchor: 'Centro', screens: [S.final] },
   { key: 'icon_sound_on', label: 'Icono sonido activado', desc: 'Altavoz con ondas.', w: 128, h: 128, ratio: '1:1', anchor: 'Centro', screens: ['Todas'] },
@@ -100,32 +101,19 @@ const UI = [
   { key: 'mission_badge', label: 'Sello de misión', desc: 'Sello/emblema dramático sin texto, detrás de "TU MISIÓN".', w: 800, h: 800, ratio: '1:1', anchor: 'Centro', screens: [S.objective] },
 ];
 
+const NOT_USED = 'PREPARADO: aún no se muestra en el prototipo';
+
 export function buildAssetList() {
   const list = [];
   for (const [c, info] of Object.entries(CHARACTERS)) {
     for (const d of PER_CHARACTER) {
       list.push({
-        id: `char.${c}.${d.key}`,
-        group: 'characters',
-        path: `characters/${c}/${d.key}`,
-        character: info.name,
-        characterKey: c,
-        color: info.color,
-        dark: info.dark,
-        kind: d.kind,
-        view: d.view,
-        arrow: d.arrow ?? null,
-        label: `${info.name} · ${d.label}`,
-        description: d.desc,
-        perspective: d.perspective,
-        width: d.w,
-        height: d.h,
-        ratio: d.ratio,
-        anchor: d.anchor,
-        transparent: true,
-        animation: d.anim,
-        screens: d.screens,
-        format: 'PNG o WebP con transparencia (WebP recomendado)',
+        id: `char.${c}.${d.key}`, group: 'characters', path: `characters/${c}/${d.key}`,
+        character: info.name, characterKey: c, color: info.color, dark: info.dark,
+        kind: d.kind, view: d.view, arrow: d.arrow ?? null,
+        label: `${info.name} · ${d.label}`, description: d.desc, perspective: d.perspective,
+        width: d.w, height: d.h, ratio: d.ratio, anchor: d.anchor, transparent: true,
+        animation: d.anim, screens: d.screens, format: 'PNG o WebP con transparencia (WebP recomendado)',
       });
     }
   }
@@ -133,10 +121,10 @@ export function buildAssetList() {
     list.push({ id: `bg.${b.key}`, group: 'backgrounds', path: `backgrounds/${b.key}`, character: '—', kind: 'bg', label: b.label, description: b.desc, perspective: b.key === 'street_top' ? 'Cenital' : b.key === 'street_main' ? 'Tercera persona, detrás y elevada' : 'Plano de fondo', width: BG.w, height: BG.h, ratio: BG.ratio, anchor: BG.anchor, transparent: false, animation: 'Estático (paneo/zoom por código)', screens: b.screens, format: 'WebP o JPG (sin transparencia)' });
   }
   for (const e of EFFECTS) {
-    list.push({ id: `fx.${e.key}`, group: 'effects', path: `effects/${e.key}`, character: '—', kind: 'fx', label: e.label, description: e.desc, perspective: 'Capa superpuesta', width: e.w, height: e.h, ratio: e.ratio, anchor: e.anchor, transparent: true, animation: 'Capa animada por código (opacidad, escala, rotación)', screens: e.notUsed ? ['PREPARADO: aún no se muestra en el prototipo', ...e.screens] : e.screens, format: 'PNG o WebP con transparencia', optional: !!e.optional });
+    list.push({ id: `fx.${e.key}`, group: 'effects', path: `effects/${e.key}`, character: '—', kind: 'fx', label: e.label, description: e.desc, perspective: 'Capa superpuesta', width: e.w, height: e.h, ratio: e.ratio, anchor: e.anchor, transparent: true, animation: 'Capa animada por código (opacidad, escala, rotación)', screens: e.notUsed ? [NOT_USED, ...e.screens] : e.screens, format: 'PNG o WebP con transparencia', optional: !!e.optional });
   }
   for (const u of UI) {
-    list.push({ id: `ui.${u.key}`, group: 'ui', path: `ui/${u.key}`, character: '—', kind: 'ui', label: u.label, description: u.desc, perspective: 'Interfaz', width: u.w, height: u.h, ratio: u.ratio, anchor: u.anchor, transparent: true, animation: 'Estático', screens: u.notUsed ? ['PREPARADO: aún no se muestra en el prototipo', ...u.screens] : u.screens, format: u.key.startsWith('icon') ? 'SVG o PNG con transparencia' : 'PNG o WebP con transparencia' });
+    list.push({ id: `ui.${u.key}`, group: 'ui', path: `ui/${u.key}`, character: '—', kind: 'ui', label: u.label, description: u.desc, perspective: 'Interfaz', width: u.w, height: u.h, ratio: u.ratio, anchor: u.anchor, transparent: true, animation: 'Estático', screens: u.notUsed ? [NOT_USED, ...u.screens] : u.screens, format: u.key.startsWith('icon') ? 'SVG o PNG con transparencia' : 'PNG o WebP con transparencia' });
   }
   return list;
 }

@@ -11,14 +11,14 @@ const fakeScheduler: Scheduler = {
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
-const make = (seed = 1, target: 3 | 5 | 7 = 3) =>
-  new LocalMatchController({ targetScore: target, difficulty: 'NORMAL', seed, scheduler: fakeScheduler });
+const make = (seed = 1, bestOf: 3 | 5 = 3) =>
+  new LocalMatchController({ bestOf, difficulty: 'NORMAL', seed, scheduler: fakeScheduler });
 
 describe('Controlador local y temporizadores', () => {
   it('la máquina reconoce su objetivo sola; el humano debe pulsar continuar', () => {
     const c = make();
     expect(c.getSnapshot().view.phase).toBe('OBJECTIVE');
-    vi.advanceTimersByTime(60_000); // la fase 0 no tiene límite de tiempo
+    vi.advanceTimersByTime(60_000);
     expect(c.getSnapshot().view.phase).toBe('OBJECTIVE');
     c.acknowledgeObjective();
     expect(c.getSnapshot().view.phase).toBe('DECLARATION');
@@ -61,7 +61,7 @@ describe('Controlador local y temporizadores', () => {
   it('el rival no se revela antes de que ambos confirmen', () => {
     const c = make();
     c.acknowledgeObjective();
-    vi.advanceTimersByTime(9_000); // la máquina ya ha confirmado internamente
+    vi.advanceTimersByTime(9_000);
     expect(c.getSnapshot().view.rival.declaration).toBeNull();
     c.confirmDeclaration('NO_REVEAL');
     expect(c.getSnapshot().view.rival.declaration).not.toBeNull();
@@ -85,12 +85,25 @@ describe('Controlador local y temporizadores', () => {
     expect(c.getSnapshot().view.timeout?.phase).toBe('FINAL_DECISION');
   });
 
-  for (const target of [3, 5, 7] as const) {
-    it(`duelo completo a ${target} puntos contra la máquina (con desempates si aparecen)`, () => {
-      for (let seed = 1; seed <= 15; seed++) {
-        const c = make(seed, target);
+  it('abandonar: derrota inmediata y se paran los relojes (no hay tiempo agotado después)', () => {
+    const c = make();
+    c.acknowledgeObjective();
+    expect(c.forfeit()).toBe(true);
+    const v = c.getSnapshot().view;
+    expect(v.phase).toBe('DUEL_RESULT');
+    expect(v.endReason).toBe('FORFEIT');
+    expect(v.winner).toBe('B');
+    vi.advanceTimersByTime(30_000);
+    expect(c.getSnapshot().view.endReason).toBe('FORFEIT');
+    expect(c.forfeit()).toBe(false);
+  });
+
+  for (const bestOf of [3, 5] as const) {
+    it(`duelo completo al mejor de ${bestOf} contra la máquina (con desempates si aparecen)`, () => {
+      for (let seed = 1; seed <= 20; seed++) {
+        const c = make(seed, bestOf);
         let guard = 0;
-        while (c.getSnapshot().view.phase !== 'DUEL_RESULT' && guard++ < 2000) {
+        while (c.getSnapshot().view.phase !== 'DUEL_RESULT' && guard++ < 3000) {
           const v = c.getSnapshot().view;
           switch (v.phase) {
             case 'OBJECTIVE':
@@ -120,8 +133,9 @@ describe('Controlador local y temporizadores', () => {
         expect(v.endReason).toBe('SCORE');
         const w = v.winner!;
         const l = w === 'A' ? 'B' : 'A';
-        expect(v.scores[w]).toBeGreaterThanOrEqual(target);
         expect(v.scores[w]).toBeGreaterThan(v.scores[l]);
+        const remaining = Math.max(0, bestOf - v.history.length);
+        expect(v.scores[w] - v.scores[l]).toBeGreaterThan(remaining);
         c.dispose();
       }
     });

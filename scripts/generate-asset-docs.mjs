@@ -9,12 +9,7 @@ import { buildAssetList, CHARACTERS } from './asset-definitions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const list = buildAssetList();
-const GROUP_TITLES = {
-  characters: 'Personajes',
-  backgrounds: 'Escenarios (fondos)',
-  effects: 'Efectos',
-  ui: 'Interfaz',
-};
+const GROUP_TITLES = { characters: 'Personajes', backgrounds: 'Escenarios (fondos)', effects: 'Efectos', ui: 'Interfaz' };
 
 let md = `# ASSETS_NECESARIOS — Lista de producción gráfica de COLLISION
 
@@ -41,6 +36,7 @@ Ejemplo: \`public/assets/characters/red/back_neutral.svg\` → sube \`public/ass
   - De frente (\`front_*\`): su izquierda = **derecha** de la pantalla.
   - **No reflejes** una imagen de espaldas para obtener la de frente: son dibujos distintos.
 - **Fondos 1920×1920**: se recortan para ocupar la escena en vertical (móvil) y en horizontal (escritorio). Mantén lo importante dentro de la **zona segura central de 1080×1080**.
+- **Logotipo**: además de la portada, aparece muy pequeño (≈26 px de alto, 20 px en móviles estrechos) como botón arriba a la izquierda. Comprueba que se lee a ese tamaño.
 - Peso orientativo: personajes < 300 KB, fondos < 600 KB (WebP calidad 80–85).
 - Animación: el prototipo usa "manga animado" (desplazamientos, zooms, sacudidas por código). Todas las piezas son **estáticas** salvo que se indique lo contrario.
 
@@ -72,6 +68,7 @@ md += `
 | Destello blanco al confirmar la decisión final | CSS (\`flash-white\`) | No |
 | Zooms, entradas y "slam" de textos | CSS (\`anim-*\`) | No |
 | Desplazamiento lateral de personajes | CSS (transición de posición calculada por \`src/animation/camera.ts\`) | No |
+| Franja de misión, historial, ventana de abandono | HTML + CSS | No |
 | Números de cuenta atrás y textos | HTML traducible | No: **nunca** dentro de la imagen |
 
 ## Checklist de entrega por archivo

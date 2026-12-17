@@ -46,15 +46,16 @@ export type Phase =
 export type TimedPhase = 'DECLARATION' | 'FEINT' | 'FINAL_DECISION';
 export const TIMED_PHASES: readonly TimedPhase[] = ['DECLARATION', 'FEINT', 'FINAL_DECISION'] as const;
 
-export type TargetScore = 3 | 5 | 7;
-export const TARGET_SCORES: readonly TargetScore[] = [3, 5, 7] as const;
+/** Formato del duelo: al mejor de 3 o de 5 rondas. */
+export type BestOf = 3 | 5;
+export const BEST_OF_OPTIONS: readonly BestOf[] = [3, 5] as const;
 
 export type PerPlayer<T> = Record<PlayerId, T>;
 
 export type DuelMode = 'VS_BOT' | 'ONLINE';
 
 export interface DuelConfig {
-  targetScore: TargetScore;
+  bestOf: BestOf;
   mode: DuelMode;
 }
 
@@ -93,7 +94,7 @@ export interface CompletedRound {
   scoresAfter: PerPlayer<number>;
 }
 
-export type DuelEndReason = 'SCORE' | 'TIMEOUT';
+export type DuelEndReason = 'SCORE' | 'TIMEOUT' | 'FORFEIT';
 
 export interface DuelState {
   config: DuelConfig;
@@ -105,6 +106,8 @@ export interface DuelState {
   endReason: DuelEndReason | null;
   /** Jugador que agotó el tiempo y en qué fase. */
   timeout: { player: PlayerId; phase: TimedPhase } | null;
+  /** Jugador que abandonó el duelo. */
+  forfeitedBy: PlayerId | null;
 }
 
 export type DuelAction =
@@ -114,6 +117,8 @@ export type DuelAction =
   | { type: 'CONFIRM_FINAL'; player: PlayerId; value: FinalAction }
   /** Cierra una fase ya revelada o una pantalla de resultado. En ROUND_RESULT necesita nextGoals si el duelo continúa. */
   | { type: 'ADVANCE'; nextGoals?: PerPlayer<Goal> }
-  | { type: 'TIMEOUT'; player: PlayerId; phase: TimedPhase };
+  | { type: 'TIMEOUT'; player: PlayerId; phase: TimedPhase }
+  /** El jugador abandona: pierde el duelo. */
+  | { type: 'FORFEIT'; player: PlayerId };
 
 export const otherPlayer = (p: PlayerId): PlayerId => (p === 'A' ? 'B' : 'A');

@@ -30,7 +30,7 @@ export const MUSIC: Record<MusicId, AudioEntry> = {
   mus_tension: { file: 'audio/music/mus_tension', loop: true, moment: 'Fases 0–3 (destino, declaración, amago, último segundo)', duration: 'Bucle 45–60 s' },
   mus_resolution: { file: 'audio/music/mus_resolution', loop: false, moment: 'Fase 4 y resultado de ronda', duration: '6–10 s' },
   mus_victory: { file: 'audio/music/mus_victory', loop: false, moment: 'Resultado del duelo (victoria)', duration: '8–15 s' },
-  mus_defeat: { file: 'audio/music/mus_defeat', loop: false, moment: 'Resultado del duelo (derrota)', duration: '8–15 s' },
+  mus_defeat: { file: 'audio/music/mus_defeat', loop: false, moment: 'Resultado del duelo (derrota, también por inactividad o abandono)', duration: '8–15 s' },
 };
 
 export const SFX: Record<SfxId, AudioEntry> = {

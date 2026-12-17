@@ -10,13 +10,13 @@ import { applyAction, createDuel, isTimedPhase, needsNextGoals } from '../engine
 import { RuleError } from '../engine/errors';
 import { createSeededRng, randomSeed, type Rng } from '../engine/random';
 import { drawGoals } from '../engine/rules';
-import type { Declaration, Direction, DuelAction, DuelState, FinalAction, TargetScore, TimedPhase } from '../engine/types';
+import type { BestOf, Declaration, Direction, DuelAction, DuelState, FinalAction, TimedPhase } from '../engine/types';
 import { buildPlayerView } from '../engine/view';
 import type { MatchController, MatchSnapshot, PhaseTiming } from './MatchController';
 import { browserScheduler, PHASE_TIME_LIMIT_MS, type Scheduler } from './timing';
 
 export interface LocalMatchOptions {
-  targetScore: TargetScore;
+  bestOf: BestOf;
   difficulty: Difficulty;
   /** Semilla para reproducir partidas (tests / ?seed= en la URL). */
   seed?: number;
@@ -51,7 +51,7 @@ export class LocalMatchController implements MatchController {
     this.scheduler = opts.scheduler ?? browserScheduler;
     this.limits = { ...PHASE_TIME_LIMIT_MS, ...opts.timeLimits };
     this.bot = opts.bot ?? createBot(opts.difficulty, this.botRng);
-    this.state = createDuel({ targetScore: opts.targetScore, mode: 'VS_BOT' }, drawGoals(this.goalRng));
+    this.state = createDuel({ bestOf: opts.bestOf, mode: 'VS_BOT' }, drawGoals(this.goalRng));
     this.onPhaseEntered();
     this.snapshot = this.buildSnapshot();
   }
@@ -85,6 +85,10 @@ export class LocalMatchController implements MatchController {
   advance(): void {
     const nextGoals = needsNextGoals(this.state) ? drawGoals(this.goalRng) : undefined;
     this.dispatch({ type: 'ADVANCE', nextGoals });
+  }
+
+  forfeit(): boolean {
+    return this.dispatch({ type: 'FORFEIT', player: HUMAN });
   }
 
   dispose(): void {
